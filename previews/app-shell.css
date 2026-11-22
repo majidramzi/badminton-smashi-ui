@@ -370,7 +370,21 @@ button {
   border: 1px solid var(--border-card);
   background: rgba(6, 107, 110, 0.36);
   color: var(--mint);
+  overflow: hidden;
+  isolation: isolate;
   transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.icon-btn::before {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -55%;
+  width: 48%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.34), transparent 72%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .unread-dot {
@@ -1261,7 +1275,10 @@ button {
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .cta-card:hover .cta-pill::before,
   .dock-item.is-active:hover::before,
-  .desktop-nav__link.is-active:hover::before {
+  .desktop-nav__link.is-active:hover::before,
+  .icon-btn:hover::before,
+  .btn-pill-mint:hover::before,
+  .btn-pill-ghost:hover::before {
     animation: smashi-sheen 0.85s ease-out both;
   }
 }
@@ -1911,6 +1928,7 @@ button {
 }
 
 .btn-pill-mint {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1922,9 +1940,24 @@ button {
   color: var(--navy);
   font-size: 0.875rem;
   font-weight: 700;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-pill-mint::before {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -55%;
+  width: 48%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.55), transparent 72%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .btn-pill-ghost {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1936,7 +1969,21 @@ button {
   color: var(--warm-sand);
   font-size: 0.875rem;
   font-weight: 700;
+  overflow: hidden;
+  isolation: isolate;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-pill-ghost::before {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -55%;
+  width: 48%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.34), transparent 72%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: -1;
 }
 
 /* Add Event Modal Dialog (Calendar-3 flow in Smashi Dark Theme) */
