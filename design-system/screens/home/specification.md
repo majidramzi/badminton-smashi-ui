@@ -1,331 +1,45 @@
-# Home Screen Specification
+# Home Dashboard Specification
 
-> Draft reference. Earlier dual-theme examples and visual values are historical, not instructions for the current fixed Smashi theme.
+Status: owner-approved interactive preview ([preview](../../../previews/home.html), shared shell [`previews/app-shell.css`](../../../previews/app-shell.css)). Built from the owner-supplied visual direction ([Home artwork](../../../assets/reference/Smashi_Dashboard_Approved_Official_Logo.png)), the existing mobile dashboard layout ([`home.jpg`](../../../assets/reference/Pages/home.jpg)), and owner review decisions recorded on 2026-11-22.
 
-**Visual reference:** [Home artwork](../../../assets/reference/Smashi_Dashboard_Approved_Official_Logo.png)
+> This specification defines presentation and structure only. Authentication, authorization, data reads, routing, and training logic remain owned by `badminton-web` and `badminton-mobile`.
 
-## Layout Overview
+## Shared tab shell established on Home
 
-Home is the main application screen and includes:
-- A greeting with the user's name and the time of day
-- The primary “Design a Training” button
-- An Upcoming Training / Group Session card
-- A weekly progress bar
-- An AI Insights card
-- Recent Sessions
-- Friends Activity
-- Navigation dock (Home / Calendar / Profile)
+Home establishes the common shell reused across root player tabs (`Home`, `Calendar`, `Profile`):
 
-## Components
+1. **Fixed Smashi theme:** Single appearance across web and mobile using only the six approved brand colors (`#0C2747` Navy, `#066B6E` Deep Teal, `#14B8A6` Teal, `#8FE9D1` Mint, `#F7FAF9` Off White, `#F3EAD7` Warm Sand) and translucency/blends derived from them. Ignore OS Light/Dark settings.
+2. **Static backdrop and adjustable halo:** Solid Navy `#0C2747` canvas with an upper-right Deep Teal / Teal radial halo and static decorative arcs (`static-background.md`). Zero motion on the backdrop.
+3. **Decoupled header shuttlecock asset:** [`shuttlecock-hero.png`](../../../previews/home-assets/shuttlecock-hero.png) is a separate transparent overlay positioned inside the upper-right decorative area without shifting text, buttons, or cards. Removing or hiding it on any other screen must not affect surrounding layout geometry. On narrow screens (`<= 355px`), it reduces scale and opacity so greeting text remains unobstructed. *(Note: generated preview asset replacing mockup crop; confirm final asset approval during Home review.)*
+4. **Top bar:**
+   - **Left:** Horizontal Smashi brand lockup using [`Smashi-logo.png`](../../../assets/brand/owner-reference/Smashi-logo.png) (`height: 36`, `width: auto`, no crop/recolor) + Montserrat `Smashi` wordmark (placeholder preview wordmark until vector wordmark art is supplied; no tagline on interior screens).
+   - **Right:** `44 × 44` minimum glass Notification icon button (`bell`) with an unread Mint badge dot shown **only** when unread notifications > 0.
+5. **Navigation & Web Admin isolation:**
+   - **Mobile (`< 840px` / native):** Persistent floating stadium-pill bottom dock (`border-radius: 999px`, translucent Deep Teal / Navy glass with subtle Mint hairline rim) containing `Home`, `Calendar`, and `Profile` using Lucide `home`, `calendar`, and `user` (`24 px` icons; Off White icons/labels for inactive tabs, Mint icon + borderless glowing Teal capsule for active tab), safe-area bottom clearance, and scroll padding so bottom cards are never obscured. The active tab pill reuses the subtle single-pass left-to-right Off White hover light sweep (`850 ms` ease-out on fine pointers only; excluded on touch and with reduced motion).
+   - **Web Desktop (`>= 840px`):** Horizontal top navigation bar (`Home`, `Calendar`, `Profile`, with the same fine-pointer hover sweep on the active tab) replaces the mobile dock; cards arrange into a balanced 2-column responsive grid (`minmax(0, 1.05fr)` primary column, `minmax(0, 0.95fr)` activity feed column).
+   - **Web Admin:** Conditional `Admin` link (`shield` icon, Warm Sand pill treatment) rendered **only** when the authenticated user has Admin access on web, visually isolated from player navigation and never modifying `--admin-*` surfaces.
 
-### 1. Header (Greeting)
+## Home sections, content density & data rules
 
-```
-Layout:
-┌─────────────────────────────────┐
-│ Good [time], [Name]!            │
-│ I'm here to help you build      │
-│ today's training.               │
-└─────────────────────────────────┘
-```
+| Section | Content & Visual Structure | Empty / Missing State Rule |
+| --- | --- | --- |
+| **Greeting** | Time-of-day Lucide icon (`moon` evening, `sun` morning/afternoon), `Good [Morning/Afternoon/Evening],` + italicized Mint user name (`Arash!`), vertical Teal→Mint accent bar + `I am here to help you build today’s training.` | Fallback smoothly if display name is missing (`Good Evening!`) and wrap cleanly for long names. |
+| **Design a Training** | Full-width glass hero CTA card (`layers` Mint icon, title, subtitle, `Teal → Mint` arrow pill with Navy `arrow-right` icon and single 850 ms fine-pointer hover sheen). One single interactive target (no nested split tap targets). | Always visible. **Platform parity:** Mobile opens the native training wizard; Web preserves existing mobile-handoff behavior/copy without inventing client-side session generation. |
+| **Upcoming Training** | Two-zone glass card: session title (card link to session detail), `Today` / time / court metadata (`calendar`, `clock`, `map-pin`), vertical divider, and `Group (N)` / `Solo` participant stack (`users` + avatars + overflow badge). Each registered participant avatar links independently to that player's profile (excluding overflow counts like `+1`); implement with separate or stretched card/avatar links without nesting `<a>` inside `<button>`. Stacks vertically below `375px` or large text settings. | **Hidden completely** when no upcoming session is scheduled. |
+| **Weekly Progress** | `chart-no-axes-column` icon + `Weekly Progress` + `X of Y sessions` (`tabular-nums`), horizontal progress track (`Teal → Mint` fill computed mathematically as `clamp(done / goal, 0, 1)`), remaining count note. | Always visible. When `done === 0`, bar is `0%` (`0 of 5 sessions`); if no weekly goal is configured, display a neutral target-unset state without dividing by zero. |
+| **AI Insights** | Glass card with Mint `brain` icon, `AI Insights` heading, insight copy, and `chevron-right`. Links to Learning / Insights details. | **Hidden completely** whenever no verified real insight payload exists (including on Web if no independent insight feed exists). Never render hardcoded or fabricated insight copy. |
+| **Recent Sessions** | **Collapsible summary accordion card** (expanded by default: `history` icon, `Recent Sessions`, summary count & most recent date, chevron; users can collapse/expand in place). Shows detailed session cards from `home.jpg` (`Completed`, `GROUP` / `Hosted by ...` chips, date/time/planned-vs-actual duration, `28 px` participant avatars + player names, `circle-check`) plus a `Calendar` action link. Each registered participant avatar and player name links independently to that player's profile (`You` → own Profile, friend → friend profile; unlinked guest labels like `(+1 guest)` remain plain text). | Replaces the accordion with a non-expanding empty summary card (`No completed trainings yet` + `Calendar` link). |
+| **Friends Activity** | **Collapsible summary accordion card** (expanded by default: `users` icon, `Friends Activity`, latest actor/time summary, optional `Group` outline pill when latest is group, chevron; users can collapse/expand in place). Shows permitted friend activity cards (avatar stack, linked actor names + session title, `GROUP` pill when group, timestamp, `chevron-right`) plus a `Friends` action link. Each actor avatar and name links independently to that player's profile. | Replaces the accordion with a non-expanding empty summary card (`No friend activity yet` + `Friends` link) respecting friend/privacy permissions. Missing presence is never labeled as offline. |
 
-**Typography:**
-- Title: `fontSize.3xl` (30px), `fontWeight.bold` (700)
-- Subtitle: `fontSize.base` (16px), `fontWeight.regular` (400)
+## Lucide icon mapping
 
-**Colors:**
-- Text: `semantic.[theme].text`
-- Subtitle: `semantic.[theme].textSecondary`
+All general UI icons on Home use unmodified geometry from `lucide-static@1.77.0` (`previews/icons/lucide/`):
 
-**Spacing:**
-- Top padding: `spacing[6]` (24px)
-- Bottom padding: `spacing[4]` (16px)
-- Horizontal padding: `layout.screenHorizontal` (16px)
+- **Header & Navigation:** `bell`, `home`, `calendar`, `user`, `shield`
+- **Greeting & Cards:** `moon`, `sun`, `layers`, `arrow-right`, `clock`, `map-pin`, `users`, `chart-no-axes-column`, `brain`, `history`, `circle-check`, `chevron-right`
 
-**Greeting Logic:**
-```typescript
-function getGreeting(hour: number): string {
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
-}
-```
+## Consumer boundaries & pending items
 
----
-
-### 2. Design a Training Button (Primary CTA)
-
-```
-┌─────────────────────────────────┐
-│    ⚡ Design a Training         │
-└─────────────────────────────────┘
-```
-
-**Dimensions:**
-- Height: 56px
-- Full width with horizontal padding
-
-**Colors:**
-- Background: `brand.teal` (#14B8A6)
-- Text: white
-- Hover/Press: `brand.deepTeal` (#066B6E)
-
-**Typography:**
-- `fontSize.lg` (18px)
-- `fontWeight.semibold` (600)
-
-**Border Radius:**
-- `borderRadius.2xl` (24px)
-
-**Icon:**
-- Lightning bolt icon before the label
-- Size: 20px
-
-**Animation:**
-- Subtle scale on press (0.98)
-- Duration: `animation.duration.fast` (150ms)
-
----
-
-### 3. Upcoming Training Card
-
-```
-┌─────────────────────────────────┐
-│ Tomorrow • 16:00-18:00          │
-│ Advanced Footwork               │
-│                                 │
-│ 👤 Solo training                │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Background: `semantic.[theme].surface`
-- Border: `1px solid semantic.[theme].border`
-- Border radius: `borderRadius.xl` (20px)
-- Padding: `spacing[4]` (16px)
-- Shadow: `shadow.md`
-
-**States:**
-- Solo training: person icon
-- Group session: participant count and avatars
-
-**Typography:**
-- Time/Date: `fontSize.sm` (14px), color: `textSecondary`
-- Title: `fontSize.xl` (20px), `fontWeight.semibold`
-- Meta: `fontSize.sm` (14px)
-
-**Spacing:**
-- Gap between elements: `spacing[2]` (8px)
-
----
-
-### 4. Weekly Progress Bar
-
-```
-┌─────────────────────────────────┐
-│ Week Progress                   │
-│ ████████░░░░ 3/7 sessions       │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Height: 8px
-- Border radius: `borderRadius.full` (9999px)
-- Background: `semantic.[theme].chip`
-- Fill: `brand.teal`
-
-**Typography:**
-- Label: `fontSize.sm` (14px), `fontWeight.medium`
-- Count: `fontSize.xs` (12px), `textSecondary`
-
-**Animation:**
-- Progress fill animates its width
-- Duration: `animation.duration.slow` (300ms)
-
----
-
-### 5. AI Insights Card
-
-```
-┌─────────────────────────────────┐
-│ 💡 AI Insights                  │
-│                                 │
-│ Your backhand clear accuracy    │
-│ improved by 15% this week       │
-│                                 │
-│ [View Details →]                │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Background: gradient or glass effect
-- Border radius: `borderRadius.xl` (20px)
-- Padding: `spacing[5]` (20px)
-
-**Colors:**
-- Background: subtle gradient from `brand.mint` to `brand.teal` with opacity
-- Alternatively, use glass with `effects.glass.background`
-
-**Typography:**
-- Title: `fontSize.lg` (18px), `fontWeight.semibold`
-- Insight text: `fontSize.base` (16px), with a generous `lineHeight` for readability
-- Button: `fontSize.sm` (14px), `brand.teal`
-
-**Important:**
-- Show this card only when a real insight is available
-- Never display fabricated or hardcoded insights
-
----
-
-### 6. Recent Sessions List
-
-```
-┌─────────────────────────────────┐
-│ Recent Sessions                 │
-│                                 │
-│ ┌─────────────────────────────┐ │
-│ │ Today • 90 min              │ │
-│ │ Smash Technique             │ │
-│ └─────────────────────────────┘ │
-│                                 │
-│ ┌─────────────────────────────┐ │
-│ │ Yesterday • 60 min          │ │
-│ │ Net Play Practice           │ │
-│ └─────────────────────────────┘ │
-└─────────────────────────────────┘
-```
-
-**Item Layout:**
-- Background: `surface`
-- Border: `border`
-- Border radius: `borderRadius.lg` (16px)
-- Padding: `spacing[3]` (12px)
-- Gap between items: `layout.cardGap` (14px)
-
-**Typography:**
-- Meta: `fontSize.xs` (12px), `textSecondary`
-- Title: `fontSize.base` (16px), `fontWeight.medium`
-
----
-
-### 7. Friends Activity
-
-```
-┌─────────────────────────────────┐
-│ Friends Activity                │
-│                                 │
-│ 👤 Ali completed Advanced       │
-│    Footwork • 2h ago            │
-│                                 │
-│ 👤 Sara is training now         │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Similar to Recent Sessions
-- Avatar + Name + Activity
-
-**Colors:**
-- “Training now” badge: `semantic.success` with a soft background
-
----
-
-### 8. Navigation Dock (Bottom)
-
-```
-┌─────────────────────────────────┐
-│  🏠    📅    👤                 │
-│ Home Calendar Profile           │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Fixed position bottom
-- Background: `surface` with a glass effect
-- Border radius: `borderRadius.dock` (28px)
-- Padding: `spacing[3]` (12px)
-- Shadow: `shadow.lg`
-
-**Items:**
-- Three tabs: Home, Calendar, Profile
-- Active state: `brand.teal` background with `borderRadius.md`
-- Inactive state: `textSecondary`
-
-**Icons:**
-- Size: 24px
-- Use `../../../assets/icons/glyphs/`
-
-**Typography:**
-- Label: `fontSize.xs` (12px)
-
----
-
-## Responsive Behavior
-
-### Mobile (< 768px)
-- Full width cards
-- Single column layout
-- Bottom navigation dock
-
-### Tablet / Desktop (≥ 768px)
-- Centered, with a maximum width of 600px
-- Alternatively, use a two-column card grid
-- Optional sidebar navigation
-
----
-
-## Dark/Light Mode
-
-The earlier dual-theme proposal used `semantic.[theme]`:
-- `theme = 'dark'` → `colors.semantic.dark`
-- `theme = 'light'` → `colors.semantic.light`
-
----
-
-## Accessibility
-
-- [ ] Accessible labels for all interactive elements
-- [ ] At least 4.5:1 contrast for text
-- [ ] Visible keyboard focus
-- [ ] Screen reader support for AI Insights
-
----
-
-## Animation & Motion
-
-- [ ] Respect `prefers-reduced-motion`
-- [ ] Subtle animations for:
-  - Card press (scale 0.98)
-  - Progress bar fill
-  - Page transitions
-- [ ] Duration: `animation.duration.fast` to `base` (150-200ms)
-
----
-
-## Platform-Specific Notes
-
-### Web
-- Use Tailwind classes
-- Glass effect with `backdrop-blur`
-- Hover states for buttons
-
-### Mobile
-- Use React Native StyleSheet
-- Glass effect with `BlurView` (iOS) or a translucent background (Android)
-- Pressable with haptic feedback
-
----
-
-## Implementation checklist
-
-- [ ] Greeting with the user's name
-- [ ] Primary CTA button with an icon
-- [ ] Upcoming training card (solo/group states)
-- [ ] Weekly progress bar with animation
-- [ ] AI Insights (real data only)
-- [ ] Recent sessions list
-- [ ] Friends activity
-- [ ] Navigation dock with three tabs
-- [ ] Dark/light mode support
-- [ ] Accessibility labels
-- [ ] Compare the implementation against the reference artwork
+- **badminton-web:** Keep `useAuthGate("app")`, Tailwind 4 `@theme inline` scoped variables (`--admin-*` untouched), existing `60` training reads / `show 5` and `8` friends / `show 5` bounds, and existing mobile-handoff behavior for `Design a Training`. Do not render synthetic insight strings.
+- **badminton-mobile:** Keep Expo Router paths, native text scaling, safe-area insets, and React Native SVG Lucide adaptation; touch feedback uses pressed states rather than web hover sheen.
+- **Consumer QA & remaining notes:** Consumer builds must still run full WCAG / native screen-reader QA across the generated standalone `shuttlecock-hero.png` asset, expanded-by-default collapsible accordion cards (`Recent Sessions` / `Friends Activity`), active navigation pill hover sweep, clickable participant profile links, Warm Sand `Hosted by` pill pairing, and Desktop 2-column grid.

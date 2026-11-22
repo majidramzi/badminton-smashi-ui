@@ -2,14 +2,24 @@
 
 Shared presentation-design reference for **badminton-web** and **badminton-mobile**. This repository contains visual specifications, assets and interactive previews. It is not a standalone application, a package release, or an authority on authentication, routing, authorization or training logic.
 
+## Live interactive previews (GitHub Pages)
+
+- **Preview Hub (Root):** [https://majidramzi.github.io/badminton-smashi-ui/](https://majidramzi.github.io/badminton-smashi-ui/)
+- **Interactive Flow (`Splash → Login ↔ Sign Up → Home`):** [Start Interactive Flow](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html?flow=1)
+- **Direct Screens:** [Splash Intro](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html) · [Login](https://majidramzi.github.io/badminton-smashi-ui/previews/login.html) · [Create account](https://majidramzi.github.io/badminton-smashi-ui/previews/signup.html) · [Home Dashboard](https://majidramzi.github.io/badminton-smashi-ui/previews/home.html)
+
+> Published from the `dev` branch root (`/`) via GitHub Pages (Settings → Pages → Deploy from `dev` / `/ (root)`).
+
 ## Start here
 
-| Surface | Specification | Preview | Status |
-| --- | --- | --- | --- |
-| Mobile Splash | [Splash spec](design-system/screens/splash/specification.md) | [Static Splash](previews/splash-halo.html) | Backdrop approved as `splash-backdrop-r1`; final wordmark, layout measurements and native launch integration pending. No animation or artificial delay. |
-| Login | [Login spec](design-system/screens/login/specification.md) | [Login](previews/login.html) | Reviewed visual baseline; production provider artwork, full state coverage and accessibility QA remain pending. |
-| Create account | [Signup spec](design-system/screens/signup/specification.md) | [Create account](previews/signup.html) | Reviewed interactive design; sample terms and password checks are not production contracts. |
-| Home and Calendar | [Home](design-system/screens/home/specification.md) · [Calendar](design-system/screens/calendar/specification.md) | — | Older design drafts; not implementation-ready. |
+| Surface | Specification | Local / Repo Preview | Live Preview | Status |
+| --- | --- | --- | --- | --- |
+| Preview Hub | — | [All Screens Index](index.html) | [Hub](https://majidramzi.github.io/badminton-smashi-ui/) | Clean root index linking the interactive prototype journey (`Splash → Login ↔ Sign Up → Home`) for browser & GitHub Pages review. |
+| Mobile Splash | [Splash spec](design-system/screens/splash/specification.md) | [Static Splash](previews/splash-halo.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html) | Backdrop approved as `splash-backdrop-r1`; tap anywhere to advance to Login (final wordmark, layout measurements and native launch integration pending). |
+| Login | [Login spec](design-system/screens/login/specification.md) | [Login](previews/login.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/login.html) | Reviewed visual baseline; clicking Log In / Apple / Google opens Home preview, Sign Up opens Create account. |
+| Create account | [Signup spec](design-system/screens/signup/specification.md) | [Create account](previews/signup.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/signup.html) | Reviewed interactive design; sample terms and password checks are not production contracts. |
+| Home Dashboard | [Home spec](design-system/screens/home/specification.md) | [Home](previews/home.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/home.html) | Owner-approved interactive preview (expanded-by-default collapsible `Recent Sessions` & `Friends Activity` drawers, clickable player profile links, active nav sweep, hidden optional cards when missing, responsive mobile + web Admin nav). |
+| Calendar | [Calendar spec](design-system/screens/calendar/specification.md) | — | — | Older design draft; next screen after Home. |
 
 ## Shared visual foundations
 
@@ -27,6 +37,6 @@ Shared presentation-design reference for **badminton-web** and **badminton-mobil
 
 ## Run and consume
 
-From the repository root, run `python3 -m http.server 4173 --bind 0.0.0.0`, then open `/previews/login.html`, `/previews/signup.html` or `/previews/splash-halo.html` on the server. Serve over HTTP so the signup preview can load the sample terms document.
+From the repository root, run `python3 -m http.server 4173 --bind 0.0.0.0`, then open `/` (the clean preview hub) or `/previews/home.html`, `/previews/login.html`, `/previews/signup.html`, `/previews/splash-halo.html` on the server. Serve over HTTP so the signup preview can load the sample terms document.
 
 For a consumer handoff, pin the UI commit and any named design revision, read the screen spec and the [web](design-system/web/implementation.md) or [mobile](design-system/mobile/implementation.md) guide, and report the consumed revision, implementation commit, QA evidence and pending items. Reuse decisions from reviewed screens; flag gaps rather than inventing independent visual rules. Older React examples, exports and handoff notes under `src/`, `assets/` and `docs/` are reference material where they conflict with newer screen decisions. No changes to either consumer repository are required to run these previews.
