@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=13">
+  <link rel="stylesheet" href="./app-shell.css?v=20">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -471,8 +471,9 @@
 
   <script>
     function applyIcons() {
+      const v = '20';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
-        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg")`);
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
     }
 
@@ -647,10 +648,7 @@
     });
 
     document.getElementById('cta-design-training').addEventListener('click', () => {
-      const role = ctlRole.value;
-      setToast(role === 'mobile'
-        ? 'Mobile action: opens the Design a Training wizard (preserving native capability).'
-        : 'Web action: preserves existing web mobile-handoff behavior for training creation.');
+      location.href = './design-training.html';
     });
 
     cardInsights.addEventListener('click', () => {

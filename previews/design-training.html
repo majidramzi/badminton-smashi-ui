@@ -1,0 +1,1411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Design a Training — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=20">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./calendar.html">Calendar</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-step">Wizard step</label>
+          <select id="ctl-step">
+            <option value="1">1 &middot; Day &amp; Time</option>
+            <option value="2">2 &middot; Duration</option>
+            <option value="3">3 &middot; Location &amp; Court</option>
+            <option value="4">4 &middot; Players</option>
+            <option value="5">5 &middot; Shuttle</option>
+            <option value="6">6 &middot; Focus</option>
+            <option value="7">7 &middot; Intensity</option>
+            <option value="8">8 &middot; Review</option>
+            <option value="9">9 &middot; Building...</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show">Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell wiz-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./home.html" class="link-action">Exit to Home</a>
+          </div>
+        </header>
+
+        <p class="surface-banner" id="surface-banner" hidden></p>
+
+        <div class="wiz-topbar" id="wiz-topbar">
+          <button type="button" class="icon-btn icon-btn--back" id="btn-top-back" aria-label="Previous step">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <div class="wiz-progress-wrap">
+            <span class="wiz-step-kicker tabular" id="step-kicker">Design a Training &bull; Step 1 of 8</span>
+            <div class="wiz-progress-track" role="progressbar" id="wiz-progress-bar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="1">
+              <div class="wiz-progress-fill" id="wiz-progress-fill" style="width: 12.5%;"></div>
+            </div>
+          </div>
+          <a href="./home.html" class="icon-btn icon-btn--close" aria-label="Close Design a Training wizard">
+            <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+          </a>
+        </div>
+
+        <div class="wiz-layout">
+          <main class="wiz-main" id="wiz-main">
+            <section class="wiz-prompt-row" id="wiz-prompt-row" aria-live="polite">
+              <span class="wiz-shuttle-medallion" aria-hidden="true">
+                <img src="./home-assets/shuttlecock-hero.png" alt="">
+              </span>
+              <div class="wiz-speech">
+                <h1 class="wiz-speech__title" id="prompt-title">Hi Arash! Which day, and what time should it start?</h1>
+                <p class="wiz-speech__sub" id="prompt-sub">Select a date on the calendar and choose your start time.</p>
+              </div>
+            </section>
+
+            <div id="step-stage"></div>
+
+            <div class="wiz-bottom-dock" id="wiz-bottom-dock">
+              <button type="button" class="btn-pill-ghost btn-pill-ghost--back" id="btn-dock-back">
+                <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+                <span>Back</span>
+              </button>
+              <button type="button" class="btn-pill-mint" id="btn-dock-next">
+                <span id="next-label">Continue</span>
+                <span class="ui-icon" id="next-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+              </button>
+            </div>
+          </main>
+
+          <aside class="wiz-sidebar" id="wiz-sidebar" aria-label="Training setup summary">
+            <section class="card wiz-sidebar-card">
+              <h2 class="cal-schedule-title" style="font-size:1.05rem;">Session Setup</h2>
+              <div id="sidebar-steps" class="wiz-stack" style="gap:6px;"></div>
+            </section>
+          </aside>
+        </div>
+
+        <p class="preview-toast" id="preview-toast" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const TODAY_ISO = '2026-11-15';
+
+    const CALENDAR_FIXTURES = {
+      '2026-11-03': [{ kind: 'session', label: 'Straight Clear-Cross Drop Attack (08:30)' }],
+      '2026-11-04': [{ kind: 'training-note', label: 'Footwork Ladder & Shadow (18:00)' }],
+      '2026-11-05': [{ kind: 'club', label: 'City Badminton Club Night (19:00)' }],
+      '2026-11-10': [{ kind: 'session', label: 'Serve & Return Precision (17:30)' }],
+      '2026-11-14': [{ kind: 'match', label: 'Singles Friendly vs Sam (14:00)' }],
+      '2026-11-15': [{ kind: 'training-note', label: 'Sunday Recovery & Mobility (11:00)' }],
+      '2026-11-16': [
+        { kind: 'session', label: 'Techniques & Net Play (17:00)' },
+        { kind: 'reminder', label: 'Reminder (16:00)' },
+        { kind: 'club', label: 'Evening Club Open Play (19:30)' }
+      ],
+      '2026-11-19': [
+        { kind: 'session', label: 'Smash & Drop vs All Shots (15:00)' },
+        { kind: 'session', label: 'Backhand Clear Drive Net Sequence (17:00)' }
+      ],
+      '2026-11-20': [{ kind: 'match', label: 'Club Ladder Match (09:00)' }]
+    };
+
+    const FRIENDS = [
+      { id: 'arash', name: 'Arash', initials: 'AR', level: 'advanced', tone: 'mint' },
+      { id: 'amina', name: 'Amina', initials: 'AM', level: 'intermediate', tone: 'teal' },
+      { id: 'alex', name: 'Alex', initials: 'AL', level: 'intermediate', tone: 'sand' },
+      { id: 'maya', name: 'Maya', initials: 'MY', level: 'intermediate', tone: 'mint' },
+      { id: 'mikko', name: 'Mikko', initials: 'MK', level: 'advanced', tone: 'teal' },
+      { id: 'sam', name: 'Sam', initials: 'SM', level: 'beginner', tone: 'sand' },
+      { id: 'sami', name: 'Sami', initials: 'SA', level: 'intermediate', tone: 'mint' },
+      { id: 'elena', name: 'Elena', initials: 'EL', level: 'advanced', tone: 'teal' },
+      { id: 'emil', name: 'Emil', initials: 'EM', level: 'intermediate', tone: 'sand' },
+      { id: 'nadia', name: 'Nadia', initials: 'ND', level: 'beginner', tone: 'mint' },
+      { id: 'niko', name: 'Niko', initials: 'NK', level: 'advanced', tone: 'teal' },
+      { id: 'sofia', name: 'Sofia', initials: 'SF', level: 'intermediate', tone: 'sand' }
+    ];
+
+    const PREVIOUS_LOCATIONS = [
+      'City Badminton Club',
+      'Club Court North',
+      'Copenhagen Smash Hall',
+      'Harbor Badminton Center',
+      'Hakaniemi Sports Hall',
+      'Helsinki Arena',
+      'University Hall'
+    ];
+
+    const TECHNIQUE_SHOTS = [
+      { id: 'smash', label: 'Smash', icon: 'shot-smash' },
+      { id: 'drop', label: 'Drop', icon: 'shot-drop' },
+      { id: 'clear', label: 'Clear', icon: 'shot-clear' },
+      { id: 'drive', label: 'Drive', icon: 'shot-drive' },
+      { id: 'net-shot', label: 'Net shot', icon: 'shot-net' },
+      { id: 'lift', label: 'Lift', icon: 'shot-lift' },
+      { id: 'serve', label: 'Serve', icon: 'shot-serve' },
+      { id: 'backhand', label: 'Backhand', icon: 'shot-backhand' },
+      { id: 'defence', label: 'Defence', icon: 'shot-defence' },
+      { id: 'footwork', label: 'Footwork', luc: 'footprints' }
+    ];
+
+    const TACTICS_ZONES = [
+      { id: 'front', label: 'Front court', short: 'Front', desc: 'Net play, tumbling spins, and soft touches', icon: 'court-front' },
+      { id: 'mid', label: 'Mid court', short: 'Mid', desc: 'Flat drives, intercept angles, and transitions', icon: 'court-mid' },
+      { id: 'back', label: 'Back court', short: 'Back', desc: 'High clears, steep drops, and smashes', icon: 'court-back' },
+      { id: 'full', label: 'Full court', short: 'Full', desc: 'Whole-court movement and rally linking patterns', icon: 'court-full' }
+    ];
+
+    const STEP_PROMPTS = {
+      1: ['Hi Arash! Which day, and what time should it start?', 'Select a date on the calendar and choose your start time.'],
+      2: ['How long should it be — 30, 60, 90, or 120 minutes?', 'Duration shapes drill volume and rest intervals.'],
+      3: ['Where will you train, and on which court? (optional)', 'Add your club or court number so companions find you easily.'],
+      4: ['Who\u2019s on court — just you, or others with you?', 'Invite Smashi friends or add guest players to balance drills.'],
+      5: ['Will you use single or multi-shuttle?', 'Choose one or combine both for feed and rally work.'],
+      6: ['What would you like to focus on?', 'Select Technique strokes, Tactics court zones, or Match preparation.'],
+      7: ['How intense should this session be?', 'Smashi adapts pace and work-to-rest ratios to your recent load.'],
+      8: ['Check this setup, then generate your plan', 'Tap Edit on any row to adjust before building your session.'],
+      9: ['Building your training...', 'Shaping warm-up, work, and cool-down for you...']
+    };
+
+    const STEP_TITLES = [
+      'Day & Time', 'Duration', 'Location & Court', 'Players',
+      'Shuttle', 'Focus', 'Intensity', 'Review'
+    ];
+
+    const urlDate = new URLSearchParams(location.search).get('date');
+    const validUrlDate = urlDate && /^\d{4}-\d{2}-\d{2}$/.test(urlDate) ? urlDate : '2026-11-20';
+
+    const state = {
+      step: 1,
+      viewYear: Number(validUrlDate.slice(0, 4)),
+      viewMonth: Number(validUrlDate.slice(5, 7)) - 1,
+      dayIso: validUrlDate,
+      startHour: '18',
+      startMin: '15',
+      duration: 30,
+      location: '',
+      court: '',
+      othersCount: 2,
+      guests: 2,
+      friendIds: [],
+      friendSearch: '',
+      visibleFriendsCount: 4,
+      shuttles: ['single', 'multi'],
+      focusMode: 'technique',
+      techniques: ['smash', 'drop'],
+      tacticsZone: 'front',
+      intensity: 'light',
+      buildProgress: 74
+    };
+
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlStep = document.getElementById('ctl-step');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const surfaceBanner = document.getElementById('surface-banner');
+
+    const wizTopbar = document.getElementById('wiz-topbar');
+    const stepKicker = document.getElementById('step-kicker');
+    const wizProgressBar = document.getElementById('wiz-progress-bar');
+    const wizProgressFill = document.getElementById('wiz-progress-fill');
+    const wizPromptRow = document.getElementById('wiz-prompt-row');
+    const promptTitle = document.getElementById('prompt-title');
+    const promptSub = document.getElementById('prompt-sub');
+    const stepStage = document.getElementById('step-stage');
+    const wizBottomDock = document.getElementById('wiz-bottom-dock');
+    const btnDockBack = document.getElementById('btn-dock-back');
+    const btnDockNext = document.getElementById('btn-dock-next');
+    const nextLabel = document.getElementById('next-label');
+    const nextIcon = document.getElementById('next-icon');
+    const sidebarSteps = document.getElementById('sidebar-steps');
+    const toast = document.getElementById('preview-toast');
+
+    let buildTimer = null;
+
+    function setToast(msg) {
+      toast.textContent = msg;
+    }
+
+    function applyIcons() {
+      const v = '20';
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
+      });
+      document.querySelectorAll('[data-custom-icon]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=${v}")`);
+      });
+    }
+
+    function parseIso(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatIso(y, mZero, d) {
+      return `${y}-${String(mZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function formatLongDate(iso) {
+      const dt = parseIso(iso);
+      return `${WEEKDAYS[dt.getDay()]}, ${MONTH_NAMES[dt.getMonth()]} ${dt.getDate()}`;
+    }
+
+    function calcEndTime() {
+      const hh = Number(state.startHour);
+      const mm = Number(state.startMin);
+      const total = (hh * 60 + mm + state.duration) % (24 * 60);
+      return `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+    }
+
+    function dotClass(kind) {
+      if (kind === 'session') return 'cal-dot--session';
+      if (kind === 'training-note') return 'cal-dot--note';
+      if (kind === 'club') return 'cal-dot--club';
+      if (kind === 'match') return 'cal-dot--match';
+      return 'cal-dot--reminder';
+    }
+
+    function summarizePlayers() {
+      if (state.othersCount === 0) return 'Alone (1 player)';
+      const total = state.othersCount + 1;
+      const parts = [];
+      state.friendIds.forEach((id) => {
+        const f = FRIENDS.find((x) => x.id === id);
+        if (f) parts.push(f.name);
+      });
+      if (state.guests > 0) parts.push(`${state.guests} guest${state.guests > 1 ? 's' : ''}`);
+      if (!parts.length) return `Me + ${state.othersCount} (${total} players)`;
+      return `Me + ${parts.join(' & ')} (${total} players)`;
+    }
+
+    function summarizeShuttle() {
+      if (state.shuttles.length === 2) return 'Single & Multi shuttle';
+      return state.shuttles[0] === 'multi' ? 'Multi shuttle' : 'Single shuttle';
+    }
+
+    function summarizeFocus() {
+      if (state.focusMode === 'tactics') {
+        const z = TACTICS_ZONES.find((x) => x.id === state.tacticsZone);
+        return `Tactics \u2022 ${z ? z.label : 'Front court'}`;
+      }
+      if (state.focusMode === 'match') return 'Match preparation';
+      const names = state.techniques.map((id) => {
+        const t = TECHNIQUE_SHOTS.find((x) => x.id === id);
+        return t ? t.label : id;
+      });
+      return names.length ? `Technique (${names.join(', ')})` : 'Technique';
+    }
+
+    function summarizeStepValue(stepIdx) {
+      switch (stepIdx) {
+        case 1: return state.dayIso === TODAY_ISO ? `Today \u2022 ${state.dayIso}` : state.dayIso;
+        case 2: return `${state.duration} min (${state.startHour}:${state.startMin}\u2013${calcEndTime()})`;
+        case 3: {
+          const bits = [state.location.trim(), state.court.trim()].filter(Boolean);
+          return bits.length ? bits.join(' \u2022 ') : 'Not specified';
+        }
+        case 4: return summarizePlayers();
+        case 5: return summarizeShuttle();
+        case 6: return summarizeFocus();
+        case 7: return state.intensity.charAt(0).toUpperCase() + state.intensity.slice(1);
+        case 8: return 'Ready to generate';
+        default: return '';
+      }
+    }
+
+    function goToStep(nextStep) {
+      if (buildTimer) {
+        clearInterval(buildTimer);
+        buildTimer = null;
+      }
+      state.step = Math.max(1, Math.min(9, nextStep));
+      ctlStep.value = String(state.step);
+      if (state.step === 9) {
+        state.buildProgress = 28;
+        buildTimer = setInterval(() => {
+          state.buildProgress = Math.min(100, state.buildProgress + 16);
+          const fill = document.getElementById('wiz-build-fill');
+          const status = document.getElementById('wiz-build-status');
+          if (fill) fill.style.width = `${state.buildProgress}%`;
+          if (state.buildProgress >= 100) {
+            clearInterval(buildTimer);
+            buildTimer = null;
+            if (status) {
+              status.textContent = 'Plan ready! View Training screen is queued next in the roadmap.';
+            }
+          }
+        }, 550);
+      }
+      renderAll();
+    }
+
+    function renderStep1() {
+      const firstOfMonth = new Date(state.viewYear, state.viewMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7;
+      const daysInMonth = new Date(state.viewYear, state.viewMonth + 1, 0).getDate();
+      const prevDays = new Date(state.viewYear, state.viewMonth, 0).getDate();
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      let cellsHtml = '';
+      for (let i = 0; i < totalCells; i++) {
+        let dayNum;
+        let cellMonth = state.viewMonth;
+        let cellYear = state.viewYear;
+        let outside = false;
+        if (i < startOffset) {
+          dayNum = prevDays - startOffset + i + 1;
+          cellMonth = state.viewMonth - 1;
+          if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+          outside = true;
+        } else if (i >= startOffset + daysInMonth) {
+          dayNum = i - (startOffset + daysInMonth) + 1;
+          cellMonth = state.viewMonth + 1;
+          if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+          outside = true;
+        } else {
+          dayNum = i - startOffset + 1;
+        }
+        const iso = formatIso(cellYear, cellMonth, dayNum);
+        const dayEvts = CALENDAR_FIXTURES[iso] || [];
+        const classes = ['cal-day'];
+        if (outside) classes.push('is-outside');
+        if (iso === TODAY_ISO) classes.push('is-today');
+        if (iso === state.dayIso) classes.push('is-selected');
+        const dots = dayEvts.slice(0, 3).map((e) => `<span class="cal-dot ${dotClass(e.kind)}"></span>`).join('');
+        cellsHtml += `
+          <button type="button" class="${classes.join(' ')}" data-pick-date="${iso}" data-pick-year="${cellYear}" data-pick-month="${cellMonth}" aria-label="${formatLongDate(iso)}">
+            <span>${dayNum}</span>
+            <span class="cal-day__dots" aria-hidden="true">${dots}</span>
+          </button>
+        `;
+      }
+
+      const dayFixtures = CALENDAR_FIXTURES[state.dayIso] || [];
+      const daySummary = dayFixtures.length
+        ? `${dayFixtures.length} item${dayFixtures.length > 1 ? 's' : ''} on ${formatLongDate(state.dayIso)}: ${dayFixtures.map((f) => f.label).join(' \u2022 ')}`
+        : 'No trainings or events on this day';
+
+      const hourOpts = Array.from({ length: 18 }, (_, k) => String(k + 6).padStart(2, '0'))
+        .map((h) => `<option value="${h}" ${h === state.startHour ? 'selected' : ''}>${h}</option>`).join('');
+      const minOpts = ['00', '15', '30', '45']
+        .map((m) => `<option value="${m}" ${m === state.startMin ? 'selected' : ''}>${m}</option>`).join('');
+
+      stepStage.innerHTML = `
+        <section class="card cal-card">
+          <div class="cal-legend" style="margin-top:0; margin-bottom:12px;">
+            <span class="cal-legend__item"><span class="cal-dot cal-dot--session" aria-hidden="true"></span>Session</span>
+            <span class="cal-legend__item"><span class="cal-dot cal-dot--note" aria-hidden="true"></span>Training note</span>
+            <span class="cal-legend__item"><span class="cal-dot cal-dot--club" aria-hidden="true"></span>Club</span>
+            <span class="cal-legend__item"><span class="cal-dot cal-dot--match" aria-hidden="true"></span>Match</span>
+          </div>
+
+          <div class="cal-month-bar" style="margin-bottom:12px;">
+            <button type="button" class="icon-btn" id="wiz-prev-month" aria-label="Previous month">
+              <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="cal-today-btn" id="wiz-today-btn">Today</button>
+            <h2 class="cal-month-title">${MONTH_NAMES[state.viewMonth]} ${state.viewYear}</h2>
+            <button type="button" class="icon-btn" id="wiz-next-month" aria-label="Next month">
+              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="cal-days">${cellsHtml}</div>
+
+          <p class="wiz-day-status">${daySummary}</p>
+
+          <div>
+            <span class="field-label">Start time</span>
+            <div class="wiz-time-row">
+              <select class="wiz-select tabular" id="wiz-hour" aria-label="Start hour">${hourOpts}</select>
+              <span class="wiz-time-colon" aria-hidden="true">:</span>
+              <select class="wiz-select tabular" id="wiz-min" aria-label="Start minute">${minOpts}</select>
+            </div>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('wiz-prev-month').addEventListener('click', () => {
+        state.viewMonth--;
+        if (state.viewMonth < 0) { state.viewMonth = 11; state.viewYear--; }
+        state.dayIso = formatIso(state.viewYear, state.viewMonth, 1);
+        renderAll();
+      });
+      document.getElementById('wiz-next-month').addEventListener('click', () => {
+        state.viewMonth++;
+        if (state.viewMonth > 11) { state.viewMonth = 0; state.viewYear++; }
+        state.dayIso = formatIso(state.viewYear, state.viewMonth, 1);
+        renderAll();
+      });
+      document.getElementById('wiz-today-btn').addEventListener('click', () => {
+        state.viewYear = 2026;
+        state.viewMonth = 10;
+        state.dayIso = TODAY_ISO;
+        renderAll();
+      });
+      stepStage.querySelectorAll('[data-pick-date]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.dayIso = btn.dataset.pickDate;
+          state.viewYear = Number(btn.dataset.pickYear);
+          state.viewMonth = Number(btn.dataset.pickMonth);
+          renderAll();
+        });
+      });
+      document.getElementById('wiz-hour').addEventListener('change', (e) => {
+        state.startHour = e.target.value;
+        renderSidebar();
+      });
+      document.getElementById('wiz-min').addEventListener('change', (e) => {
+        state.startMin = e.target.value;
+        renderSidebar();
+      });
+    }
+
+    function renderStep2() {
+      const durations = [
+        {
+          min: 30,
+          icon: 'timer',
+          title: '30 min \u2022 Focused Block',
+          rec: true,
+          desc: 'Recommended \u2014 Shorter fit after 2 sessions yesterday. Focuses warm-up, sharp drill sets, and quick cool-down.'
+        },
+        {
+          min: 60,
+          icon: 'alarm-clock',
+          title: '60 min \u2022 Standard Session',
+          rec: false,
+          desc: 'Balanced club training covering dynamic warm-up, progressive technical drills, and conditioned point play.'
+        },
+        {
+          min: 90,
+          icon: 'hourglass',
+          title: '90 min \u2022 Extended Endurance',
+          rec: false,
+          desc: 'Deep multi-pattern training with longer rally blocks, footwork stamina circuits, and tactical combinations.'
+        },
+        {
+          min: 120,
+          icon: 'clock',
+          title: '120 min \u2022 Full Match Block',
+          rec: false,
+          desc: 'Long-format training block combining multi-feed conditioning, full-court routines, and simulated sets.'
+        }
+      ];
+      const active = durations.find((d) => d.min === state.duration) || durations[0];
+
+      stepStage.innerHTML = `
+        <p class="wiz-subhead-summary tabular">Starts ${state.startHour}:${state.startMin} &bull; Ends ${calcEndTime()}</p>
+        <div class="wiz-tile-grid wiz-tile-grid--4" role="group" aria-label="Session duration">
+          ${durations.map((d) => {
+            const on = state.duration === d.min;
+            return `
+              <button type="button" class="wiz-tile ${on ? 'is-selected' : ''}" data-duration="${d.min}" aria-pressed="${on}">
+                ${d.rec ? '<span class="wiz-tile__dot" title="Recommended" aria-hidden="true"></span>' : ''}
+                <span class="wiz-tile__icon" aria-hidden="true">
+                  <span class="ui-icon" data-lucide="${d.icon}"></span>
+                </span>
+                <span class="wiz-tile__val tabular">${d.min}</span>
+                <span class="wiz-tile__sub">min</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <section class="wiz-detail-box" aria-live="polite">
+          <div class="wiz-detail-box__head">
+            <div class="wiz-detail-box__lead">
+              <span class="wiz-tile__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="${active.icon}"></span>
+              </span>
+              <h2 class="wiz-detail-box__title tabular">${active.title}</h2>
+            </div>
+            <span class="chip chip--mint tabular">${state.startHour}:${state.startMin} \u2013 ${calcEndTime()}</span>
+          </div>
+          <p class="wiz-detail-box__desc">${active.desc}</p>
+        </section>
+      `;
+      stepStage.querySelectorAll('[data-duration]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.duration = Number(btn.dataset.duration);
+          renderAll();
+        });
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStep3() {
+      const locTrim = state.location.trim();
+      const courtTrim = state.court.trim();
+      const hasVenue = Boolean(locTrim || courtTrim);
+      const previewText = [locTrim, courtTrim].filter(Boolean).join(' \u2022 ');
+
+      stepStage.innerHTML = `
+        <section class="card" style="display:grid; gap:8px;">
+          <label class="field-label" style="margin-bottom:0;" for="wiz-location">Location (optional)</label>
+          <input class="dark-input" id="wiz-location" type="text" autocomplete="off" placeholder="e.g. City Badminton Club" value="${escapeHtml(state.location)}">
+          <p class="field-hint" style="margin-top:2px;">Type 2+ letters to pick a previously used venue (e.g. Ci, Ha, He).</p>
+          <div class="wiz-autocomplete-list" id="wiz-loc-suggestions" hidden role="listbox" aria-label="Previous locations"></div>
+        </section>
+
+        <section class="card" style="display:grid; gap:8px;">
+          <label class="field-label" style="margin-bottom:0;" for="wiz-court">Court (optional)</label>
+          <input class="dark-input" id="wiz-court" type="text" placeholder="e.g. Court 3" value="${escapeHtml(state.court)}">
+        </section>
+
+        <section class="wiz-detail-box" id="wiz-venue-preview-box" aria-live="polite" ${hasVenue ? '' : 'hidden'}>
+          <div class="wiz-detail-box__head">
+            <h2 class="wiz-detail-box__title">Session Venue Preview</h2>
+            <span class="chip chip--mint">Added</span>
+          </div>
+          <p class="wiz-detail-box__desc" id="wiz-venue-preview">${escapeHtml(previewText)}</p>
+        </section>
+      `;
+
+      const locInput = document.getElementById('wiz-location');
+      const courtInput = document.getElementById('wiz-court');
+      const suggBox = document.getElementById('wiz-loc-suggestions');
+      const venueBox = document.getElementById('wiz-venue-preview-box');
+      const venueText = document.getElementById('wiz-venue-preview');
+
+      function updateVenuePreview() {
+        const text = [state.location.trim(), state.court.trim()].filter(Boolean).join(' \u2022 ');
+        venueBox.hidden = !text;
+        venueText.textContent = text;
+        renderSidebar();
+      }
+
+      function updateLocationSuggestions(forceHide) {
+        const q = state.location.trim().toLowerCase();
+        if (forceHide || q.length < 2) {
+          suggBox.hidden = true;
+          suggBox.innerHTML = '';
+          return;
+        }
+        const matches = PREVIOUS_LOCATIONS.filter((v) => v.toLowerCase().startsWith(q));
+        if (!matches.length) {
+          suggBox.hidden = false;
+          suggBox.innerHTML = `<p class="wiz-autocomplete-empty">No previous location starting with &ldquo;${escapeHtml(state.location.trim())}&rdquo;.</p>`;
+          return;
+        }
+        if (matches.length === 1 && matches[0].toLowerCase() === q) {
+          suggBox.hidden = true;
+          suggBox.innerHTML = '';
+          return;
+        }
+        suggBox.hidden = false;
+        suggBox.innerHTML = matches.map((m) => {
+          const head = escapeHtml(m.slice(0, q.length));
+          const tail = escapeHtml(m.slice(q.length));
+          return `
+            <button type="button" class="wiz-autocomplete-item" role="option" data-pick-loc="${escapeHtml(m)}">
+              <span><strong>${head}</strong>${tail}</span>
+              <span class="chip chip--teal" style="min-height:22px;font-size:0.68rem;">Previous</span>
+            </button>
+          `;
+        }).join('');
+        suggBox.querySelectorAll('[data-pick-loc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.location = btn.dataset.pickLoc;
+            locInput.value = state.location;
+            updateLocationSuggestions(true);
+            updateVenuePreview();
+          });
+        });
+      }
+
+      locInput.addEventListener('input', (e) => {
+        state.location = e.target.value;
+        updateLocationSuggestions(false);
+        updateVenuePreview();
+      });
+
+      courtInput.addEventListener('input', (e) => {
+        state.court = e.target.value;
+        updateVenuePreview();
+      });
+    }
+
+    function renderStep4() {
+      const playerOptions = [
+        { count: 0, title: 'Alone', sub: '1 player', luc: 'user', desc: 'Solo court setup \u2014 tailored for shadow footwork, serve precision, and single-player feeding drills.' },
+        { count: 1, title: '1 other', sub: '2 players', custom: 'players-2', desc: '1-on-1 half-court or full-court partner drills, cooperative rallies, and alternating feed sets.' },
+        { count: 2, title: '2 others', sub: '3 players', custom: 'players-3', desc: '3-player rotation (1 feeder or 2-vs-1 pressure drills) with structured active recovery turns.' },
+        { count: 3, title: '3 others', sub: '4 players', custom: 'players-4', desc: 'Full doubles rotation \u2014 flat drive battles, front-back transitions, and realistic doubles sets.' }
+      ];
+
+      const activeOpt = playerOptions.find((o) => o.count === state.othersCount) || playerOptions[0];
+      const usedSlots = state.guests + state.friendIds.length;
+      const cap = state.othersCount;
+
+      const detailHtml = cap === 0
+        ? `
+          <section class="wiz-detail-box" aria-live="polite">
+            <div class="wiz-detail-box__head">
+              <div class="wiz-detail-box__lead">
+                <span class="wiz-tile__icon" aria-hidden="true">
+                  <span class="ui-icon" data-lucide="user"></span>
+                </span>
+                <h2 class="wiz-detail-box__title">Just me &bull; 1 player total</h2>
+              </div>
+              <span class="chip chip--mint">Solo</span>
+            </div>
+            <p class="wiz-detail-box__desc">${activeOpt.desc}</p>
+          </section>
+        `
+        : `
+          <section class="wiz-detail-box" aria-label="Companions on court">
+            <div class="wiz-detail-box__head">
+              <div>
+                <h2 class="wiz-detail-box__title">Who\u2019s with you on court?</h2>
+                <p class="wiz-detail-box__desc" style="margin-top:3px;">${activeOpt.desc}</p>
+              </div>
+              <span class="wiz-companions__count tabular" id="wiz-companion-count">${usedSlots} / ${cap} selected</span>
+            </div>
+
+            <div class="wiz-stepper-row">
+              <span class="wiz-option__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="user-plus"></span>
+              </span>
+              <div>
+                <div class="wiz-option__title">Guest</div>
+                <div class="wiz-option__desc">Player(s) without a Smashi account</div>
+              </div>
+              <div class="wiz-stepper">
+                <button type="button" class="wiz-step-btn" id="guest-minus" ${state.guests <= 0 ? 'disabled' : ''} aria-label="Decrease guests">
+                  <span class="ui-icon" data-lucide="minus" aria-hidden="true"></span>
+                </button>
+                <span class="wiz-step-val tabular">${state.guests}</span>
+                <button type="button" class="wiz-step-btn" id="guest-plus" ${usedSlots >= cap ? 'disabled' : ''} aria-label="Increase guests">
+                  <span class="ui-icon" data-lucide="plus" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <p class="wiz-section-kicker" style="margin-top:2px;">Your friends</p>
+            <div class="wiz-search-field">
+              <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+              <input id="wiz-friend-search" type="search" autocomplete="off" placeholder="Search friends (type 2+ letters, e.g. Ar, Al, Sa)..." value="${escapeHtml(state.friendSearch)}" aria-label="Search friends by first letters">
+            </div>
+            <div class="wiz-stack" id="wiz-friend-list" style="gap:10px;"></div>
+            <div id="wiz-friend-more" style="display:grid;"></div>
+          </section>
+        `;
+
+      stepStage.innerHTML = `
+        <div class="wiz-tile-grid wiz-tile-grid--4" role="group" aria-label="Players on court">
+          ${playerOptions.map((o) => {
+            const on = state.othersCount === o.count;
+            const iconAttr = o.custom ? `data-custom-icon="${o.custom}"` : `data-lucide="${o.luc}"`;
+            return `
+              <button type="button" class="wiz-tile ${on ? 'is-selected' : ''}" data-others="${o.count}" aria-pressed="${on}">
+                <span class="wiz-tile__icon" aria-hidden="true">
+                  <span class="ui-icon" ${iconAttr}></span>
+                </span>
+                <span class="wiz-tile__title">${o.title}</span>
+                <span class="wiz-tile__sub tabular">${o.sub}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${detailHtml}
+      `;
+
+      function renderFriendList(animateFrom) {
+        const listEl = document.getElementById('wiz-friend-list');
+        const moreEl = document.getElementById('wiz-friend-more');
+        if (!listEl || !moreEl) return;
+        const q = state.friendSearch.trim().toLowerCase();
+        const filtered = q.length >= 2
+          ? FRIENDS.filter((f) => f.name.toLowerCase().startsWith(q))
+          : FRIENDS;
+        if (!filtered.length) {
+          listEl.innerHTML = `<p class="wiz-autocomplete-empty">No friends starting with &ldquo;${escapeHtml(state.friendSearch.trim())}&rdquo;.</p>`;
+          moreEl.innerHTML = '';
+          return;
+        }
+        const shownCount = Math.min(filtered.length, state.visibleFriendsCount);
+        const visible = filtered.slice(0, shownCount);
+        const revealStart = typeof animateFrom === 'number' ? animateFrom : shownCount;
+
+        listEl.innerHTML = visible.map((f, idx) => {
+          const picked = state.friendIds.includes(f.id);
+          const avatarTone = f.tone === 'sand' ? 'avatar avatar--sand' : f.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+          const isNew = idx >= revealStart;
+          const delayStyle = isNew ? `style="--delay:${(idx - revealStart) * 45}ms;"` : '';
+          return `
+            <button type="button" class="wiz-friend-btn ${picked ? 'is-selected' : ''} ${isNew ? 'is-newly-shown' : ''}" ${delayStyle} data-friend="${f.id}" aria-pressed="${picked}">
+              <span class="${avatarTone}">${f.initials}</span>
+              <span>
+                <span class="wiz-option__title" style="display:block;">${f.name}</span>
+                <span class="wiz-option__desc" style="display:block;">${f.level}</span>
+              </span>
+              <span class="wiz-friend-check" aria-hidden="true">
+                <span class="ui-icon" data-lucide="check"></span>
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        if (filtered.length > shownCount) {
+          moreEl.innerHTML = `
+            <button type="button" class="wiz-show-more-btn" id="btn-friends-more">
+              <span>Show more</span>
+              <span class="ui-icon" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+          `;
+          document.getElementById('btn-friends-more').addEventListener('click', () => {
+            const prev = state.visibleFriendsCount;
+            state.visibleFriendsCount += 4;
+            renderFriendList(prev);
+          });
+        } else if (filtered.length > 4 && state.visibleFriendsCount > 4) {
+          moreEl.innerHTML = `
+            <button type="button" class="wiz-show-more-btn" id="btn-friends-less">
+              <span>Show less</span>
+              <span class="ui-icon" data-lucide="chevron-up" aria-hidden="true"></span>
+            </button>
+          `;
+          document.getElementById('btn-friends-less').addEventListener('click', () => {
+            state.visibleFriendsCount = 4;
+            renderFriendList();
+          });
+        } else {
+          moreEl.innerHTML = '';
+        }
+
+        listEl.querySelectorAll('[data-friend]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.friend;
+            if (state.friendIds.includes(id)) {
+              state.friendIds = state.friendIds.filter((x) => x !== id);
+            } else if (state.guests + state.friendIds.length < state.othersCount) {
+              state.friendIds.push(id);
+            } else {
+              setToast(`Up to ${state.othersCount} companion slot${state.othersCount > 1 ? 's' : ''} available.`);
+              return;
+            }
+            renderAll();
+          });
+        });
+        applyIcons();
+      }
+
+      if (cap > 0) {
+        renderFriendList();
+        const friendSearchInput = document.getElementById('wiz-friend-search');
+        if (friendSearchInput) {
+          friendSearchInput.addEventListener('input', (e) => {
+            state.friendSearch = e.target.value;
+            state.visibleFriendsCount = 4;
+            renderFriendList();
+          });
+        }
+      }
+
+      stepStage.querySelectorAll('[data-others]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextCap = Number(btn.dataset.others);
+          state.othersCount = nextCap;
+          while (state.guests + state.friendIds.length > nextCap) {
+            if (state.guests > 0) state.guests--;
+            else state.friendIds.pop();
+          }
+          renderAll();
+        });
+      });
+
+      const minusBtn = document.getElementById('guest-minus');
+      const plusBtn = document.getElementById('guest-plus');
+      if (minusBtn) {
+        minusBtn.addEventListener('click', () => {
+          if (state.guests > 0) { state.guests--; renderAll(); }
+        });
+      }
+      if (plusBtn) {
+        plusBtn.addEventListener('click', () => {
+          if (state.guests + state.friendIds.length < state.othersCount) {
+            state.guests++;
+            renderAll();
+          }
+        });
+      }
+    }
+
+    function renderStep5() {
+      const modes = [
+        { id: 'single', title: 'Single shuttle', sub: '1 shuttle in play', icon: 'shuttlecock' },
+        { id: 'multi', title: 'Multi shuttle', sub: 'Feed drills & speed', icon: 'multi-shuttle' }
+      ];
+      let detailTitle = 'Single shuttle';
+      let detailDesc = 'One shuttle at a time \u2014 natural rally timing, court recovery, and realistic point transitions.';
+      if (state.shuttles.length === 2) {
+        detailTitle = 'Single & Multi shuttle';
+        detailDesc = 'Combines high-tempo multi-shuttle feeding for stroke repetition with single-shuttle live rally transitions.';
+      } else if (state.shuttles[0] === 'multi') {
+        detailTitle = 'Multi shuttle';
+        detailDesc = 'Continuous multi-shuttle feeding \u2014 builds explosive footwork, rapid recovery, and high shot volume.';
+      }
+
+      stepStage.innerHTML = `
+        <div class="wiz-tile-grid wiz-tile-grid--2" role="group" aria-label="Shuttle setup">
+          ${modes.map((m) => {
+            const on = state.shuttles.includes(m.id);
+            const multiCls = m.id === 'multi' ? 'wiz-tile__icon--multi' : '';
+            return `
+              <button type="button" class="wiz-tile wiz-tile--tall ${on ? 'is-selected' : ''}" data-shuttle-mode="${m.id}" aria-pressed="${on}">
+                <span class="wiz-tile__icon wiz-tile__icon--shuttle ${multiCls}" aria-hidden="true">
+                  <span class="ui-icon" data-custom-icon="${m.icon}"></span>
+                </span>
+                <span class="wiz-tile__title">${m.title}</span>
+                <span class="wiz-tile__sub">${m.sub}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <section class="wiz-detail-box" aria-live="polite">
+          <div class="wiz-detail-box__head">
+            <h2 class="wiz-detail-box__title">${detailTitle}</h2>
+            <span class="chip chip--mint">${state.shuttles.length === 2 ? 'Combined' : 'Selected'}</span>
+          </div>
+          <p class="wiz-detail-box__desc">${detailDesc}</p>
+        </section>
+      `;
+
+      stepStage.querySelectorAll('[data-shuttle-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.dataset.shuttleMode;
+          if (state.shuttles.includes(mode)) {
+            if (state.shuttles.length === 1) return;
+            state.shuttles = state.shuttles.filter((x) => x !== mode);
+          } else {
+            state.shuttles.push(mode);
+          }
+          renderAll();
+        });
+      });
+    }
+
+    function renderStep6() {
+      const zoneObj = TACTICS_ZONES.find((z) => z.id === state.tacticsZone) || TACTICS_ZONES[0];
+      const focusModes = [
+        {
+          id: 'technique',
+          title: 'Technique',
+          sub: 'Strokes & footwork',
+          icon: 'focus-technique',
+          tag: state.techniques.length ? `${state.techniques.length}` : '',
+          sand: false
+        },
+        {
+          id: 'tactics',
+          title: 'Tactics',
+          sub: 'Court zones',
+          icon: 'focus-tactics',
+          tag: state.focusMode === 'tactics' ? zoneObj.short : '',
+          sand: false
+        },
+        {
+          id: 'match',
+          title: 'Match prep',
+          sub: 'Game intensity',
+          icon: 'focus-match',
+          tag: '',
+          sand: true
+        }
+      ];
+
+      let detailBody = '';
+      if (state.focusMode === 'technique') {
+        detailBody = `
+          <section class="wiz-detail-box" aria-live="polite">
+            <div class="wiz-detail-box__head">
+              <div>
+                <h2 class="wiz-detail-box__title">Which techniques would you like to improve?</h2>
+                <p class="wiz-detail-box__desc" style="margin-top:3px;">Tap strokes or footwork patterns to include in your drill blocks.</p>
+              </div>
+              <span class="chip chip--mint tabular">${state.techniques.length} selected</span>
+            </div>
+            <div class="wiz-shot-grid">
+              ${TECHNIQUE_SHOTS.map((s) => {
+                const picked = state.techniques.includes(s.id);
+                const iconAttr = s.luc ? `data-lucide="${s.luc}"` : `data-custom-icon="${s.icon}"`;
+                return `
+                  <button type="button" class="wiz-shot-tile ${picked ? 'is-selected' : ''}" data-shot="${s.id}" aria-pressed="${picked}">
+                    <span class="ui-icon" ${iconAttr} aria-hidden="true"></span>
+                    <span>${s.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      } else if (state.focusMode === 'tactics') {
+        detailBody = `
+          <section class="wiz-detail-box" aria-live="polite">
+            <div class="wiz-detail-box__head">
+              <div>
+                <h2 class="wiz-detail-box__title">Which court area would you like to focus on?</h2>
+                <p class="wiz-detail-box__desc" style="margin-top:3px;">Select a court zone to anchor your tactical movement patterns.</p>
+              </div>
+              <span class="chip chip--mint">${zoneObj.label}</span>
+            </div>
+            <div class="wiz-tile-grid wiz-tile-grid--4" role="group" aria-label="Court area">
+              ${TACTICS_ZONES.map((z) => {
+                const on = state.tacticsZone === z.id;
+                return `
+                  <button type="button" class="wiz-tile ${on ? 'is-selected' : ''}" data-zone="${z.id}" aria-pressed="${on}">
+                    <span class="wiz-tile__icon wiz-tile__icon--court" aria-hidden="true">
+                      <span class="ui-icon" data-custom-icon="${z.icon}"></span>
+                    </span>
+                    <span class="wiz-tile__title">${z.short}</span>
+                    <span class="wiz-tile__sub">court</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <p class="wiz-detail-note"><strong>${zoneObj.label}:</strong> ${zoneObj.desc}</p>
+          </section>
+        `;
+      } else {
+        detailBody = `
+          <section class="wiz-detail-box" aria-live="polite">
+            <div class="wiz-detail-box__head">
+              <div class="wiz-detail-box__lead">
+                <span class="wiz-tile__icon wiz-tile__icon--sand" aria-hidden="true">
+                  <span class="ui-icon" data-custom-icon="focus-match"></span>
+                </span>
+                <h2 class="wiz-detail-box__title">Match preparation &bull; Point play</h2>
+              </div>
+              <span class="chip chip--sand">Match mode</span>
+            </div>
+            <p class="wiz-detail-box__desc">Simulates tournament tempo with serve-and-return routines, tactical point construction, score-pressure sets, and realistic recovery windows.</p>
+          </section>
+        `;
+      }
+
+      stepStage.innerHTML = `
+        <div class="wiz-tile-grid wiz-tile-grid--3" role="group" aria-label="Training focus">
+          ${focusModes.map((m) => {
+            const on = state.focusMode === m.id;
+            return `
+              <button type="button" class="wiz-tile wiz-tile--tall ${on ? 'is-selected' : ''}" data-focus-mode="${m.id}" aria-pressed="${on}">
+                ${m.tag ? `<span class="wiz-tile__tag tabular">${m.tag}</span>` : ''}
+                <span class="wiz-tile__icon ${m.sand ? 'wiz-tile__icon--sand' : ''}" aria-hidden="true">
+                  <span class="ui-icon" data-custom-icon="${m.icon}"></span>
+                </span>
+                <span class="wiz-tile__title">${m.title}</span>
+                <span class="wiz-tile__sub">${m.sub}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${detailBody}
+      `;
+
+      stepStage.querySelectorAll('[data-focus-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.focusMode = btn.dataset.focusMode;
+          renderAll();
+        });
+      });
+      stepStage.querySelectorAll('[data-shot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const shot = btn.dataset.shot;
+          state.focusMode = 'technique';
+          if (state.techniques.includes(shot)) {
+            if (state.techniques.length > 1) {
+              state.techniques = state.techniques.filter((x) => x !== shot);
+            }
+          } else {
+            state.techniques.push(shot);
+          }
+          renderAll();
+        });
+      });
+      stepStage.querySelectorAll('[data-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.focusMode = 'tactics';
+          state.tacticsZone = btn.dataset.zone;
+          renderAll();
+        });
+      });
+    }
+
+    function renderStep7() {
+      const levels = [
+        {
+          id: 'light',
+          title: 'Light',
+          sub: 'Recovery pace',
+          icon: 'leaf',
+          toneClass: '',
+          detailClass: '',
+          chipClass: 'chip--mint',
+          rec: true,
+          badge: 'Recommended',
+          desc: 'Keep it light \u2014 2 sessions yesterday. Emphasizes clean shuttle touch, relaxed breathing, and longer rest ratios.'
+        },
+        {
+          id: 'moderate',
+          title: 'Moderate',
+          sub: 'Steady work',
+          icon: 'gauge',
+          toneClass: 'wiz-tile--moderate',
+          detailClass: 'wiz-detail-box--moderate',
+          chipClass: 'chip--moderate',
+          rec: false,
+          badge: 'Balanced',
+          desc: 'Recommended for most sessions. Sustains crisp footwork speed and controlled aerobic rally intensity.'
+        },
+        {
+          id: 'hard',
+          title: 'Hard',
+          sub: 'Max push',
+          icon: 'flame',
+          toneClass: 'wiz-tile--hard',
+          detailClass: 'wiz-detail-box--hard',
+          chipClass: 'chip--hard',
+          rec: false,
+          badge: 'High load',
+          desc: 'Recommended when building intensity. High work-to-rest stress with explosive corners and multi-shuttle pressure.'
+        }
+      ];
+      const active = levels.find((l) => l.id === state.intensity) || levels[0];
+
+      stepStage.innerHTML = `
+        <div class="wiz-tile-grid wiz-tile-grid--3" role="group" aria-label="Session intensity">
+          ${levels.map((l) => {
+            const on = state.intensity === l.id;
+            return `
+              <button type="button" class="wiz-tile wiz-tile--tall ${l.toneClass} ${on ? 'is-selected' : ''}" data-intensity="${l.id}" aria-pressed="${on}">
+                ${l.rec ? '<span class="wiz-tile__dot" title="Recommended" aria-hidden="true"></span>' : ''}
+                <span class="wiz-tile__icon" aria-hidden="true">
+                  <span class="ui-icon" data-lucide="${l.icon}"></span>
+                </span>
+                <span class="wiz-tile__title">${l.title}</span>
+                <span class="wiz-tile__sub">${l.sub}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        <section class="wiz-detail-box ${active.detailClass}" aria-live="polite">
+          <div class="wiz-detail-box__head">
+            <div class="wiz-detail-box__lead">
+              <span class="wiz-tile__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="${active.icon}"></span>
+              </span>
+              <h2 class="wiz-detail-box__title">${active.title} intensity</h2>
+            </div>
+            <span class="chip ${active.chipClass}">${active.badge}</span>
+          </div>
+          <p class="wiz-detail-box__desc">${active.desc}</p>
+        </section>
+      `;
+      stepStage.querySelectorAll('[data-intensity]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.intensity = btn.dataset.intensity;
+          renderAll();
+        });
+      });
+    }
+
+    function renderStep8() {
+      const rows = [
+        { label: 'Day', val: summarizeStepValue(1), editStep: 1 },
+        { label: 'Start', val: `${state.startHour}:${state.startMin}`, editStep: 1 },
+        { label: 'Duration', val: `${state.duration} min (${state.startHour}:${state.startMin}\u2013${calcEndTime()})`, editStep: 2 },
+        { label: 'Location & court', val: summarizeStepValue(3), editStep: 3 },
+        { label: 'Players', val: summarizePlayers(), editStep: 4 },
+        { label: 'Shuttle', val: summarizeShuttle(), editStep: 5 },
+        { label: 'Focus', val: summarizeFocus(), editStep: 6 },
+        { label: 'Intensity', val: summarizeStepValue(7), editStep: 7 }
+      ];
+      stepStage.innerHTML = `
+        <section class="card wiz-review-card" aria-label="Review training setup">
+          ${rows.map((r) => `
+            <div class="wiz-review-row">
+              <div>
+                <div class="wiz-review-label">${r.label}</div>
+                <div class="wiz-review-val tabular">${r.val}</div>
+              </div>
+              <button type="button" class="wiz-edit-btn" data-edit-step="${r.editStep}">Edit</button>
+            </div>
+          `).join('')}
+        </section>
+      `;
+      stepStage.querySelectorAll('[data-edit-step]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.editStep)));
+      });
+    }
+
+    function renderStep9() {
+      const hideShuttle = ctlShuttle.value === 'hide';
+      stepStage.innerHTML = `
+        <section class="card wiz-building-card" aria-live="polite">
+          <div class="wiz-building-halo ${hideShuttle ? 'no-shuttle' : ''}">
+            <img src="./home-assets/shuttlecock-hero.png" alt="">
+          </div>
+          <h2 class="wiz-building-title">Building your training...</h2>
+          <p class="wiz-building-sub" id="wiz-build-status">Shaping warm-up, work, and cool-down for you...</p>
+          <div class="wiz-build-track" role="progressbar" aria-label="Generating training plan" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${state.buildProgress}">
+            <div class="wiz-build-fill" id="wiz-build-fill" style="width:${state.buildProgress}%;"></div>
+          </div>
+          <div class="cal-empty-actions" style="margin-top:8px;">
+            <button type="button" class="btn-pill-ghost btn-pill-ghost--back" id="btn-back-review">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Back to Review</span>
+            </button>
+            <a href="./calendar.html" class="btn-pill-mint" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Open Calendar</span>
+            </a>
+          </div>
+        </section>
+      `;
+      document.getElementById('btn-back-review').addEventListener('click', () => goToStep(8));
+    }
+
+    function renderSidebar() {
+      sidebarSteps.innerHTML = STEP_TITLES.map((title, idx) => {
+        const num = idx + 1;
+        const current = state.step === num;
+        return `
+          <button type="button" class="wiz-sidebar-step ${current ? 'is-current' : ''}" data-jump-step="${num}">
+            <span class="wiz-sidebar-num tabular">${num}</span>
+            <span>
+              <strong style="display:block;">${title}</strong>
+              <span class="wiz-sidebar-val tabular">${summarizeStepValue(num)}</span>
+            </span>
+          </button>
+        `;
+      }).join('');
+      sidebarSteps.querySelectorAll('[data-jump-step]').forEach((btn) => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.jumpStep)));
+      });
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      const role = ctlRole.value;
+      desktopAdminLink.hidden = role !== 'web-admin';
+      if (role === 'mobile') {
+        surfaceBanner.hidden = true;
+      } else if (role === 'web-player') {
+        surfaceBanner.hidden = false;
+        surfaceBanner.textContent = 'Web preview: Responsive desktop layout shown; consumer web gating stays isolated until enabled.';
+      } else {
+        surfaceBanner.hidden = false;
+        surfaceBanner.textContent = 'Web Admin preview: Admin link stays isolated in the header; training wizard remains player-facing.';
+      }
+
+      wizPromptRow.classList.toggle('no-shuttle', ctlShuttle.value === 'hide');
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      const isBuilding = state.step === 9;
+      wizTopbar.hidden = isBuilding;
+      wizPromptRow.hidden = isBuilding;
+      wizBottomDock.hidden = isBuilding;
+
+      if (!isBuilding) {
+        stepKicker.textContent = `Design a Training \u2022 Step ${state.step} of 8`;
+        wizProgressBar.setAttribute('aria-valuenow', String(state.step));
+        wizProgressFill.style.width = `${(state.step / 8) * 100}%`;
+        const [title, sub] = STEP_PROMPTS[state.step];
+        promptTitle.textContent = title;
+        promptSub.textContent = sub;
+
+        btnDockBack.disabled = state.step === 1;
+        btnDockBack.style.opacity = state.step === 1 ? '0.48' : '1';
+
+        if (state.step === 8) {
+          nextLabel.textContent = 'Generate my training';
+          nextIcon.dataset.lucide = 'sparkles';
+        } else {
+          nextLabel.textContent = 'Continue';
+          nextIcon.dataset.lucide = 'arrow-right';
+        }
+      }
+
+      if (state.step === 1) renderStep1();
+      else if (state.step === 2) renderStep2();
+      else if (state.step === 3) renderStep3();
+      else if (state.step === 4) renderStep4();
+      else if (state.step === 5) renderStep5();
+      else if (state.step === 6) renderStep6();
+      else if (state.step === 7) renderStep7();
+      else if (state.step === 8) renderStep8();
+      else renderStep9();
+
+      renderSidebar();
+      syncPreviewHarness();
+      applyIcons();
+    }
+
+    document.getElementById('btn-top-back').addEventListener('click', () => {
+      if (state.step > 1) goToStep(state.step - 1);
+      else location.href = './home.html';
+    });
+    btnDockBack.addEventListener('click', () => {
+      if (state.step > 1) goToStep(state.step - 1);
+    });
+    btnDockNext.addEventListener('click', () => {
+      if (state.step < 9) goToStep(state.step + 1);
+    });
+
+    ctlStep.addEventListener('change', () => goToStep(Number(ctlStep.value)));
+    ctlViewport.addEventListener('change', () => {
+      syncPreviewHarness();
+      setToast('Preview updated — synthetic fixtures only, no live backend calls.');
+    });
+    ctlShuttle.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated — shuttlecock overlay toggled without shifting layout.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreviewHarness();
+      setToast('Preview updated — switched Surface / Role and synced Viewport.');
+    });
+
+    document.querySelectorAll('.desktop-nav [data-action]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        setToast(`Design preview only: ${el.dataset.action}.`);
+      });
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

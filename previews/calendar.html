@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Calendar — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=13">
+  <link rel="stylesheet" href="./app-shell.css?v=20">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -213,7 +213,7 @@
   <dialog class="smashi-dialog" id="add-event-dialog" aria-labelledby="add-dialog-title">
     <div class="smashi-dialog__head">
       <h2 class="smashi-dialog__title" id="add-dialog-title">Add event</h2>
-      <button type="button" class="icon-btn" id="close-add-dialog" aria-label="Close Add event dialog">
+      <button type="button" class="icon-btn icon-btn--close" id="close-add-dialog" aria-label="Close Add event dialog">
         <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
       </button>
     </div>
@@ -510,11 +510,12 @@
     }
 
     function applyIcons() {
+      const v = '20';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
-        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg")`);
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
       document.querySelectorAll('[data-custom-icon]').forEach((el) => {
-        el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg")`);
+        el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=${v}")`);
       });
     }
 
@@ -931,9 +932,8 @@
       });
     }
 
-    function triggerDesignTraining(contextTitle) {
-      const prefix = contextTitle ? ` (${contextTitle})` : '';
-      setToast(`Mobile action${prefix}: opens the Design a Training wizard.`);
+    function triggerDesignTraining() {
+      location.href = `./design-training.html?date=${encodeURIComponent(selectedIso)}`;
     }
 
     function updateDesktopScale() {
