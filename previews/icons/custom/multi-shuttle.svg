@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="32" viewBox="0 0 56 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(11.5 16) scale(0.90) rotate(22) translate(-16 -16)">
+    <path d="M 12.6 23.6 C 12.6 28.2 19.4 28.2 19.4 23.6" stroke-width="1.85" />
+    <path d="M 12.6 23.6 H 19.4 M 12.4 21.8 H 19.6 M 12.6 23.6 L 12.4 21.8 M 19.4 23.6 L 19.6 21.8" stroke-width="1.75" />
+    <path d="M 12.4 21.8 L 8.4 7.8 A 1.9 2.0 0 0 1 12.2 7.0 A 1.9 2.0 0 0 1 16.0 6.6 A 1.9 2.0 0 0 1 19.8 7.0 A 1.9 2.0 0 0 1 23.6 7.8 L 19.6 21.8" stroke-width="1.85" />
+    <path d="M 12.2 7.0 L 14.2 21.8 M 16.0 6.6 L 16.0 21.8 M 19.8 7.0 L 17.8 21.8" stroke-width="1.5" />
+    <path d="M 10.6 15.6 H 21.4" stroke-width="1.6" />
+  </g>
+  <g transform="translate(28 16) scale(0.90) rotate(22) translate(-16 -16)">
+    <path d="M 12.6 23.6 C 12.6 28.2 19.4 28.2 19.4 23.6" stroke-width="1.85" />
+    <path d="M 12.6 23.6 H 19.4 M 12.4 21.8 H 19.6 M 12.6 23.6 L 12.4 21.8 M 19.4 23.6 L 19.6 21.8" stroke-width="1.75" />
+    <path d="M 12.4 21.8 L 8.4 7.8 A 1.9 2.0 0 0 1 12.2 7.0 A 1.9 2.0 0 0 1 16.0 6.6 A 1.9 2.0 0 0 1 19.8 7.0 A 1.9 2.0 0 0 1 23.6 7.8 L 19.6 21.8" stroke-width="1.85" />
+    <path d="M 12.2 7.0 L 14.2 21.8 M 16.0 6.6 L 16.0 21.8 M 19.8 7.0 L 17.8 21.8" stroke-width="1.5" />
+    <path d="M 10.6 15.6 H 21.4" stroke-width="1.6" />
+  </g>
+  <g transform="translate(44.5 16) scale(0.90) rotate(22) translate(-16 -16)">
+    <path d="M 12.6 23.6 C 12.6 28.2 19.4 28.2 19.4 23.6" stroke-width="1.85" />
+    <path d="M 12.6 23.6 H 19.4 M 12.4 21.8 H 19.6 M 12.6 23.6 L 12.4 21.8 M 19.4 23.6 L 19.6 21.8" stroke-width="1.75" />
+    <path d="M 12.4 21.8 L 8.4 7.8 A 1.9 2.0 0 0 1 12.2 7.0 A 1.9 2.0 0 0 1 16.0 6.6 A 1.9 2.0 0 0 1 19.8 7.0 A 1.9 2.0 0 0 1 23.6 7.8 L 19.6 21.8" stroke-width="1.85" />
+    <path d="M 12.2 7.0 L 14.2 21.8 M 16.0 6.6 L 16.0 21.8 M 19.8 7.0 L 17.8 21.8" stroke-width="1.5" />
+    <path d="M 10.6 15.6 H 21.4" stroke-width="1.6" />
+  </g>
+</svg>
