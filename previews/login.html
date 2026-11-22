@@ -20,7 +20,7 @@
           <label for="ctl-viewport">Viewport</label>
           <select id="ctl-viewport">
             <option value="auto">Responsive (auto)</option>
-            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
             <option value="mobile-320">Narrow 320px</option>
             <option value="desktop-1280">Desktop 1280px</option>
           </select>
@@ -123,7 +123,17 @@
       }
     }
 
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
     function syncPreview() {
+      syncRoleViewport(false);
       const vp = ctlViewport.value;
       stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
       if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
@@ -153,7 +163,10 @@
     }
 
     ctlViewport.addEventListener('change', syncPreview);
-    ctlRole.addEventListener('change', syncPreview);
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreview();
+    });
     window.addEventListener('resize', updateDesktopScale);
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(updateDesktopScale).observe(authViewport);

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=12">
+  <link rel="stylesheet" href="./app-shell.css?v=13">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -19,7 +19,7 @@
           <label for="ctl-viewport">Viewport</label>
           <select id="ctl-viewport">
             <option value="auto">Responsive (auto)</option>
-            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
             <option value="mobile-320">Narrow 320px</option>
             <option value="desktop-1280">Desktop 1280px</option>
           </select>
@@ -533,7 +533,17 @@
       }
     }
 
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
     function syncPreview() {
+      syncRoleViewport(false);
       const vp = ctlViewport.value;
       stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
       if (vp === 'mobile-390') {
@@ -597,11 +607,17 @@
       updateDesktopScale();
     }
 
-    [ctlViewport, ctlState, ctlRole, ctlShuttle, ctlTime].forEach((ctl) => {
+    [ctlViewport, ctlState, ctlShuttle, ctlTime].forEach((ctl) => {
       ctl.addEventListener('change', () => {
         syncPreview();
         setToast('Preview updated — synthetic fixtures only, no live backend calls.');
       });
+    });
+
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreview();
+      setToast('Preview updated — synthetic fixtures only, no live backend calls.');
     });
 
     ctlLists.addEventListener('change', () => {
