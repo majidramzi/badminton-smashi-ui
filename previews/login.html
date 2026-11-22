@@ -1,1 +1,165 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smashi Login — design draft</title><link rel="stylesheet" href="./auth-preview.css"><style>.preview-crumb{position:fixed;top:12px;left:12px;z-index:20;display:flex;gap:8px;flex-wrap:wrap}.preview-crumb a{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(143,233,209,.38);background:rgba(12,39,71,.86);backdrop-filter:blur(8px);font-size:.75rem}</style><svg class="bands" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path fill="#14B8A6" opacity=".19" d="M0 0H190C98 39 44 99 0 183Z"/><path fill="#066B6E" opacity=".38" d="M400 316V575C289 654 158 737 0 798C137 711 277 476 400 316Z"/><path fill="#14B8A6" opacity=".25" d="M400 600V800H40C228 774 314 700 400 600Z"/></svg><nav class="preview-crumb" aria-label="Preview navigation"><a href="../index.html">&larr; All Screens</a><a href="./splash-halo.html">&larr; Intro</a></nav><main><header><img src="../assets/brand/owner-reference/Smashi-logo.png" alt=""><h1>Smashi</h1><p class="tag">PLAY <b>&bull;</b> CONNECT <b>&bull;</b> GROW</p></header><form id="login" novalidate><label class="field"><span class="demo-icon" data-icon="email" aria-hidden="true"></span><input type="email" placeholder="Email" aria-label="Email"></label><div class="field"><span class="demo-icon" data-icon="password" aria-hidden="true"></span><input id="pw" type="password" placeholder="Password" aria-label="Password"><button class="eye" type="button" id="toggle" aria-label="Show password"><span class="demo-icon" data-icon="show" aria-hidden="true"></span></button></div><a href="#forgot" class="forgot" id="forgot-link">Forgot password?</a><button class="primary" type="submit">Log In <span class="arrow" aria-hidden="true"><span class="demo-icon" data-icon="forward"></span></span></button></form><div class="or">OR</div><div class="providers"><button type="button"><img src="./login-icons/providers/apple.svg" alt="">Continue with Apple</button><button type="button"><img src="./login-icons/providers/google.svg" alt="">Continue with Google</button></div><footer>Don&rsquo;t have an account? <a href="./signup.html">Sign Up</a></footer><p class="note" id="note" role="status"></p></main><script>function setIcons(){const visible=document.getElementById('pw').type==='text';document.querySelectorAll('[data-icon]').forEach(el=>{const role=el.dataset.icon==='show'&&visible?'hide':el.dataset.icon;el.style.setProperty('--icon',`url("./login-icons/lucide/${role}.svg")`)});}setIcons();document.getElementById('toggle').onclick=function(){const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password';this.setAttribute('aria-label',p.type==='password'?'Show password':'Hide password');setIcons()};document.getElementById('login').onsubmit=e=>{e.preventDefault();location.href='./home.html'};document.querySelectorAll('.providers button').forEach(x=>x.onclick=()=>{location.href='./home.html'});document.getElementById('forgot-link').onclick=e=>{e.preventDefault();document.getElementById('note').textContent='Design preview only — Forgot password screen is queued later in the roadmap.'};</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smashi Login — design draft</title>
+  <link rel="stylesheet" href="./auth-preview.css">
+  <link rel="stylesheet" href="./preview-harness.css">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./splash-halo.html">&larr; Intro</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile">Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="auth-viewport">
+      <svg class="bands" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#14B8A6" opacity=".19" d="M0 0H190C98 39 44 99 0 183Z"/>
+        <path fill="#066B6E" opacity=".38" d="M400 316V575C289 654 158 737 0 798C137 711 277 476 400 316Z"/>
+        <path fill="#14B8A6" opacity=".25" d="M400 600V800H40C228 774 314 700 400 600Z"/>
+      </svg>
+
+      <main>
+        <p class="surface-banner" id="surface-banner" hidden></p>
+        <header>
+          <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="">
+          <h1>Smashi</h1>
+          <p class="tag">PLAY <b>&bull;</b> CONNECT <b>&bull;</b> GROW</p>
+        </header>
+        <form id="login" novalidate>
+          <label class="field">
+            <span class="demo-icon" data-icon="email" aria-hidden="true"></span>
+            <input type="email" placeholder="Email" aria-label="Email">
+          </label>
+          <div class="field">
+            <span class="demo-icon" data-icon="password" aria-hidden="true"></span>
+            <input id="pw" type="password" placeholder="Password" aria-label="Password">
+            <button class="eye" type="button" id="toggle" aria-label="Show password">
+              <span class="demo-icon" data-icon="show" aria-hidden="true"></span>
+            </button>
+          </div>
+          <a href="#forgot" class="forgot" id="forgot-link">Forgot password?</a>
+          <button class="primary" type="submit">Log In <span class="arrow" aria-hidden="true"><span class="demo-icon" data-icon="forward"></span></span></button>
+        </form>
+        <div class="or">OR</div>
+        <div class="providers">
+          <button type="button" id="btn-apple"><img src="./login-icons/providers/apple.svg" alt="">Continue with Apple</button>
+          <button type="button" id="btn-google"><img src="./login-icons/providers/google.svg" alt="">Continue with Google</button>
+        </div>
+        <footer id="signup-footer">Don&rsquo;t have an account? <a href="./signup.html">Sign Up</a></footer>
+        <p class="note" id="note" role="status"></p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function setIcons() {
+      const visible = document.getElementById('pw').type === 'text';
+      document.querySelectorAll('[data-icon]').forEach((el) => {
+        const role = el.dataset.icon === 'show' && visible ? 'hide' : el.dataset.icon;
+        el.style.setProperty('--icon', `url("./login-icons/lucide/${role}.svg")`);
+      });
+    }
+    setIcons();
+
+    document.getElementById('toggle').onclick = function () {
+      const p = document.getElementById('pw');
+      p.type = p.type === 'password' ? 'text' : 'password';
+      this.setAttribute('aria-label', p.type === 'password' ? 'Show password' : 'Hide password');
+      setIcons();
+    };
+
+    document.getElementById('login').onsubmit = (e) => { e.preventDefault(); location.href = './home.html'; };
+    document.querySelectorAll('.providers button').forEach((x) => { x.onclick = () => { location.href = './home.html'; }; });
+    document.getElementById('forgot-link').onclick = (e) => {
+      e.preventDefault();
+      document.getElementById('note').textContent = 'Design preview only — Forgot password screen is queued later in the roadmap.';
+    };
+
+    const stage = document.getElementById('stage');
+    const authViewport = stage.querySelector('.auth-viewport');
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const banner = document.getElementById('surface-banner');
+    const btnApple = document.getElementById('btn-apple');
+    const providers = document.querySelector('.providers');
+    const signupFooter = document.getElementById('signup-footer');
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        authViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        authViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * authViewport.offsetHeight)}px` : '';
+      } else {
+        authViewport.style.removeProperty('--desktop-scale');
+        authViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreview() {
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      const role = ctlRole.value;
+      if (role === 'mobile') {
+        banner.hidden = true;
+        btnApple.hidden = false;
+        providers.style.gridTemplateColumns = '';
+        signupFooter.hidden = false;
+      } else if (role === 'web-player') {
+        banner.hidden = false;
+        banner.textContent = 'Web player: Google Sign-In is active; Apple Sign-In stays hidden in production until supported.';
+        btnApple.hidden = false;
+        providers.style.gridTemplateColumns = '';
+        signupFooter.hidden = false;
+      } else {
+        banner.hidden = false;
+        banner.textContent = 'Web Admin: Admin login gates isolated /admin routes separately from player accounts.';
+        btnApple.hidden = true;
+        providers.style.gridTemplateColumns = '1fr';
+        signupFooter.hidden = true;
+      }
+      updateDesktopScale();
+    }
+
+    ctlViewport.addEventListener('change', syncPreview);
+    ctlRole.addEventListener('change', syncPreview);
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(authViewport);
+    }
+
+    syncPreview();
+  </script>
+</body>
+</html>

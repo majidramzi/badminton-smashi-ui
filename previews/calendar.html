@@ -1,0 +1,1173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smashi Calendar — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=12">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-state">Data state</label>
+          <select id="ctl-state">
+            <option value="populated" selected>November 2026 (populated)</option>
+            <option value="empty-day">Empty day (Nov 17)</option>
+            <option value="zero">Zero-data new player</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile">Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show">Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell">
+        <header class="shell-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link is-active" aria-current="page">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="mobile-admin-pill" id="mobile-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-add-event" aria-label="Add calendar event">
+              <span class="ui-icon" data-lucide="plus" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-band" id="hero-band" aria-label="Calendar header">
+          <img class="hero-shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
+          <div class="hero-greeting">
+            <h1 class="cal-page-title">Calendar</h1>
+            <p class="hero-greeting__sub">
+              <span class="hero-greeting__bar" aria-hidden="true"></span>
+              <span>Smashi sessions plus your notes &mdash; club, match, or training.</span>
+            </p>
+            <div class="cal-legend" aria-label="Calendar event type legend">
+              <span class="cal-legend__item"><span class="cal-dot cal-dot--session" aria-hidden="true"></span>Session</span>
+              <span class="cal-legend__item"><span class="cal-dot cal-dot--note" aria-hidden="true"></span>Training note</span>
+              <span class="cal-legend__item"><span class="cal-dot cal-dot--club" aria-hidden="true"></span>Club</span>
+              <span class="cal-legend__item"><span class="cal-dot cal-dot--match" aria-hidden="true"></span>Match</span>
+            </div>
+          </div>
+        </section>
+
+        <main class="cal-layout">
+          <!-- Primary Column: Month Navigation + Monthly Calendar Grid -->
+          <div class="cal-col">
+            <div class="cal-month-bar">
+              <button type="button" class="icon-btn" id="btn-prev-month" aria-label="Previous month">
+                <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="cal-today-btn" id="btn-today">Today</button>
+              <h2 class="cal-month-title" id="month-title">November 2026</h2>
+              <button type="button" class="icon-btn" id="btn-next-month" aria-label="Next month">
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <section class="card cal-card" aria-label="Monthly calendar">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+                <span>Sun</span>
+              </div>
+              <div class="cal-days" id="cal-days" role="grid" aria-labelledby="month-title"></div>
+            </section>
+          </div>
+
+          <!-- Secondary Column: Selected Day Schedule + Filter Tabs + Cards -->
+          <div class="cal-col">
+            <div class="cal-schedule-head">
+              <h2 class="cal-schedule-title" id="schedule-title">Schedule &mdash; Monday, November 16</h2>
+              <button type="button" class="cal-swipe-hint" id="btn-swipe-demo">&larr; Swipe cards for actions</button>
+            </div>
+
+            <div class="cal-filter-bar" id="cal-filter-bar" role="tablist" aria-label="Filter calendar items">
+              <button type="button" class="cal-filter-pill is-active" role="tab" aria-selected="true" data-filter="all">
+                <span>All (<span class="tabular" data-count="all">0</span>)</span>
+              </button>
+              <button type="button" class="cal-filter-pill" role="tab" aria-selected="false" data-filter="session">
+                <span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>
+                <span>Training (<span class="tabular" data-count="session">0</span>)</span>
+              </button>
+              <button type="button" class="cal-filter-pill" role="tab" aria-selected="false" data-filter="note">
+                <span class="ui-icon" data-lucide="notebook-pen" aria-hidden="true"></span>
+                <span>Notes (<span class="tabular" data-count="note">0</span>)</span>
+              </button>
+              <button type="button" class="cal-filter-pill" role="tab" aria-selected="false" data-filter="reminder">
+                <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
+                <span>Reminder (<span class="tabular" data-count="reminder">0</span>)</span>
+              </button>
+              <button type="button" class="cal-filter-pill" role="tab" aria-selected="false" data-filter="upcoming">
+                <span class="ui-icon" data-lucide="calendar-check" aria-hidden="true"></span>
+                <span>Upcoming (<span class="tabular" data-count="upcoming">0</span>)</span>
+              </button>
+            </div>
+
+            <div class="cal-event-list" id="schedule-list" aria-live="polite"></div>
+          </div>
+        </main>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite"></div>
+      </div>
+
+      <!-- Mobile Floating Bottom Navigation Dock (Calendar active) -->
+      <div class="bottom-dock-wrap">
+        <nav class="bottom-dock" aria-label="Mobile navigation">
+          <a href="./home.html" class="dock-item">
+            <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+            <span>Home</span>
+          </a>
+          <a href="./calendar.html" class="dock-item is-active" aria-current="page">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>Calendar</span>
+          </a>
+          <a href="#profile" class="dock-item" data-action="Profile tab (upcoming in sequence)">
+            <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Event Modal Dialog (Calendar-3 flow adapted to fixed dark Smashi theme) -->
+  <dialog class="smashi-dialog" id="add-event-dialog" aria-labelledby="add-dialog-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="add-dialog-title">Add event</h2>
+      <button type="button" class="icon-btn" id="close-add-dialog" aria-label="Close Add event dialog">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <form class="smashi-dialog__body" id="add-event-form">
+      <div>
+        <span class="field-label">Type</span>
+        <div class="pill-select" id="type-select" role="radiogroup" aria-label="Event type">
+          <button type="button" class="pill-option is-active" data-type="training-note">Training note</button>
+          <button type="button" class="pill-option" data-type="club">Club</button>
+          <button type="button" class="pill-option" data-type="match">Match</button>
+          <button type="button" class="pill-option" data-type="reminder">Reminder</button>
+        </div>
+        <p class="field-hint" id="type-hint">Your own training note (not a Smashi AI session plan).</p>
+      </div>
+
+      <div>
+        <label class="field-label" for="evt-title">Title</label>
+        <input class="dark-input" id="evt-title" type="text" required placeholder="e.g. Footwork & Net Play" value="Training">
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label class="field-label" for="evt-date">Date</label>
+          <input class="dark-input tabular" id="evt-date" type="date" required value="2026-11-16">
+        </div>
+        <div>
+          <label class="field-label" for="evt-time">Start time</label>
+          <input class="dark-input tabular" id="evt-time" type="time" required value="18:15">
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">Duration</span>
+        <div class="pill-select" id="duration-select">
+          <button type="button" class="pill-option" data-min="30">30 min</button>
+          <button type="button" class="pill-option is-active" data-min="60">60 min</button>
+          <button type="button" class="pill-option" data-min="90">90 min</button>
+          <button type="button" class="pill-option" data-min="120">120 min</button>
+        </div>
+        <p class="field-hint tabular" id="duration-summary">18:15 &ndash; 19:15 &bull; 1 hour</p>
+      </div>
+
+      <div class="field-row-2">
+        <div>
+          <label class="field-label" for="evt-location">Location (optional)</label>
+          <input class="dark-input" id="evt-location" type="text" placeholder="e.g. City Badminton Club">
+        </div>
+        <div>
+          <label class="field-label" for="evt-court">Court (optional)</label>
+          <input class="dark-input" id="evt-court" type="text" placeholder="e.g. Court 3">
+        </div>
+      </div>
+
+      <div>
+        <span class="field-label">Invite players</span>
+        <div class="pill-select" id="invite-select">
+          <button type="button" class="pill-option is-active" data-group="solo">Solo (1 / 4 on court)</button>
+          <button type="button" class="pill-option" data-group="group">Group (You, Alex &amp; +1 guest)</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="evt-notes">Notes (optional)</label>
+        <textarea class="dark-textarea" id="evt-notes" placeholder="Optional notes"></textarea>
+      </div>
+
+      <button type="submit" class="btn-pill-mint" style="justify-content:center; min-height:48px;">Add to calendar</button>
+    </form>
+  </dialog>
+
+  <script>
+    const MONTH_NAMES = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const SHORT_WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    const TODAY_ISO = '2026-11-15';
+
+    const DEFAULT_EVENTS = [
+      {
+        id: 'evt-nov3',
+        date: '2026-11-03',
+        kind: 'session',
+        title: 'Straight Clear-Cross Drop Attack',
+        time: '08:30 – 10:00',
+        durationMeta: '90 min',
+        status: 'Completed',
+        group: false,
+        designAction: true,
+        participants: []
+      },
+      {
+        id: 'evt-nov4',
+        date: '2026-11-04',
+        kind: 'training-note',
+        title: 'Footwork Ladder & Shadow',
+        time: '18:00 – 19:00',
+        note: 'Own training note • Focus on split-step timing',
+        group: false,
+        participants: []
+      },
+      {
+        id: 'evt-nov5',
+        date: '2026-11-05',
+        kind: 'club',
+        title: 'City Badminton Club Night',
+        time: '19:00 – 21:00',
+        court: 'Court 4',
+        group: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
+          { initials: 'MY', name: 'Maya', href: '#user/maya', tone: 'teal' }
+        ]
+      },
+      {
+        id: 'evt-nov10',
+        date: '2026-11-10',
+        kind: 'session',
+        title: 'Serve & Return Precision',
+        time: '17:30 – 18:30',
+        status: 'Completed',
+        group: false,
+        designAction: true,
+        participants: []
+      },
+      {
+        id: 'evt-nov14',
+        date: '2026-11-14',
+        kind: 'match',
+        title: 'Singles Friendly vs Sam',
+        time: '14:00 – 15:30',
+        court: 'Court 1',
+        group: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+        ]
+      },
+      {
+        id: 'evt-nov15',
+        date: '2026-11-15',
+        kind: 'training-note',
+        title: 'Sunday Recovery & Mobility',
+        time: '11:00 – 11:45',
+        note: 'Light shoulder & ankle mobility before tomorrow’s session',
+        group: false,
+        participants: []
+      },
+      {
+        id: 'evt-nov16-train',
+        date: '2026-11-16',
+        kind: 'session',
+        title: 'Techniques & Net Play',
+        time: '17:00 – 18:00',
+        court: 'Court 2',
+        group: true,
+        guests: 1,
+        upcoming: true,
+        designAction: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+        ]
+      },
+      {
+        id: 'evt-nov16-rem',
+        date: '2026-11-16',
+        kind: 'reminder',
+        title: 'Reminder',
+        time: '16:00',
+        note: 'Set reminder for training — pack shuttlecocks & grip tape',
+        upcoming: true,
+        participants: []
+      },
+      {
+        id: 'evt-nov16-club',
+        date: '2026-11-16',
+        kind: 'club',
+        title: 'Evening Club Open Play',
+        time: '19:30 – 21:00',
+        court: 'Hall B',
+        group: true,
+        upcoming: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+        ]
+      },
+      {
+        id: 'evt-nov19-smash',
+        date: '2026-11-19',
+        kind: 'session',
+        title: 'Smash & Drop vs All Shots',
+        time: '15:00',
+        durationMeta: '17 min (90 min)',
+        status: 'Completed',
+        hostedBy: 'Alex',
+        group: true,
+        designAction: true,
+        participants: [
+          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' }
+        ]
+      },
+      {
+        id: 'evt-nov19-backhand',
+        date: '2026-11-19',
+        kind: 'session',
+        title: 'Backhand Clear Drive Net Sequence',
+        time: '17:00',
+        durationMeta: '6 min (30 min)',
+        status: 'Completed',
+        group: true,
+        designAction: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+        ]
+      },
+      {
+        id: 'evt-nov20-match',
+        date: '2026-11-20',
+        kind: 'match',
+        title: 'Club Ladder Match',
+        time: '09:00 – 10:30',
+        court: 'Court 3',
+        note: 'Reminder at 08:15',
+        group: true,
+        upcoming: true,
+        participants: [
+          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+        ]
+      },
+      {
+        id: 'evt-nov25-session',
+        date: '2026-11-25',
+        kind: 'session',
+        title: 'Mid-Week Endurance Footwork',
+        time: '18:00 – 19:00',
+        court: 'Court 2',
+        group: false,
+        upcoming: true,
+        designAction: true,
+        participants: []
+      }
+    ];
+
+    let events = DEFAULT_EVENTS.map((e) => ({ ...e, participants: e.participants ? [...e.participants] : [] }));
+    let viewYear = 2026;
+    let viewMonth = 10; // 0-indexed (10 = November)
+    let selectedIso = '2026-11-16';
+    let activeFilter = 'all';
+
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const heroBand = document.getElementById('hero-band');
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlState = document.getElementById('ctl-state');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mobileAdminLink = document.getElementById('mobile-admin-link');
+    const monthTitle = document.getElementById('month-title');
+    const calDays = document.getElementById('cal-days');
+    const scheduleTitle = document.getElementById('schedule-title');
+    const scheduleList = document.getElementById('schedule-list');
+    const toast = document.getElementById('preview-toast');
+
+    const dialog = document.getElementById('add-event-dialog');
+    const form = document.getElementById('add-event-form');
+    const typeHint = document.getElementById('type-hint');
+    const evtTitle = document.getElementById('evt-title');
+    const evtDate = document.getElementById('evt-date');
+    const evtTime = document.getElementById('evt-time');
+    const evtLocation = document.getElementById('evt-location');
+    const evtCourt = document.getElementById('evt-court');
+    const evtNotes = document.getElementById('evt-notes');
+    const durationSummary = document.getElementById('duration-summary');
+
+    let draftType = 'training-note';
+    let draftMinutes = 60;
+    let draftGroup = 'solo';
+
+    function setToast(msg) {
+      toast.textContent = msg;
+    }
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg")`);
+      });
+      document.querySelectorAll('[data-custom-icon]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg")`);
+      });
+    }
+
+    function parseIso(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatIso(y, mZero, d) {
+      return `${y}-${String(mZero + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+
+    function formatLongDate(iso) {
+      const dt = parseIso(iso);
+      return `${WEEKDAYS[dt.getDay()]}, ${MONTH_NAMES[dt.getMonth()]} ${dt.getDate()}`;
+    }
+
+    function formatShortDate(iso) {
+      const dt = parseIso(iso);
+      return `${SHORT_WEEKDAYS[dt.getDay()]}, ${SHORT_MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+    }
+
+    function dotClass(kind) {
+      if (kind === 'session') return 'cal-dot--session';
+      if (kind === 'training-note') return 'cal-dot--note';
+      if (kind === 'club') return 'cal-dot--club';
+      if (kind === 'match') return 'cal-dot--match';
+      return 'cal-dot--reminder';
+    }
+
+    function kindBucket(kind) {
+      if (kind === 'session') return 'session';
+      if (kind === 'reminder') return 'reminder';
+      return 'note';
+    }
+
+    function kindLabel(kind) {
+      if (kind === 'session') return 'Session';
+      if (kind === 'training-note') return 'Training note';
+      if (kind === 'club') return 'Club';
+      if (kind === 'match') return 'Match';
+      return 'Reminder';
+    }
+
+    function iconForEvent(evt) {
+      if (evt.kind === 'session') return { type: 'custom', name: 'shuttlecock', sand: false };
+      if (evt.kind === 'reminder') return { type: 'lucide', name: 'bell', sand: false };
+      if (evt.kind === 'club') return { type: 'lucide', name: 'building-2', sand: false };
+      if (evt.kind === 'match') return { type: 'lucide', name: 'trophy', sand: true };
+      return { type: 'lucide', name: 'notebook-pen', sand: false };
+    }
+
+    function activeEventsPool() {
+      return ctlState.value === 'zero' ? [] : events;
+    }
+
+    function renderMonthGrid() {
+      monthTitle.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+      calDays.innerHTML = '';
+
+      const pool = activeEventsPool();
+      const firstOfMonth = new Date(viewYear, viewMonth, 1);
+      const startOffset = (firstOfMonth.getDay() + 6) % 7; // Monday = 0
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+      const prevDays = new Date(viewYear, viewMonth, 0).getDate();
+
+      const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+      for (let i = 0; i < totalCells; i++) {
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cal-day';
+
+        let dayNum;
+        let cellMonth = viewMonth;
+        let cellYear = viewYear;
+        let outside = false;
+
+        if (i < startOffset) {
+          dayNum = prevDays - startOffset + i + 1;
+          cellMonth = viewMonth - 1;
+          if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+          outside = true;
+        } else if (i >= startOffset + daysInMonth) {
+          dayNum = i - (startOffset + daysInMonth) + 1;
+          cellMonth = viewMonth + 1;
+          if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+          outside = true;
+        } else {
+          dayNum = i - startOffset + 1;
+        }
+
+        const iso = formatIso(cellYear, cellMonth, dayNum);
+        if (outside) cell.classList.add('is-outside');
+        if (iso === TODAY_ISO) cell.classList.add('is-today');
+        if (iso === selectedIso) cell.classList.add('is-selected');
+
+        const dayEvents = pool.filter((e) => e.date === iso);
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(dayNum);
+        cell.appendChild(numSpan);
+
+        const dotsWrap = document.createElement('span');
+        dotsWrap.className = 'cal-day__dots';
+        dotsWrap.setAttribute('aria-hidden', 'true');
+        const seenKinds = [];
+        dayEvents.forEach((ev) => {
+          if (!seenKinds.includes(ev.kind) && seenKinds.length < 3) {
+            seenKinds.push(ev.kind);
+            const dot = document.createElement('span');
+            dot.className = `cal-dot ${dotClass(ev.kind)}`;
+            dotsWrap.appendChild(dot);
+          }
+        });
+        cell.appendChild(dotsWrap);
+
+        cell.setAttribute('aria-label', `${formatLongDate(iso)}${dayEvents.length ? `, ${dayEvents.length} items` : ''}`);
+        if (iso === selectedIso) cell.setAttribute('aria-pressed', 'true');
+
+        cell.addEventListener('click', () => {
+          selectedIso = iso;
+          if (outside) {
+            viewYear = cellYear;
+            viewMonth = cellMonth;
+          }
+          if (ctlState.value === 'empty-day' && iso !== '2026-11-17') {
+            ctlState.value = 'populated';
+          }
+          renderAll();
+        });
+
+        calDays.appendChild(cell);
+      }
+    }
+
+    function buildParticipantsRow(evt) {
+      if (!evt.participants || !evt.participants.length) {
+        if (!evt.group) return '';
+        return '<div class="feed-participants"><span>Solo / Open invite</span></div>';
+      }
+
+      const avatars = evt.participants.map((p) => {
+        const cls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
+        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>`;
+      }).join('');
+
+      const links = evt.participants.map((p, idx) => {
+        const sep = idx === 0 ? '' : idx === evt.participants.length - 1 ? ' &amp; ' : ', ';
+        return `${sep}<a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>`;
+      }).join('');
+
+      const guestText = evt.guests ? ` (+${evt.guests} guest${evt.guests > 1 ? 's' : ''})` : '';
+      return `<div class="feed-participants"><span class="avatar-stack">${avatars}</span><span>${links}${guestText}</span></div>`;
+    }
+
+    function renderSchedule() {
+      const pool = activeEventsPool();
+      const dayEvents = pool.filter((e) => e.date === selectedIso);
+      const upcomingEvents = pool.filter((e) => e.upcoming || e.date > TODAY_ISO);
+
+      const counts = {
+        all: dayEvents.length,
+        session: dayEvents.filter((e) => kindBucket(e.kind) === 'session').length,
+        note: dayEvents.filter((e) => kindBucket(e.kind) === 'note').length,
+        reminder: dayEvents.filter((e) => kindBucket(e.kind) === 'reminder').length,
+        upcoming: upcomingEvents.length
+      };
+
+      Object.entries(counts).forEach(([key, val]) => {
+        const span = document.querySelector(`[data-count="${key}"]`);
+        if (span) span.textContent = String(val);
+      });
+
+      if (activeFilter === 'upcoming') {
+        scheduleTitle.textContent = 'Upcoming Schedule';
+      } else {
+        scheduleTitle.textContent = `Schedule \u2014 ${formatLongDate(selectedIso)}`;
+      }
+
+      let visibleEvents = dayEvents;
+      if (activeFilter === 'session' || activeFilter === 'note' || activeFilter === 'reminder') {
+        visibleEvents = dayEvents.filter((e) => kindBucket(e.kind) === activeFilter);
+      } else if (activeFilter === 'upcoming') {
+        visibleEvents = upcomingEvents;
+      }
+
+      const isMobile = ctlRole.value === 'mobile';
+      const swipeHintBtn = document.getElementById('btn-swipe-demo');
+
+      if (!visibleEvents.length) {
+        if (swipeHintBtn) swipeHintBtn.hidden = true;
+        const label = activeFilter === 'upcoming'
+          ? 'No upcoming sessions or notes yet'
+          : `No ${activeFilter === 'all' ? 'sessions or notes' : activeFilter + ' items'} for ${formatLongDate(selectedIso)}`;
+        const emptyDesc = isMobile
+          ? 'Add a personal club, match, or training note &mdash; or design a training plan.'
+          : 'Add a personal club, match, or training note on your schedule.';
+        const emptyDesignBtn = isMobile
+          ? `<button type="button" class="btn-pill-ghost" id="empty-design-btn">
+                <span class="ui-icon" data-lucide="layers" aria-hidden="true"></span>
+                <span>Design training</span>
+              </button>`
+          : '';
+        scheduleList.innerHTML = `
+          <section class="card cal-empty-card" aria-label="Empty day schedule">
+            <span class="empty-card__icon" aria-hidden="true">
+              <span class="ui-icon" data-lucide="calendar"></span>
+            </span>
+            <div>
+              <h3 class="empty-card__title">${label}</h3>
+              <p class="empty-card__desc">${emptyDesc}</p>
+            </div>
+            <div class="cal-empty-actions">
+              <button type="button" class="btn-pill-mint" id="empty-add-btn">
+                <span class="ui-icon" data-lucide="plus" aria-hidden="true"></span>
+                <span>Add event</span>
+              </button>
+              ${emptyDesignBtn}
+            </div>
+          </section>
+        `;
+        document.getElementById('empty-add-btn').addEventListener('click', openAddDialog);
+        const designBtn = document.getElementById('empty-design-btn');
+        if (designBtn) designBtn.addEventListener('click', () => triggerDesignTraining());
+        applyIcons();
+        return;
+      }
+
+      if (swipeHintBtn) swipeHintBtn.hidden = !isMobile;
+
+      scheduleList.innerHTML = visibleEvents.map((evt) => {
+        const ic = iconForEvent(evt);
+        const iconMarkup = ic.type === 'custom'
+          ? `<span class="ui-icon" data-custom-icon="${ic.name}" aria-hidden="true"></span>`
+          : `<span class="ui-icon" data-lucide="${ic.name}" aria-hidden="true"></span>`;
+        const tileClass = ic.sand ? 'cal-event-tile cal-event-tile--sand' : 'cal-event-tile';
+        const cardClass = evt.kind === 'reminder' ? 'card card--interactive cal-event-card is-reminder' : 'card card--interactive cal-event-card';
+
+        const chips = [];
+        if (evt.status) {
+          chips.push(`<span class="chip chip--mint">${evt.status}</span>`);
+        }
+        if (evt.kind !== 'session' && evt.kind !== 'reminder') {
+          chips.push(`<span class="chip ${evt.kind === 'match' ? 'chip--sand' : 'chip--mint'}">${kindLabel(evt.kind)}</span>`);
+        }
+        if (isMobile && evt.designAction) {
+          chips.push(`<button type="button" class="chip-action-design" data-design-trigger="${evt.title}">Design training</button>`);
+        }
+        if (evt.group) {
+          chips.push(`<span class="chip ${evt.hostedBy ? 'chip--sand' : 'chip--mint'}">${evt.hostedBy ? `GROUP &bull; Hosted by ${evt.hostedBy}` : 'GROUP'}</span>`);
+        }
+
+        const dateStr = formatShortDate(evt.date);
+        const metaItems = [
+          `<span class="meta-item"><span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>${dateStr}</span>`,
+          `<span class="meta-item"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>${evt.time}${evt.durationMeta ? ` &bull; ${evt.durationMeta}` : ''}</span>`
+        ];
+        if (evt.court) {
+          metaItems.push(`<span class="meta-item"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${evt.court}</span>`);
+        }
+
+        const noteHtml = evt.note ? `<p class="cal-event-note">${evt.note}</p>` : '';
+        const participantsHtml = buildParticipantsRow(evt);
+
+        const cardMarkup = `
+          <article class="${cardClass}">
+            <span class="${tileClass}" aria-hidden="true">${iconMarkup}</span>
+            <div>
+              <div class="cal-event-head">
+                <h3 class="cal-event-title">
+                  <a href="#event/${evt.id}" class="card-cover-link" data-action="Open event detail: ${evt.title} (${dateStr})">${evt.title}</a>
+                </h3>
+                ${chips.join('')}
+              </div>
+              <div class="cal-event-meta tabular">${metaItems.join('')}</div>
+              ${noteHtml}
+              ${participantsHtml}
+            </div>
+            <span class="ui-icon row-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+          </article>
+        `;
+
+        if (!isMobile) {
+          return cardMarkup;
+        }
+
+        const canDesignInTray = evt.kind !== 'reminder';
+        const rowClass = canDesignInTray ? 'cal-swipe-row' : 'cal-swipe-row is-single-action';
+        const designTrayBtn = canDesignInTray
+          ? `<button type="button" class="cal-swipe-btn cal-swipe-btn--design" data-swipe-design="${evt.title}" aria-label="Design training from ${evt.title}">
+               <span class="ui-icon" data-lucide="layers" aria-hidden="true"></span>
+               <span>Design</span>
+             </button>`
+          : '';
+
+        return `
+          <div class="${rowClass}" data-event-id="${evt.id}">
+            <div class="cal-swipe-actions">
+              ${designTrayBtn}
+              <button type="button" class="cal-swipe-btn cal-swipe-btn--delete" data-swipe-delete="${evt.id}" aria-label="Delete ${evt.title}">
+                <span class="ui-icon" data-lucide="trash-2" aria-hidden="true"></span>
+                <span>Delete</span>
+              </button>
+            </div>
+            ${cardMarkup}
+          </div>
+        `;
+      }).join('');
+
+      scheduleList.querySelectorAll('[data-design-trigger], [data-swipe-design]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerDesignTraining(btn.dataset.designTrigger || btn.dataset.swipeDesign);
+        });
+      });
+
+      scheduleList.querySelectorAll('[data-swipe-delete]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.swipeDelete;
+          const victim = events.find((ev) => ev.id === id);
+          events = events.filter((ev) => ev.id !== id);
+          renderAll();
+          if (victim) {
+            setToast(`Deleted "${victim.title}" from calendar (preview state only).`);
+          }
+        });
+      });
+
+      if (isMobile) {
+        bindSwipeGestures();
+      }
+
+      scheduleList.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+
+      applyIcons();
+    }
+
+    function bindSwipeGestures() {
+      const rows = [...scheduleList.querySelectorAll('.cal-swipe-row')];
+      rows.forEach((row) => {
+        const card = row.querySelector('.cal-event-card');
+        const tray = row.querySelector('.cal-swipe-actions');
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let suppressClick = false;
+        let currentOffset = 0;
+        const maxSwipe = row.classList.contains('is-single-action') ? 78 : 148;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (e.button > 0) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+          suppressClick = false;
+          currentOffset = row.classList.contains('is-swiped') ? -maxSwipe : 0;
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (startX === 0 && startY === 0) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+              dragging = true;
+              suppressClick = true;
+              row.classList.add('is-dragging');
+              rows.forEach((other) => {
+                if (other !== row) other.classList.remove('is-swiped');
+              });
+              try { card.setPointerCapture(e.pointerId); } catch (_) {}
+            } else {
+              return;
+            }
+          }
+          const next = Math.max(-maxSwipe - 12, Math.min(0, currentOffset + dx));
+          card.style.transform = `translateX(${next}px)`;
+        });
+
+        const endDrag = (e) => {
+          if (dragging) {
+            const dx = e.clientX - startX;
+            const finalPos = Math.max(-maxSwipe - 12, Math.min(0, currentOffset + dx));
+            row.classList.remove('is-dragging');
+            card.style.transform = '';
+            const open = finalPos < -maxSwipe * 0.35;
+            row.classList.toggle('is-swiped', open);
+            if (tray) tray.setAttribute('aria-hidden', String(!open));
+            dragging = false;
+          }
+          startX = 0;
+          startY = 0;
+        };
+
+        card.addEventListener('pointerup', endDrag);
+        card.addEventListener('pointercancel', endDrag);
+        card.addEventListener('click', (e) => {
+          if (suppressClick) {
+            e.preventDefault();
+            e.stopPropagation();
+            suppressClick = false;
+          } else if (row.classList.contains('is-swiped')) {
+            e.preventDefault();
+            row.classList.remove('is-swiped');
+            if (tray) tray.setAttribute('aria-hidden', 'true');
+          }
+        }, true);
+      });
+    }
+
+    function triggerDesignTraining(contextTitle) {
+      const prefix = contextTitle ? ` (${contextTitle})` : '';
+      setToast(`Mobile action${prefix}: opens the Design a Training wizard.`);
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') {
+        stage.classList.add('is-framed', 'is-mobile-390');
+      } else if (vp === 'mobile-320') {
+        stage.classList.add('is-framed', 'is-mobile-320');
+      } else if (vp === 'desktop-1280') {
+        stage.classList.add('is-framed', 'is-desktop-1280');
+      }
+
+      heroBand.classList.toggle('no-shuttle', ctlShuttle.value === 'hide');
+
+      const isAdmin = ctlRole.value === 'web-admin';
+      desktopAdminLink.hidden = !isAdmin;
+      mobileAdminLink.hidden = !isAdmin;
+
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderMonthGrid();
+      renderSchedule();
+      syncPreviewHarness();
+      applyIcons();
+    }
+
+    function updateDurationSummary() {
+      const [hh, mm] = (evtTime.value || '18:15').split(':').map(Number);
+      const startTotal = hh * 60 + mm;
+      const endTotal = (startTotal + draftMinutes) % (24 * 60);
+      const endH = String(Math.floor(endTotal / 60)).padStart(2, '0');
+      const endM = String(endTotal % 60).padStart(2, '0');
+      const hrs = draftMinutes / 60;
+      const hrLabel = Number.isInteger(hrs) ? `${hrs} hour${hrs > 1 ? 's' : ''}` : `${draftMinutes} min`;
+      durationSummary.textContent = `${evtTime.value || '18:15'} \u2013 ${endH}:${endM} \u2022 ${hrLabel}`;
+    }
+
+    function openAddDialog() {
+      evtDate.value = selectedIso;
+      updateDurationSummary();
+      dialog.showModal();
+    }
+
+    document.getElementById('btn-add-event').addEventListener('click', openAddDialog);
+    document.getElementById('close-add-dialog').addEventListener('click', () => dialog.close());
+
+    document.getElementById('btn-prev-month').addEventListener('click', () => {
+      viewMonth--;
+      if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      selectedIso = formatIso(viewYear, viewMonth, 1);
+      renderAll();
+    });
+
+    document.getElementById('btn-next-month').addEventListener('click', () => {
+      viewMonth++;
+      if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      selectedIso = formatIso(viewYear, viewMonth, 1);
+      renderAll();
+    });
+
+    document.getElementById('btn-today').addEventListener('click', () => {
+      viewYear = 2026;
+      viewMonth = 10;
+      selectedIso = TODAY_ISO;
+      activeFilter = 'all';
+      document.querySelectorAll('.cal-filter-pill').forEach((p) => {
+        const match = p.dataset.filter === 'all';
+        p.classList.toggle('is-active', match);
+        p.setAttribute('aria-selected', String(match));
+      });
+      renderAll();
+      setToast('Jumped to Today (Sunday, November 15, 2026).');
+    });
+
+    document.querySelectorAll('.cal-filter-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeFilter = pill.dataset.filter;
+        document.querySelectorAll('.cal-filter-pill').forEach((p) => {
+          const on = p === pill;
+          p.classList.toggle('is-active', on);
+          p.setAttribute('aria-selected', String(on));
+        });
+        renderSchedule();
+      });
+    });
+
+    const TYPE_HINTS = {
+      'training-note': 'Your own training note (not a Smashi AI session plan).',
+      'club': 'Club open play, social session, or group court booking.',
+      'match': 'Singles or doubles match note on your schedule.',
+      'reminder': 'Time-based reminder before a training or match.'
+    };
+    const TYPE_TITLES = {
+      'training-note': 'Training',
+      'club': 'Club Night',
+      'match': 'Match',
+      'reminder': 'Training Reminder'
+    };
+
+    document.querySelectorAll('#type-select .pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftType = btn.dataset.type;
+        document.querySelectorAll('#type-select .pill-option').forEach((b) => b.classList.toggle('is-active', b === btn));
+        typeHint.textContent = TYPE_HINTS[draftType];
+        if (!evtTitle.value || Object.values(TYPE_TITLES).includes(evtTitle.value)) {
+          evtTitle.value = TYPE_TITLES[draftType];
+        }
+      });
+    });
+
+    document.querySelectorAll('#duration-select .pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftMinutes = Number(btn.dataset.min);
+        document.querySelectorAll('#duration-select .pill-option').forEach((b) => b.classList.toggle('is-active', b === btn));
+        updateDurationSummary();
+      });
+    });
+
+    document.querySelectorAll('#invite-select .pill-option').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        draftGroup = btn.dataset.group;
+        document.querySelectorAll('#invite-select .pill-option').forEach((b) => b.classList.toggle('is-active', b === btn));
+      });
+    });
+
+    evtTime.addEventListener('input', updateDurationSummary);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dateVal = evtDate.value || selectedIso;
+      const start = evtTime.value || '18:15';
+      const [hh, mm] = start.split(':').map(Number);
+      const endTotal = (hh * 60 + mm + draftMinutes) % (24 * 60);
+      const endStr = `${String(Math.floor(endTotal / 60)).padStart(2, '0')}:${String(endTotal % 60).padStart(2, '0')}`;
+      const courtParts = [evtLocation.value.trim(), evtCourt.value.trim()].filter(Boolean).join(' • ');
+
+      const newEvt = {
+        id: `evt-custom-${Date.now()}`,
+        date: dateVal,
+        kind: draftType,
+        title: evtTitle.value.trim() || TYPE_TITLES[draftType],
+        time: draftType === 'reminder' ? start : `${start} – ${endStr}`,
+        court: courtParts || undefined,
+        note: evtNotes.value.trim() || undefined,
+        group: draftGroup === 'group',
+        guests: draftGroup === 'group' ? 1 : 0,
+        upcoming: dateVal >= TODAY_ISO,
+        participants: draftGroup === 'group'
+          ? [
+              { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
+              { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+            ]
+          : []
+      };
+
+      events.push(newEvt);
+      selectedIso = dateVal;
+      const dt = parseIso(dateVal);
+      viewYear = dt.getFullYear();
+      viewMonth = dt.getMonth();
+      if (ctlState.value !== 'populated') ctlState.value = 'populated';
+      dialog.close();
+      evtNotes.value = '';
+      renderAll();
+      setToast(`Added "${newEvt.title}" to ${formatLongDate(dateVal)} (preview state only).`);
+    });
+
+    ctlState.addEventListener('change', () => {
+      if (ctlState.value === 'empty-day') {
+        viewYear = 2026;
+        viewMonth = 10;
+        selectedIso = '2026-11-17';
+      } else if (ctlState.value === 'populated') {
+        viewYear = 2026;
+        viewMonth = 10;
+        selectedIso = '2026-11-16';
+      }
+      renderAll();
+      setToast('Calendar preview state updated.');
+    });
+
+    document.getElementById('btn-swipe-demo').addEventListener('click', () => {
+      const firstRow = scheduleList.querySelector('.cal-swipe-row');
+      if (!firstRow) return;
+      const opening = !firstRow.classList.contains('is-swiped');
+      scheduleList.querySelectorAll('.cal-swipe-row').forEach((r) => r.classList.remove('is-swiped'));
+      firstRow.classList.toggle('is-swiped', opening);
+      setToast(opening
+        ? 'Mobile swipe tray opened — drag any card right-to-left for Design or Delete.'
+        : 'Mobile swipe tray closed.');
+    });
+
+    [ctlViewport, ctlShuttle].forEach((ctl) => {
+      ctl.addEventListener('change', () => {
+        syncPreviewHarness();
+        setToast('Preview updated — synthetic fixtures only, no live backend calls.');
+      });
+    });
+
+    ctlRole.addEventListener('change', () => {
+      renderAll();
+      setToast(ctlRole.value === 'mobile'
+        ? 'Mobile mode: Design training actions and right-to-left card swipe enabled.'
+        : 'Web mode: read-only Calendar schedule (no Design training links or swipe actions).');
+    });
+
+    document.querySelectorAll('.header-actions [data-action], .desktop-nav [data-action], .bottom-dock [data-action]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        setToast(`Design preview only: ${el.dataset.action}.`);
+      });
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
