@@ -6,7 +6,7 @@ Shared presentation-design reference for **badminton-web** and **badminton-mobil
 
 - **Preview Hub (Root):** [https://majidramzi.github.io/badminton-smashi-ui/](https://majidramzi.github.io/badminton-smashi-ui/)
 - **Interactive Flow (`Splash → Login ↔ Sign Up → Home`):** [Start Interactive Flow](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html?flow=1)
-- **Direct Screens:** [Splash Intro](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html) · [Login](https://majidramzi.github.io/badminton-smashi-ui/previews/login.html) · [Create account](https://majidramzi.github.io/badminton-smashi-ui/previews/signup.html) · [Home Dashboard](https://majidramzi.github.io/badminton-smashi-ui/previews/home.html)
+- **Direct Screens:** [Splash Intro](https://majidramzi.github.io/badminton-smashi-ui/previews/splash-halo.html) · [Login](https://majidramzi.github.io/badminton-smashi-ui/previews/login.html) · [Create account](https://majidramzi.github.io/badminton-smashi-ui/previews/signup.html) · [Home Dashboard](https://majidramzi.github.io/badminton-smashi-ui/previews/home.html) · [Calendar](https://majidramzi.github.io/badminton-smashi-ui/previews/calendar.html)
 
 > Published from the `dev` branch root (`/`) via GitHub Pages (Settings → Pages → Deploy from `dev` / `/ (root)`).
 
@@ -19,7 +19,7 @@ Shared presentation-design reference for **badminton-web** and **badminton-mobil
 | Login | [Login spec](design-system/screens/login/specification.md) | [Login](previews/login.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/login.html) | Reviewed visual baseline; clicking Log In / Apple / Google opens Home preview, Sign Up opens Create account. |
 | Create account | [Signup spec](design-system/screens/signup/specification.md) | [Create account](previews/signup.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/signup.html) | Reviewed interactive design; sample terms and password checks are not production contracts. |
 | Home Dashboard | [Home spec](design-system/screens/home/specification.md) | [Home](previews/home.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/home.html) | Owner-approved interactive preview (expanded-by-default collapsible `Recent Sessions` & `Friends Activity` drawers, clickable player profile links, active nav sweep, hidden optional cards when missing, responsive mobile + web Admin nav). |
-| Calendar | [Calendar spec](design-system/screens/calendar/specification.md) | — | — | Older design draft; next screen after Home. |
+| Calendar | [Calendar spec](design-system/screens/calendar/specification.md) | [Calendar](previews/calendar.html) | [Live](https://majidramzi.github.io/badminton-smashi-ui/previews/calendar.html) | Owner-approved interactive preview (monthly grid, `Today` control aligned with month arrows, 4-type legend, day-accurate filter tabs, mobile right-to-left swipe actions + `Design training` button, read-only web display, clickable player profiles, and Add event modal). |
 
 ## Shared visual foundations
 
