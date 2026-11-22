@@ -1193,8 +1193,8 @@ button {
   padding: 10px 14px;
   border-radius: 14px;
   background: rgba(12, 39, 71, 0.94);
-  border: 1px solid var(--border-mint);
-  color: var(--mint);
+  border: 1px solid rgba(243, 234, 215, 0.42);
+  color: var(--warm-sand);
   font-size: 0.8125rem;
   font-weight: 600;
   text-align: center;
@@ -1763,14 +1763,14 @@ button {
 }
 
 .cal-swipe-btn--design {
-  background: rgba(20, 184, 166, 0.24);
-  border-color: rgba(143, 233, 209, 0.44);
-  color: var(--mint);
+  background: rgba(243, 234, 215, 0.14);
+  border-color: rgba(243, 234, 215, 0.48);
+  color: var(--warm-sand);
 }
 
 .cal-swipe-btn--delete {
-  background: rgba(243, 234, 215, 0.14);
-  border-color: rgba(243, 234, 215, 0.42);
+  background: rgba(243, 234, 215, 0.10);
+  border-color: rgba(243, 234, 215, 0.36);
   color: var(--warm-sand);
 }
 
@@ -1781,11 +1781,12 @@ button {
   min-height: 30px;
   padding: 0 11px;
   border-radius: 999px;
-  border: 1px dashed rgba(143, 233, 209, 0.34);
-  background: rgba(6, 107, 110, 0.20);
-  color: var(--mint);
+  border: 1px dashed rgba(243, 234, 215, 0.42);
+  background: rgba(243, 234, 215, 0.10);
+  color: var(--warm-sand);
   font-size: 0.75rem;
   font-weight: 600;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .cal-event-card {
@@ -1930,11 +1931,12 @@ button {
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid rgba(243, 234, 215, 0.40);
-  background: rgba(243, 234, 215, 0.10);
+  border: 1px solid rgba(243, 234, 215, 0.48);
+  background: rgba(243, 234, 215, 0.14);
   color: var(--warm-sand);
   font-size: 0.875rem;
   font-weight: 700;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 /* Add Event Modal Dialog (Calendar-3 flow in Smashi Dark Theme) */
@@ -2068,19 +2070,17 @@ button {
     background: rgba(247, 250, 249, 0.08);
   }
 
-  .chip-action-design:hover {
+  .chip-action-design:hover,
+  .btn-pill-ghost:hover,
+  .cal-swipe-btn--design:hover,
+  .cal-swipe-btn--delete:hover {
     background: rgba(243, 234, 215, 0.26);
     border-color: var(--warm-sand);
     color: var(--off-white);
   }
 
-  .cal-swipe-btn--design:hover {
-    background: rgba(20, 184, 166, 0.38);
-    color: var(--off-white);
-  }
-
-  .cal-swipe-btn--delete:hover {
-    background: rgba(243, 234, 215, 0.26);
+  .cal-swipe-hint:hover {
+    background: rgba(243, 234, 215, 0.20);
     border-color: var(--warm-sand);
     color: var(--off-white);
   }
