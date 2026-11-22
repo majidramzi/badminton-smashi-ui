@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smashi UI — Interactive Design Previews</title>
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url('./assets/fonts/Montserrat/Montserrat-VariableFont_wght.ttf');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Montserrat;
+      src: url('./assets/fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf');
+      font-weight: 100 900;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #0C2747;
+      --deep-teal: #066B6E;
+      --teal: #14B8A6;
+      --mint: #8FE9D1;
+      --off-white: #F7FAF9;
+      --warm-sand: #F3EAD7;
+      --surface-card: rgba(6, 107, 110, 0.30);
+      --surface-card-strong: rgba(6, 107, 110, 0.44);
+      --border-card: rgba(247, 250, 249, 0.20);
+      --border-mint: rgba(143, 233, 209, 0.38);
+      --text-secondary: rgba(247, 250, 249, 0.80);
+      --text-muted: rgba(247, 250, 249, 0.66);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--off-white);
+      font: 500 1rem/1.55 Montserrat, sans-serif;
+      background:
+        radial-gradient(ellipse 68% 42% at 88% 4%, rgba(20, 184, 166, 0.24) 0%, rgba(6, 107, 110, 0.34) 38%, transparent 76%),
+        radial-gradient(ellipse 52% 34% at 14% 0%, rgba(6, 107, 110, 0.28) 0%, transparent 72%),
+        var(--navy);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-arcs {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: clamp(28px, 5vw, 56px) clamp(16px, 4vw, 32px) 64px;
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(24px, 4vw, 38px);
+      border-radius: 26px;
+      border: 1px solid var(--border-mint);
+      background:
+        radial-gradient(ellipse 80% 90% at 96% 12%, rgba(20, 184, 166, 0.22), transparent 64%),
+        rgba(6, 107, 110, 0.28);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand-row img {
+      width: 48px;
+      height: auto;
+      display: block;
+      flex: none;
+    }
+
+    .brand-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      font-style: italic;
+      line-height: 1.05;
+    }
+
+    .brand-tagline {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--text-secondary);
+    }
+
+    .brand-tagline b {
+      color: var(--teal);
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4.2vw, 2.45rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hero-desc {
+      margin: 0 0 24px;
+      max-width: 68ch;
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background: linear-gradient(90deg, var(--teal), var(--mint));
+      color: var(--navy);
+      box-shadow: 0 10px 26px rgba(12, 39, 71, 0.42);
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      inset: -42% auto -42% -48%;
+      width: 42%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.50), transparent 72%);
+      transform: skewX(-22deg);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .btn-primary:hover::before {
+        animation: sheen 0.85s ease-out both;
+      }
+      .btn-primary:hover,
+      .btn-secondary:hover,
+      .screen-card:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    @keyframes sheen {
+      0% { left: -48%; opacity: 0; }
+      24% { opacity: 1; }
+      78% { opacity: 0.85; }
+      100% { left: 112%; opacity: 0; }
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border-mint);
+      background: rgba(12, 39, 71, 0.62);
+      color: var(--off-white);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--mint);
+      background: rgba(6, 107, 110, 0.48);
+    }
+
+    .flow-bar {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(247, 250, 249, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .flow-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mint);
+      margin-inline-end: 6px;
+    }
+
+    .flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 233, 209, 0.34);
+      background: rgba(12, 39, 71, 0.56);
+      color: var(--off-white);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .flow-step:hover {
+      border-color: var(--mint);
+      background: rgba(6, 107, 110, 0.52);
+    }
+
+    .flow-step--muted {
+      color: var(--text-muted);
+      border-style: dashed;
+      border-color: rgba(247, 250, 249, 0.22);
+      cursor: default;
+    }
+
+    .flow-arrow {
+      color: var(--mint);
+      font-size: 0.875rem;
+      user-select: none;
+    }
+
+    .section-head {
+      margin: 34px 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .section-head p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .screen-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      background: var(--surface-card);
+      backdrop-filter: blur(8px);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .screen-card:hover {
+      border-color: var(--border-mint);
+      background: var(--surface-card-strong);
+    }
+
+    .screen-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .screen-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--mint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .status-pill--mint {
+      background: rgba(143, 233, 209, 0.16);
+      border: 1px solid rgba(143, 233, 209, 0.40);
+      color: var(--mint);
+    }
+
+    .status-pill--sand {
+      background: rgba(243, 234, 215, 0.14);
+      border: 1px solid rgba(243, 234, 215, 0.36);
+      color: var(--warm-sand);
+    }
+
+    .status-pill--muted {
+      background: rgba(247, 250, 249, 0.08);
+      border: 1px solid rgba(247, 250, 249, 0.20);
+      color: var(--text-muted);
+    }
+
+    .screen-card h3 {
+      margin: 0;
+      font-size: 1.0625rem;
+      font-weight: 700;
+    }
+
+    .screen-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      flex: 1;
+    }
+
+    .screen-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(247, 250, 249, 0.12);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--mint);
+    }
+
+    .ui-icon {
+      display: inline-block;
+      width: var(--icon-size, 18px);
+      height: var(--icon-size, 18px);
+      flex: none;
+      background: currentColor;
+      -webkit-mask: var(--icon) center / contain no-repeat;
+      mask: var(--icon) center / contain no-repeat;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+    }
+
+    .roadmap-card {
+      padding: 15px 16px;
+      border-radius: 16px;
+      border: 1px dashed rgba(247, 250, 249, 0.20);
+      background: rgba(12, 39, 71, 0.44);
+      display: grid;
+      gap: 8px;
+    }
+
+    .roadmap-card h3 {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .roadmap-card p {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(247, 250, 249, 0.14);
+      background: rgba(12, 39, 71, 0.56);
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-note a {
+      color: var(--mint);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-note a:hover {
+      color: var(--off-white);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <svg class="bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M 1020 -40 C 1100 130 1190 250 1330 340" fill="none" stroke="#14B8A6" stroke-opacity="0.16" stroke-width="2" />
+    <path d="M 900 -40 C 1020 190 1150 320 1340 410" fill="none" stroke="#8FE9D1" stroke-opacity="0.10" stroke-width="1.5" />
+    <path d="M -60 720 C 260 660 520 790 880 880" fill="none" stroke="#066B6E" stroke-opacity="0.32" stroke-width="2.5" />
+  </svg>
+
+  <main class="page">
+    <section class="hero" aria-label="Smashi design preview hub">
+      <div class="brand-row">
+        <img src="./assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+        <div>
+          <div class="brand-name">Smashi</div>
+          <p class="brand-tagline">PLAY <b>&bull;</b> CONNECT <b>&bull;</b> GROW</p>
+        </div>
+      </div>
+
+      <h1>Interactive UI Preview Hub</h1>
+      <p class="hero-desc">
+        Shared design prototype for <strong>badminton-web</strong> and <strong>badminton-mobile</strong>. Walk through the connected journey from Splash Intro to Login, Sign Up, and the responsive Home Dashboard — no account credentials required.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="./previews/splash-halo.html?flow=1">
+          <span>Start Interactive Flow</span>
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </a>
+        <a class="btn-secondary" href="./previews/home.html">
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/home.svg')" aria-hidden="true"></span>
+          <span>Open Home Dashboard</span>
+        </a>
+      </div>
+
+      <nav class="flow-bar" aria-label="Connected prototype journey">
+        <span class="flow-label">Flow</span>
+        <a class="flow-step" href="./previews/splash-halo.html">01 Intro</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/login.html">02 Login</a>
+        <span class="flow-arrow" aria-hidden="true">&harr;</span>
+        <a class="flow-step" href="./previews/signup.html">03 Sign Up</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/home.html">04 Home</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/calendar.html">05 Calendar</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/design-training.html">06 Design a Training</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <span class="flow-step flow-step--muted">07 View Training (Next)</span>
+      </nav>
+    </section>
+
+    <div class="section-head">
+      <h2>Available Interactive Screens</h2>
+      <p>Click any card to inspect directly or follow the connected links inside each screen.</p>
+    </div>
+
+    <section class="grid" aria-label="Interactive screens">
+      <a class="screen-card" href="./previews/splash-halo.html">
+        <div class="screen-card__top">
+          <span class="screen-num">01 / INTRO</span>
+          <span class="status-pill status-pill--mint">Backdrop Approved</span>
+        </div>
+        <h3>Splash Intro</h3>
+        <p>Static Smashi dark navy backdrop with layered emerald ribbons and brand lockup. Tap anywhere to continue straight to Login.</p>
+        <div class="screen-card__foot">
+          <span>Open Splash &rarr; Login</span>
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/login.html">
+        <div class="screen-card__top">
+          <span class="screen-num">02 / AUTH</span>
+          <span class="status-pill status-pill--mint">Approved Baseline</span>
+        </div>
+        <h3>Login</h3>
+        <p>Click <strong>Log In</strong>, <strong>Continue with Apple</strong>, or <strong>Continue with Google</strong> without credentials to enter Home, or switch to Sign Up.</p>
+        <div class="screen-card__foot">
+          <span>Open Login</span>
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/signup.html">
+        <div class="screen-card__top">
+          <span class="screen-num">03 / ONBOARDING</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Create Account &amp; Terms</h3>
+        <p>Live password strength meter, checklist, and scrollable Terms modal. Submitting, choosing Apple/Google, or skipping continues to Home.</p>
+        <div class="screen-card__foot">
+          <span>Open Sign Up</span>
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/home.html">
+        <div class="screen-card__top">
+          <span class="screen-num">04 / DASHBOARD</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Home Dashboard</h3>
+        <p>Responsive Mobile &amp; Desktop (1280px) views, Web Admin toggle, expanded Recent Sessions &amp; Friends Activity drawers, and clickable player profiles.</p>
+        <div class="screen-card__foot">
+          <span>Open Home Dashboard</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/calendar.html">
+        <div class="screen-card__top">
+          <span class="screen-num">05 / SCHEDULE</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Calendar</h3>
+        <p>Monthly training schedule with 4-type legend, day selection, wrapping filter chips, curved Reminder accent, swipe actions, and Add event modal.</p>
+        <div class="screen-card__foot">
+          <span>Open Calendar</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/design-training.html">
+        <div class="screen-card__top">
+          <span class="screen-num">06 / WIZARD</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Design a Training</h3>
+        <p>8-step guided training builder (date &amp; time, duration, court, friends/guests, shuttle mode, custom stroke &amp; zone focus, intensity, review) plus Building state.</p>
+        <div class="screen-card__foot">
+          <span>Open Design a Training</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+    </section>
+
+    <div class="section-head">
+      <h2>Upcoming Screens Queue</h2>
+      <p>Redesigned sequentially screen by screen (next up: View Training).</p>
+    </div>
+
+    <section class="roadmap-grid" aria-label="Upcoming screens">
+      <article class="roadmap-card">
+        <div class="screen-card__top">
+          <span class="screen-num">07</span>
+          <span class="status-pill status-pill--muted">Next</span>
+        </div>
+        <h3>View Training</h3>
+        <p>Session steps, drills, playback &amp; completion tracking.</p>
+      </article>
+
+      <article class="roadmap-card">
+        <div class="screen-card__top">
+          <span class="screen-num">08</span>
+          <span class="status-pill status-pill--muted">Queued</span>
+        </div>
+        <h3>Profile &amp; Settings</h3>
+        <p>Stats, learning insights, friends &amp; edit profile flows.</p>
+      </article>
+
+      <article class="roadmap-card">
+        <div class="screen-card__top">
+          <span class="screen-num">09</span>
+          <span class="status-pill status-pill--muted">Queued</span>
+        </div>
+        <h3>Notifications</h3>
+        <p>Training invites, group updates &amp; reminder inbox.</p>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      <span>Fixed Smashi 6-color system &bull; Design-only prototype (synthetic preview data)</span>
+      <span>Repository: <a href="https://github.com/majidramzi/badminton-smashi-ui" target="_blank" rel="noopener noreferrer">majidramzi/badminton-smashi-ui</a></span>
+    </footer>
+  </main>
+</body>
+</html>

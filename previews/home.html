@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smashi Home Dashboard — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=20">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-state">Data state</label>
+          <select id="ctl-state">
+            <option value="populated">Full data (all cards)</option>
+            <option value="no-optional">No Upcoming &amp; no AI Insights</option>
+            <option value="zero">Zero-data new player</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile">Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show">Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-time">Time of day</label>
+          <select id="ctl-time">
+            <option value="evening">Evening</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="morning">Morning</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-lists">Drawers</label>
+          <select id="ctl-lists">
+            <option value="expanded" selected>Expanded (default)</option>
+            <option value="collapsed">Both collapsed</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <!-- Static upper-right decorative arcs matching approved Smashi palette -->
+      <svg class="backdrop-bands" viewBox="0 0 430 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0.15" y2="1">
+            <stop offset="0" stop-color="#14B8A6" stop-opacity="0.26"/>
+            <stop offset="0.52" stop-color="#066B6E" stop-opacity="0.34"/>
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="smashi-top-arc" x1="0" y1="0.85" x2="1" y2="0.1">
+            <stop offset="0" stop-color="#0C2747" stop-opacity="0"/>
+            <stop offset="0.55" stop-color="#066B6E" stop-opacity="0.46"/>
+            <stop offset="1" stop-color="#14B8A6" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+        <path d="M430 0 H155 C235 46 270 112 246 184 C312 160 374 156 430 164 Z" fill="url(#smashi-top-veil)"/>
+        <path d="M188 188 C264 134 344 102 430 98 V178 C346 172 266 176 188 188 Z" fill="url(#smashi-top-arc)"/>
+      </svg>
+
+      <div class="app-shell">
+        <header class="shell-header">
+          <a href="#home" class="brand-lockup" data-action="Smashi Home root">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="#home" class="desktop-nav__link is-active" aria-current="page" data-action="Home tab active">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="#profile" class="desktop-nav__link" data-action="Profile tab">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin surface (isolated from player surfaces)">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="mobile-admin-pill" id="mobile-admin-link" hidden data-action="Web Admin surface (isolated from player surfaces)">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true" style="--icon-size:16px"></span>
+              <span>Admin</span>
+            </button>
+            <button type="button" class="icon-btn" id="btn-notifications" aria-label="Notifications (unread items)" data-action="Notifications & Invitations hub">
+              <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
+              <span class="unread-dot" id="unread-dot" aria-hidden="true"></span>
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-band" id="hero-band" aria-labelledby="greeting-heading">
+          <!-- Decoupled standalone decorative shuttlecock: safe to remove on any page -->
+          <img
+            class="hero-shuttle"
+            src="./home-assets/shuttlecock-hero.png"
+            alt=""
+            aria-hidden="true"
+          >
+          <div class="hero-greeting">
+            <h1 class="hero-greeting__title" id="greeting-heading">
+              <span class="ui-icon" id="greeting-icon" data-lucide="moon" aria-hidden="true"></span>
+              <span id="greeting-prefix">Good Evening,</span>
+              <span class="hero-greeting__name">Arash!</span>
+            </h1>
+            <p class="hero-greeting__sub">
+              <span class="hero-greeting__bar" aria-hidden="true"></span>
+              <span>I am here to help you build today’s training.</span>
+            </p>
+          </div>
+        </section>
+
+        <main class="home-grid" id="home-main">
+          <!-- Primary Column: Action + Upcoming + Progress + AI Insights -->
+          <div class="home-col">
+            <button type="button" class="card card--interactive cta-card" id="cta-design-training">
+              <span class="cta-card__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="layers"></span>
+              </span>
+              <span>
+                <span class="cta-card__title">Design a Training</span>
+                <span class="cta-card__desc" id="cta-desc">Create a personalized badminton session with AI.</span>
+              </span>
+              <span class="cta-pill" aria-hidden="true">
+                <span class="ui-icon" data-lucide="arrow-right"></span>
+              </span>
+            </button>
+
+            <article class="card card--interactive upcoming-card" id="card-upcoming" aria-labelledby="upcoming-title-link">
+              <div>
+                <div class="upcoming-eyebrow">
+                  <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+                  <span>Upcoming Training</span>
+                </div>
+                <div class="upcoming-title">
+                  <a href="#upcoming-training" class="card-cover-link" id="upcoming-title-link" data-action="Upcoming Training: Techniques & Net Play">Techniques &amp; Net Play</a>
+                </div>
+                <div class="meta-inline tabular">
+                  <span class="meta-item"><span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>Today</span>
+                  <span class="meta-item"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>17:00</span>
+                  <span class="meta-item"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>Court 2</span>
+                </div>
+              </div>
+              <div class="upcoming-divider" aria-hidden="true"></div>
+              <div>
+                <div class="group-head">
+                  <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+                  <span>Group (4)</span>
+                </div>
+                <div class="avatar-stack" aria-label="4 participants">
+                  <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                  <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                  <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                  <span class="avatar avatar--count" aria-hidden="true">+1</span>
+                </div>
+              </div>
+            </article>
+
+            <section class="card" aria-labelledby="progress-heading">
+              <div class="progress-top">
+                <div class="progress-label" id="progress-heading">
+                  <span class="ui-icon" data-lucide="chart-no-axes-column" aria-hidden="true"></span>
+                  <span>Weekly Progress</span>
+                </div>
+                <div class="progress-count tabular" id="progress-count"><strong>2</strong> of <strong>5</strong> sessions</div>
+              </div>
+              <div class="progress-track" role="progressbar" id="progress-bar" aria-labelledby="progress-heading" aria-valuemin="0" aria-valuemax="5" aria-valuenow="2">
+                <div class="progress-fill" id="progress-fill" style="width: 40%;"></div>
+              </div>
+              <p class="progress-note" id="progress-note">3 sessions left to hit your weekly goal.</p>
+            </section>
+
+            <button type="button" class="card card--interactive insight-card" id="card-insights">
+              <span class="insight-card__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="brain"></span>
+              </span>
+              <span>
+                <span class="insight-card__title">AI Insights</span>
+                <span class="insight-card__body">Your backhand consistency is improving! Today, add 2–3 footwork drills to build speed and balance.</span>
+              </span>
+              <span class="ui-icon row-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Secondary Column: Collapsible Summary Accordions (Recent Sessions & Friends Activity) -->
+          <div class="home-col">
+            <section class="card accordion-card is-open" id="recent-accordion" aria-labelledby="recent-heading">
+              <button type="button" class="accordion-trigger" id="recent-trigger" aria-expanded="true" aria-controls="recent-panel">
+                <span class="accordion-trigger__icon" aria-hidden="true">
+                  <span class="ui-icon" data-lucide="history"></span>
+                </span>
+                <span>
+                  <h2 class="accordion-trigger__title" id="recent-heading">Recent Sessions</h2>
+                  <p class="accordion-trigger__summary tabular">3 completed trainings &bull; Most recent: Nov 19</p>
+                </span>
+                <span class="accordion-trigger__tail">
+                  <span class="ui-icon accordion-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+                </span>
+              </button>
+
+              <div class="accordion-panel" id="recent-panel" aria-hidden="false">
+                <div class="accordion-panel__inner">
+                  <div class="accordion-body">
+                    <div class="accordion-subhead">
+                      <span class="accordion-subhead__meta tabular">Showing 3 recent sessions</span>
+                      <a href="./calendar.html" class="link-action">Calendar</a>
+                    </div>
+
+                    <div class="list-stack" id="recent-list">
+                      <article class="subfeed-card">
+                        <span class="feed-badge-tile" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="history"></span>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#session/backhand-clear" class="card-cover-link" data-action="View training: Backhand Clear Drive Net Sequence">Backhand Clear Drive Net Sequence</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="chip chip--mint">Completed</span>
+                            <span class="chip chip--mint">GROUP</span>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 17:00 &bull; 6 min (30 min)</div>
+                          <div class="feed-participants">
+                            <span class="avatar-stack">
+                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                              <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                            </span>
+                            <span>
+                              <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a>,
+                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a> &amp;
+                              <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>
+                            </span>
+                          </div>
+                        </div>
+                        <span class="feed-status-icon" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="circle-check"></span>
+                        </span>
+                      </article>
+
+                      <article class="subfeed-card">
+                        <span class="feed-badge-tile" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="history"></span>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#session/smash-drop" class="card-cover-link" data-action="View training: Smash & Drop vs All Shots">Smash &amp; Drop vs All Shots</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="chip chip--mint">Completed</span>
+                            <span class="chip chip--sand">GROUP &bull; Hosted by Alex</span>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 15:00 &bull; 17 min (90 min)</div>
+                          <div class="feed-participants">
+                            <span class="avatar-stack">
+                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                              <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                            </span>
+                            <span>
+                              with <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
+                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>
+                            </span>
+                          </div>
+                        </div>
+                        <span class="feed-status-icon" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="circle-check"></span>
+                        </span>
+                      </article>
+
+                      <article class="subfeed-card">
+                        <span class="feed-badge-tile" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="history"></span>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#session/decision-making" class="card-cover-link" data-action="View training: Decision-Making Recovery Drill">Decision-Making Recovery Drill</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="chip chip--mint">Completed</span>
+                            <span class="chip chip--sand">GROUP &bull; Hosted by Alex</span>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 12:00 &bull; 99 min (90 min)</div>
+                          <div class="feed-participants">
+                            <span class="avatar-stack">
+                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                            </span>
+                            <span>
+                              with <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
+                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a> (+1 guest)
+                            </span>
+                          </div>
+                        </div>
+                        <span class="feed-status-icon" aria-hidden="true">
+                          <span class="ui-icon" data-lucide="circle-check"></span>
+                        </span>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card empty-summary-card" id="recent-empty" aria-labelledby="recent-empty-heading" hidden>
+              <span class="empty-card__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="history"></span>
+              </span>
+              <div>
+                <h2 class="empty-card__title" id="recent-empty-heading">Recent Sessions</h2>
+                <p class="empty-card__desc">No completed trainings yet — design one above or log a note.</p>
+              </div>
+              <a href="./calendar.html" class="link-action">Calendar</a>
+            </section>
+
+            <section class="card accordion-card is-open" id="friends-accordion" aria-labelledby="friends-heading">
+              <button type="button" class="accordion-trigger" id="friends-trigger" aria-expanded="true" aria-controls="friends-panel">
+                <span class="accordion-trigger__icon" aria-hidden="true">
+                  <span class="ui-icon" data-lucide="users"></span>
+                </span>
+                <span>
+                  <h2 class="accordion-trigger__title" id="friends-heading">Friends Activity</h2>
+                  <p class="accordion-trigger__summary tabular">Alex completed a training &bull; 3h ago</p>
+                </span>
+                <span class="accordion-trigger__tail">
+                  <span class="group-outline-pill">Group</span>
+                  <span class="ui-icon accordion-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+                </span>
+              </button>
+
+              <div class="accordion-panel" id="friends-panel" aria-hidden="false">
+                <div class="accordion-panel__inner">
+                  <div class="accordion-body">
+                    <div class="accordion-subhead">
+                      <span class="accordion-subhead__meta tabular">Showing 3 recent updates</span>
+                      <a href="#friends" class="link-action" data-action="Friends screen">Friends</a>
+                    </div>
+
+                    <div class="list-stack" id="friends-list">
+                      <article class="subfeed-card">
+                        <span class="avatar-stack">
+                          <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                          <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                          <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>,
+                            <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
+                            <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>
+                            <a href="#session/backhand-clear" class="card-cover-link" data-action="Friend session: Backhand Clear Drive Net Sequence"> finished Backhand Clear Drive Net Sequence</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="chip chip--mint">GROUP</span>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 17:00 &bull; 30 min &bull; 3h ago</div>
+                        </div>
+                        <span class="ui-icon row-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+                      </article>
+
+                      <article class="subfeed-card">
+                        <span class="avatar-stack">
+                          <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                          <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                          <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>,
+                            <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
+                            <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>
+                            <a href="#session/smash-drop" class="card-cover-link" data-action="Friend session: Smash & Drop vs All Shots"> finished Smash &amp; Drop vs All Shots</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="chip chip--mint">GROUP</span>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 15:00 &bull; 90 min &bull; Yesterday</div>
+                        </div>
+                        <span class="ui-icon row-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+                      </article>
+
+                      <article class="subfeed-card">
+                        <span class="avatar-stack">
+                          <a href="#user/maya" class="avatar avatar--sand avatar-link" aria-label="Open Maya's profile" data-action="Open Maya's profile">MY</a>
+                        </span>
+                        <div>
+                          <div class="feed-title">
+                            <a href="#user/maya" class="user-link" data-action="Open Maya's profile">Maya</a>
+                            <a href="#session/net-lift" class="card-cover-link" data-action="Friend session: Net Lift Recovery Drill"> finished Net Lift Recovery Drill</a>
+                          </div>
+                          <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 18:30 &bull; 60 min &bull; 2d ago</div>
+                        </div>
+                        <span class="ui-icon row-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card empty-summary-card" id="friends-empty" aria-labelledby="friends-empty-heading" hidden>
+              <span class="empty-card__icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="users"></span>
+              </span>
+              <div>
+                <h2 class="empty-card__title" id="friends-empty-heading">Friends Activity</h2>
+                <p class="empty-card__desc">No friend activity yet — connect in Friends to see completions.</p>
+              </div>
+              <a href="#friends" class="link-action" data-action="Friends screen from empty Friends Activity">Friends</a>
+            </section>
+          </div>
+        </main>
+
+        <p class="preview-toast" id="preview-toast" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Persistent Mobile Tab Dock (Home / Calendar / Profile) -->
+      <div class="bottom-dock-wrap">
+        <nav class="bottom-dock" aria-label="Bottom navigation">
+          <a href="#home" class="dock-item is-active" aria-current="page" data-action="Home tab active">
+            <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+            <span>Home</span>
+          </a>
+          <a href="./calendar.html" class="dock-item">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>Calendar</span>
+          </a>
+          <a href="#profile" class="dock-item" data-action="Profile tab">
+            <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function applyIcons() {
+      const v = '20';
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
+      });
+    }
+
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const heroBand = document.getElementById('hero-band');
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlState = document.getElementById('ctl-state');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const ctlTime = document.getElementById('ctl-time');
+    const ctlLists = document.getElementById('ctl-lists');
+
+    const cardUpcoming = document.getElementById('card-upcoming');
+    const cardInsights = document.getElementById('card-insights');
+    const progressCount = document.getElementById('progress-count');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const progressNote = document.getElementById('progress-note');
+    const recentAccordion = document.getElementById('recent-accordion');
+    const recentTrigger = document.getElementById('recent-trigger');
+    const recentPanel = document.getElementById('recent-panel');
+    const recentEmpty = document.getElementById('recent-empty');
+    const friendsAccordion = document.getElementById('friends-accordion');
+    const friendsTrigger = document.getElementById('friends-trigger');
+    const friendsPanel = document.getElementById('friends-panel');
+    const friendsEmpty = document.getElementById('friends-empty');
+    const unreadDot = document.getElementById('unread-dot');
+    const btnNotifications = document.getElementById('btn-notifications');
+
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mobileAdminLink = document.getElementById('mobile-admin-link');
+    const ctaDesc = document.getElementById('cta-desc');
+    const greetingIcon = document.getElementById('greeting-icon');
+    const greetingPrefix = document.getElementById('greeting-prefix');
+    const toast = document.getElementById('preview-toast');
+
+    function setToast(msg) {
+      toast.textContent = msg;
+    }
+
+    function setAccordion(card, trigger, panel, open) {
+      card.classList.toggle('is-open', open);
+      trigger.setAttribute('aria-expanded', String(open));
+      panel.setAttribute('aria-hidden', String(!open));
+      panel.inert = !open;
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function syncPreview() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') {
+        stage.classList.add('is-framed', 'is-mobile-390');
+      } else if (vp === 'mobile-320') {
+        stage.classList.add('is-framed', 'is-mobile-320');
+      } else if (vp === 'desktop-1280') {
+        stage.classList.add('is-framed', 'is-desktop-1280');
+      }
+
+      heroBand.classList.toggle('no-shuttle', ctlShuttle.value === 'hide');
+
+      const time = ctlTime.value;
+      if (time === 'morning') {
+        greetingIcon.dataset.lucide = 'sun';
+        greetingPrefix.textContent = 'Good Morning,';
+      } else if (time === 'afternoon') {
+        greetingIcon.dataset.lucide = 'sun';
+        greetingPrefix.textContent = 'Good Afternoon,';
+      } else {
+        greetingIcon.dataset.lucide = 'moon';
+        greetingPrefix.textContent = 'Good Evening,';
+      }
+
+      const state = ctlState.value;
+      const isPopulated = state === 'populated';
+      const isZero = state === 'zero';
+
+      // Optional cards hidden when missing per owner decision
+      cardUpcoming.hidden = !isPopulated;
+      cardInsights.hidden = !isPopulated;
+
+      recentAccordion.hidden = isZero;
+      recentEmpty.hidden = !isZero;
+      friendsAccordion.hidden = isZero;
+      friendsEmpty.hidden = !isZero;
+      unreadDot.hidden = isZero;
+      btnNotifications.setAttribute('aria-label', isZero ? 'Notifications (no unread items)' : 'Notifications (unread items)');
+
+      if (isZero) {
+        progressCount.innerHTML = '<strong>0</strong> of <strong>5</strong> sessions';
+        progressBar.setAttribute('aria-valuenow', '0');
+        progressFill.style.width = '0%';
+        progressNote.textContent = '5 sessions left to hit your weekly goal.';
+      } else {
+        progressCount.innerHTML = '<strong>2</strong> of <strong>5</strong> sessions';
+        progressBar.setAttribute('aria-valuenow', '2');
+        progressFill.style.width = '40%';
+        progressNote.textContent = '3 sessions left to hit your weekly goal.';
+      }
+
+      const role = ctlRole.value;
+      const isAdmin = role === 'web-admin';
+      desktopAdminLink.hidden = !isAdmin;
+      mobileAdminLink.hidden = !isAdmin;
+      ctaDesc.textContent = role === 'mobile'
+        ? 'Create a personalized badminton session with AI.'
+        : 'Plan and generate personalized badminton sessions in the Smashi mobile app.';
+
+      applyIcons();
+      updateDesktopScale();
+    }
+
+    [ctlViewport, ctlState, ctlShuttle, ctlTime].forEach((ctl) => {
+      ctl.addEventListener('change', () => {
+        syncPreview();
+        setToast('Preview updated — synthetic fixtures only, no live backend calls.');
+      });
+    });
+
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreview();
+      setToast('Preview updated — synthetic fixtures only, no live backend calls.');
+    });
+
+    ctlLists.addEventListener('change', () => {
+      const expand = ctlLists.value === 'expanded';
+      setAccordion(recentAccordion, recentTrigger, recentPanel, expand);
+      setAccordion(friendsAccordion, friendsTrigger, friendsPanel, expand);
+      setToast(expand ? 'Both drawers expanded.' : 'Both drawers collapsed to summary state.');
+    });
+
+    function syncListsSelect() {
+      const bothOpen = recentAccordion.classList.contains('is-open') && friendsAccordion.classList.contains('is-open');
+      const bothClosed = !recentAccordion.classList.contains('is-open') && !friendsAccordion.classList.contains('is-open');
+      if (bothOpen) ctlLists.value = 'expanded';
+      else if (bothClosed) ctlLists.value = 'collapsed';
+    }
+
+    recentTrigger.addEventListener('click', () => {
+      const next = !recentAccordion.classList.contains('is-open');
+      setAccordion(recentAccordion, recentTrigger, recentPanel, next);
+      syncListsSelect();
+    });
+
+    friendsTrigger.addEventListener('click', () => {
+      const next = !friendsAccordion.classList.contains('is-open');
+      setAccordion(friendsAccordion, friendsTrigger, friendsPanel, next);
+      syncListsSelect();
+    });
+
+    document.getElementById('cta-design-training').addEventListener('click', () => {
+      location.href = './design-training.html';
+    });
+
+    cardInsights.addEventListener('click', () => {
+      setToast('Design preview: opens Profile -> Learning insights (only shown when real insight data exists).');
+    });
+
+    document.querySelectorAll('[data-action]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        setToast(`Design preview only: ${el.dataset.action}.`);
+      });
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncPreview();
+  </script>
+</body>
+</html>

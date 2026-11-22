@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smashi — Static splash draft</title>
+  <link rel="stylesheet" href="./preview-harness.css">
+  <style>
+    @font-face {
+      font-family: Montserrat;
+      src: url('../assets/fonts/Montserrat/Montserrat-VariableFont_wght.ttf');
+      font-weight: 100 900;
+    }
+    @font-face {
+      font-family: Montserrat;
+      src: url('../assets/fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf');
+      font-style: italic;
+      font-weight: 100 900;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    .splash-wrap {
+      display: grid;
+      justify-items: center;
+      gap: 14px;
+      padding: 18px 16px;
+      width: 100%;
+    }
+    .splash {
+      width: min(100%, 400px);
+      aspect-ratio: 9 / 19.5;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 26px;
+      border: 1px solid rgba(247, 250, 249, 0.16);
+      background:
+        radial-gradient(ellipse 72% 32% at 81% 10%, rgba(20, 184, 166, 0.25) 0%, rgba(6, 107, 110, 0.40) 33%, transparent 84%),
+        radial-gradient(ellipse 60% 29% at 25% 3%, rgba(6, 107, 110, 0.34), transparent 90%),
+        #0C2747;
+    }
+    .preview-stage.is-framed.is-mobile-390 .splash,
+    .preview-stage.is-framed.is-mobile-320 .splash {
+      width: 100%;
+      min-height: 844px;
+      aspect-ratio: auto;
+      border: 0;
+      border-radius: 0;
+    }
+    .preview-stage.is-framed.is-mobile-390 .splash-wrap,
+    .preview-stage.is-framed.is-mobile-320 .splash-wrap {
+      padding: 0;
+    }
+    .preview-stage.is-desktop-1280 .splash {
+      width: min(100%, 420px);
+    }
+    .splash:focus-visible { outline: 2px solid #8FE9D1; outline-offset: 4px; }
+    .ribbons { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .brand { position: relative; text-align: center; color: #F7FAF9; font-family: Montserrat, sans-serif; width: 85%; }
+    .brand img { display: block; width: 52%; height: auto; margin: auto; }
+    .brand strong { display: block; font-size: clamp(30px, 8svh, 66px); font-style: italic; font-weight: 800; }
+    .brand p { margin: 0.8rem 0 0; font-size: clamp(9px, 1.7svh, 14px); letter-spacing: 0.16em; }
+    .brand b { color: #14B8A6; }
+    .rule { height: 1px; width: 78%; margin: 0.65rem auto; background: linear-gradient(90deg, transparent, #14B8A6, transparent); }
+    .tap-hint {
+      position: absolute;
+      left: 50%;
+      bottom: clamp(14px, 3.2svh, 28px);
+      transform: translateX(-50%);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(12, 39, 71, 0.62);
+      color: rgba(247, 250, 249, 0.86);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./login.html">Skip to Login &rarr;</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile">Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="auth-viewport">
+      <div class="splash-wrap">
+        <p class="surface-banner" id="surface-banner" hidden></p>
+        <a class="splash" id="splash" href="./login.html" aria-label="Smashi splash intro — continue to Login">
+          <svg class="ribbons" viewBox="0 0 390 845" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="r" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#066B6E"/><stop offset=".48" stop-color="#14B8A6" stop-opacity=".76"/><stop offset="1" stop-color="#066B6E" stop-opacity=".75"/></linearGradient>
+              <linearGradient id="rear" x1="0" y1=".7" x2=".8" y2="0"><stop stop-color="#066B6E" stop-opacity=".7"/><stop offset="1" stop-color="#066B6E" stop-opacity="0"/></linearGradient>
+              <linearGradient id="fold" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#066B6E" stop-opacity=".25"/><stop offset=".64" stop-color="#14B8A6" stop-opacity=".48"/><stop offset="1" stop-color="#066B6E" stop-opacity="0"/></linearGradient>
+              <linearGradient id="veil" x1="1" y1="0" x2="0" y2="1"><stop stop-color="#066B6E" stop-opacity=".55"/><stop offset="1" stop-color="#0C2747" stop-opacity="0"/></linearGradient>
+            </defs>
+            <path d="M390 21 C306 37 253 91 182 150 C119 202 56 225 0 229 L0 0 H390Z" fill="url(#veil)"/>
+            <path d="M0 729 C94 679 172 646 283 609 C215 716 125 761 0 845Z" fill="url(#rear)"/>
+            <path d="M111 845 C198 804 269 741 350 700 C337 744 275 802 128 845Z" fill="url(#fold)"/>
+            <path d="M-12 845 L56 799 C162 765 313 719 390 674 L390 717 C287 744 215 785 119 845Z" fill="url(#r)"/>
+            <path d="M119 845 C215 785 287 744 350 728 C275 752 204 803 130 845Z" fill="#0C2747" opacity=".68"/>
+          </svg>
+          <div class="brand">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="">
+            <strong>Smashi</strong>
+            <div class="rule"></div>
+            <p>PLAY <b>&bull;</b> CONNECT <b>&bull;</b> GROW</p>
+          </div>
+          <span class="tap-hint" id="tap-hint">Tap anywhere to continue &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const stage = document.getElementById('stage');
+    const authViewport = stage.querySelector('.auth-viewport');
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const banner = document.getElementById('surface-banner');
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        authViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        authViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * authViewport.offsetHeight)}px` : '';
+      } else {
+        authViewport.style.removeProperty('--desktop-scale');
+        authViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function syncPreview() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      const role = ctlRole.value;
+      if (role === 'mobile') {
+        banner.hidden = true;
+      } else if (role === 'web-player') {
+        banner.hidden = false;
+        banner.textContent = 'Web note: Web launches directly to Login or Home without a native mobile splash screen.';
+      } else {
+        banner.hidden = false;
+        banner.textContent = 'Web Admin note: Admin portal opens directly to /admin sign-in on web (no splash screen).';
+      }
+      updateDesktopScale();
+    }
+
+    ctlViewport.addEventListener('change', syncPreview);
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreview();
+    });
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(authViewport);
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('flow') === '1') {
+      document.getElementById('tap-hint').textContent = 'Continuing to Login (or tap now) \u2192';
+      setTimeout(() => { location.href = './login.html'; }, 2200);
+    }
+
+    syncPreview();
+  </script>
+</body>
+</html>

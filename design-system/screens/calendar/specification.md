@@ -1,306 +1,40 @@
 # Calendar Screen Specification
 
-**مرجع تصویری:** `../../assets/reference/smashi_badminton_calendar_dashboard.png`
+Status: owner-approved interactive preview ([preview](../../../previews/calendar.html), shared shell [`previews/app-shell.css`](../../../previews/app-shell.css)). Built from the owner-supplied visual direction ([Calendar artwork](../../../assets/reference/smashi_badminton_calendar_dashboard.png)), legacy mobile flows ([`Calendar-1.jpg`](../../../assets/reference/Pages/Calendar-1.jpg), [`Calendar-2.jpg`](../../../assets/reference/Pages/Calendar-2.jpg), [`Calendar-3.jpg`](../../../assets/reference/Pages/Calendar-3.jpg)), and owner review decisions recorded on 2026-11-22.
 
-## Layout Overview
+> This specification defines presentation and structure only. Calendar queries, session/event persistence, reminders, authorization, and training creation logic remain owned by `badminton-web` and `badminton-mobile`.
 
-صفحه Calendar نمای هفتگی یا ماهانه تمرینات را نمایش می‌دهد:
-- Header با انتخاب ماه/هفته
-- Calendar grid
-- لیست تمرینات روز انتخاب شده
-- دکمه Quick Add Training
-- Navigation dock (Home / Calendar / Profile)
+## Shared tab shell & header rules
 
-## Components
+Calendar reuses the fixed dark Smashi tab shell established on Home:
 
-### 1. Header
+1. **Fixed Smashi theme:** Six approved brand colors only (`#0C2747` Navy, `#066B6E` Deep Teal, `#14B8A6` Teal, `#8FE9D1` Mint, `#F7FAF9` Off White, `#F3EAD7` Warm Sand) and derived translucencies/blends.
+2. **Static backdrop & decoupled shuttlecock:** Solid Navy canvas, upper-right Deep Teal / Teal halo, static decorative arcs, and standalone [`shuttlecock-hero.png`](../../../previews/home-assets/shuttlecock-hero.png) in the header area (removable per screen/narrow viewport without shifting layout).
+3. **Top bar:**
+   - **Left:** Horizontal Smashi brand lockup (`Smashi-logo.png` + `Smashi` wordmark linking to `Home`).
+   - **Right:** **`+` (`plus`) Add Event icon button** (`44 × 44` minimum glass icon button with the Login-style `850 ms` fine-pointer light sweep on hover). Per owner direction, the Notification bell belongs exclusively on Home and is **not** rendered on Calendar.
+4. **Navigation & Web Admin isolation:**
+   - **Mobile (`< 840px` / native):** Persistent stadium-pill floating bottom dock (`Home` / `Calendar` active / `Profile`) with the glowing borderless Teal active capsule and single-pass fine-pointer light sheen.
+   - **Web Desktop (`>= 840px`):** Horizontal top navigation (`Home` / `Calendar` active / `Profile`, plus conditional `Admin` pill when user has Admin access), arranging Calendar and Day Schedule side by side in a balanced 2-column layout (`minmax(0, 1.05fr)` calendar grid left, `minmax(0, 0.95fr)` schedule right).
 
-```
-┌─────────────────────────────────┐
-│  ← November 2026 →              │
-└─────────────────────────────────┘
-```
+## Calendar layout, legend & schedule structure
 
-**Typography:**
-- Month/Year: `fontSize.xl` (20px), `fontWeight.semibold`
-- Navigation arrows: 20px icons
+| Section | Visual & Interactive Rules | Empty / Zero-data Rule |
+| --- | --- | --- |
+| **Header & Legend** | `Calendar` page title, Teal→Mint vertical accent bar + subtitle (`Smashi sessions plus your notes — club, match, or training.`), and 4-dot legend (`Session` Teal, `Training note` Mint, `Club` Deep Teal with Mint hairline, `Match` Warm Sand). | Legend remains visible as a key even when zero events exist. |
+| **Month Navigation & Grid** | **Monthly view only** (`<` previous month, `Today` button styled identically to `<` / `>` with `44 px` height and `14 px` radius, `Month Year` centered, `>` next month). Monday–Sunday 7-column grid with `44 px` minimum touch targets. **Today** uses a `2 px` Mint outline; **Selected** uses a Teal→Mint gradient tile with Navy bold numerals; dates with entries show up to 3 color-coded dots underneath. | Month grid remains interactive for adding new notes/events on any date. |
+| **Schedule Header & Filter Tabs** | `Schedule — Weekday, Month Day` header reflecting the exact selected date (or `Upcoming Schedule` when `Upcoming` tab is active). Wrapping multi-row pill filter group (`All (N)`, `Training (N)`, `Notes (N)`, `Reminder (N)`, `Upcoming (N)`) so all 5 filter options remain directly visible and tappable on narrow mobile viewports (`390px` / `320px`) without horizontal clipping, collapsing into a single-row stadium bar on desktop. Counts and cards always reflect the true selected date (fixing historical mockup date mismatches). | Shows a dashed glass empty card (`No sessions or notes for [Date]`) with `+ Add event` and `Design training` action buttons (both featuring the `850 ms` fine-pointer hover sheen wave). |
+| **Schedule Cards** | Clean glass cards with left `48 × 48` icon tile (`custom/shuttlecock` for Smashi training sessions, `bell` for reminders with a full-height curved `7 px` Mint crescent left accent matching the card's corner radius and subtle teal left glow, `notebook-pen` / `building-2` / `trophy` for personal Training note / Club / Match), title (`card-cover-link`), chips (`Completed`, `GROUP` / `Hosted by ...`, note type), date/time/court metadata, and trailing `chevron-right`. Detail actions (`View` / `Edit` / `Delete` for personal notes & reminders) live inside the detail view rather than crowding card rows. **Web (`badminton-web`):** read-only display with **no** `Design training` links/buttons and **no** swipe trays. | Never fabricate placeholder events when empty. |
+| **Mobile Swipe-to-Reveal & `Design training` Action (`badminton-mobile` only)** | **Mobile only:** All calendar activity cards support a right-to-left horizontal swipe gesture revealing an underlying right-side action tray (`Design` + `Delete` on training/session/club/match/note cards; `Delete` on reminders). All `Design training` controls (card pill badge, empty-state button, swipe tray `Design` button, swipe hint pill, and interactive preview notice banner) share the Warm Sand (`#F3EAD7`) cream theme. Training cards on Mobile surface the clickable `Design training` pill button (`z-index: 2` over `.card-cover-link`) to open the native `Design a Training` flow directly. Because training creation is unavailable on Web, neither the `Design training` button/link nor the swipe tray is rendered on Web. | In Mobile empty day state, show `+ Add event` and `Design training`; in Web empty day state, show only `+ Add event`. |
+| **Participant Profile Links** | Every registered participant avatar and player name displayed on a group session or club card links independently to that player's profile (`avatar-link` / `user-link`, subtle scale on hover with soft dark elevation shadow and no green hover stroke). Unlinked guest suffixes (e.g. `(+1 guest)`) remain plain text. | — |
+| **Add Event Dialog (`Calendar-3`)** | Triggered by top-right `+` or empty-state `+ Add event`. Fixed dark glass `<dialog>` with Type pills (`Training note`, `Club`, `Match`, `Reminder`), Title, Date (defaults to selected calendar date), Start time, Duration pills (`30 / 60 / 90 / 120 min`) with live end-time calculation, Location, Court, Invite players (`Solo` / `Group`), Notes, and primary `Add to calendar` CTA. | Pre-populates date from selected cell. |
 
-**Colors:**
-- Text: `semantic.[theme].text`
-- Arrows: `semantic.[theme].textSecondary`
+## Icon mapping
 
-**Spacing:**
-- Padding: `spacing[4]` (16px)
+- **Lucide (`previews/icons/lucide/`):** `home`, `calendar`, `user`, `shield`, `plus`, `chevron-left`, `chevron-right`, `clock`, `map-pin`, `bell`, `notebook-pen`, `building-2`, `trophy`, `calendar-check`, `layers`, `trash-2`, `x`
+- **Custom monochrome stroke SVG (`previews/icons/custom/`):** `shuttlecock.svg` (separate from unmodified upstream Lucide icons, matching `1.8` stroke weight for Smashi Training tiles and filter tab).
 
-**Interaction:**
-- Arrows برای تغییر ماه/هفته
-- Tap on title برای date picker
+## Consumer boundaries & remaining QA
 
----
-
-### 2. Calendar Grid (Monthly View)
-
-```
-┌─────────────────────────────────┐
-│ Mon Tue Wed Thu Fri Sat Sun     │
-│  1   2   3   4   5   6   7      │
-│  8   9  10  11  12  13  14      │
-│ 15  16  17 [18] 19  20  21      │
-│ 22  23  24  25  26  27  28      │
-│ 29  30                          │
-└─────────────────────────────────┘
-```
-
-**Cell Design:**
-- Width/Height: یکسان (مربع)
-- Border radius: `borderRadius.sm` (8px)
-
-**States:**
-
-**Today:**
-- Border: `2px solid brand.teal`
-- Font weight: `fontWeight.semibold`
-
-**Selected:**
-- Background: `brand.teal`
-- Text color: white
-
-**Has Training:**
-- Dot indicator زیر عدد
-- Dot color: `brand.teal`
-
-**Disabled (other month):**
-- Text color: `semantic.[theme].textMuted`
-
-**Typography:**
-- Day numbers: `fontSize.sm` (14px)
-- Day labels: `fontSize.xs` (12px), `textSecondary`
-
-**Spacing:**
-- Gap between cells: `spacing[1]` (4px)
-
----
-
-### 3. Weekly View (Alternative)
-
-```
-┌─────────────────────────────────┐
-│ Mon 15  Tue 16  Wed 17  Thu 18  │
-│  ○       ●       ●       ○      │
-└─────────────────────────────────┘
-```
-
-**Layout:**
-- Horizontal scroll
-- نمایش 7 روز
-- Dot indicators برای training days
-
----
-
-### 4. Selected Day Details
-
-```
-┌─────────────────────────────────┐
-│ Wednesday, Nov 18               │
-│                                 │
-│ ┌─────────────────────────────┐ │
-│ │ 16:00-18:00                 │ │
-│ │ Advanced Footwork           │ │
-│ │ 👤 Solo training            │ │
-│ └─────────────────────────────┘ │
-│                                 │
-│ ┌─────────────────────────────┐ │
-│ │ 19:00-20:30                 │ │
-│ │ Group Session               │ │
-│ │ 👥 3 players                │ │
-│ └─────────────────────────────┘ │
-└─────────────────────────────────┘
-```
-
-**Card Layout:**
-- Background: `semantic.[theme].surface`
-- Border: `1px solid semantic.[theme].border`
-- Border radius: `borderRadius.lg` (16px)
-- Padding: `spacing[4]` (16px)
-- Gap: `layout.cardGap` (14px)
-
-**Typography:**
-- Day header: `fontSize.lg` (18px), `fontWeight.semibold`
-- Time: `fontSize.sm` (14px), `fontWeight.medium`, `textSecondary`
-- Title: `fontSize.base` (16px), `fontWeight.semibold`
-- Meta: `fontSize.sm` (14px), `textSecondary`
-
-**Colors:**
-- Left border accent: `brand.teal` (4px)
-- یا colored dot قبل از time
-
----
-
-### 5. Training Status Indicators
-
-```
-⚪ Not started
-🔵 In progress (brand.teal)
-✅ Completed (semantic.success)
-❌ Cancelled (semantic.danger)
-📝 Draft (semantic.warning)
-```
-
-**Implementation:**
-- برای web: colored dot یا icon
-- برای mobile: badge component
-
----
-
-### 6. Empty State
-
-```
-┌─────────────────────────────────┐
-│         📅                      │
-│                                 │
-│   No trainings scheduled        │
-│   for this day                  │
-│                                 │
-│   [+ Add Training]              │
-└─────────────────────────────────┘
-```
-
-**Typography:**
-- Icon: 48px
-- Message: `fontSize.base` (16px), `textSecondary`
-
-**Colors:**
-- Icon: `textMuted`
-
----
-
-### 7. Quick Add Button (FAB)
-
-```
-  ┌───┐
-  │ + │  ← Floating Action Button
-  └───┘
-```
-
-**Position:**
-- Fixed در bottom-right
-- Offset: `spacing[4]` (16px) از edges
-
-**Design:**
-- Size: 56x56px
-- Background: `brand.teal`
-- Icon: white plus (24px)
-- Border radius: `borderRadius.full` (9999px)
-- Shadow: `shadow.lg`
-
-**Animation:**
-- Scale on press (0.9)
-- Subtle bounce on appear
-
----
-
-### 8. Month/Week Toggle
-
-```
-┌─────────────────────────────────┐
-│  [Month]  Week                  │
-└─────────────────────────────────┘
-```
-
-**Design:**
-- Segmented control
-- Background: `chip`
-- Selected: `brand.teal`
-- Border radius: `borderRadius.md` (12px)
-
----
-
-## Filters (Optional)
-
-```
-┌─────────────────────────────────┐
-│  All  Solo  Group  Completed    │
-└─────────────────────────────────┘
-```
-
-**Chips:**
-- Background: `chip`
-- Selected: `brand.teal` با white text
-- Border radius: `borderRadius.full`
-- Padding: `8px 16px`
-
----
-
-## Dark/Light Mode
-
-تمام colors از `semantic.[theme]`:
-- Calendar cells: `surface` / `chip` for selected
-- Borders: `border`
-- Text: `text` / `textSecondary`
-
----
-
-## Accessibility
-
-- [ ] Calendar cells navigable با keyboard
-- [ ] Screen reader announces selected date
-- [ ] Focus visible states
-- [ ] ARIA labels برای training cards
-
----
-
-## Animations
-
-- [ ] Calendar slide animation برای month change
-- [ ] Smooth scroll به selected day
-- [ ] Fade in برای training cards
-- [ ] Respect `prefers-reduced-motion`
-
----
-
-## Platform-Specific
-
-### Web
-- Hover states برای calendar cells
-- Click outside برای close date picker
-- Keyboard shortcuts (arrows برای navigation)
-
-### Mobile
-- Swipe برای month change
-- Pull-to-refresh
-- Long press برای quick actions
-- Haptic feedback on date selection
-
----
-
-## Data Structure
-
-```typescript
-interface CalendarTraining {
-  id: string;
-  date: string;        // ISO date
-  startTime: string;   // HH:mm
-  endTime: string;
-  title: string;
-  type: 'solo' | 'group';
-  status: 'draft' | 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
-  participants?: number;
-}
-```
-
----
-
-## چک‌لیست Implementation
-
-- [ ] Month/Week view toggle
-- [ ] Calendar grid با today/selected states
-- [ ] Training indicator dots
-- [ ] Selected day details list
-- [ ] Training status badges
-- [ ] Empty state
-- [ ] Quick add FAB
-- [ ] Month navigation arrows
-- [ ] Filter chips (optional)
-- [ ] Dark/light mode
-- [ ] Accessibility
-- [ ] تطابق با reference image
+- **badminton-web / badminton-mobile:** Keep existing calendar queries, timezone handling, reminder storage kinds (`training-note`, `club`, `match`, `reminder`), and role checks application-owned. Never rename stored event kinds during visual migration.
+- **Consumer QA notes:** Verify WCAG contrast, `44 × 44` touch targets on narrow (`<= 355px`) viewports, keyboard navigation across calendar grid cells, and reduced-motion dialog transitions in production builds.
