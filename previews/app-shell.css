@@ -1418,6 +1418,10 @@ button {
   align-items: start;
 }
 
+.preview-stage.is-desktop-1280 .cal-filter-bar {
+  border-radius: 999px;
+}
+
 .preview-stage.is-desktop-1280 .preview-toast {
   bottom: 20px;
 }
@@ -1460,6 +1464,17 @@ button {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 22px;
     align-items: start;
+  }
+
+  .preview-stage:not(.is-mobile-390):not(.is-mobile-320) .cal-filter-bar {
+    border-radius: 999px;
+  }
+
+  .preview-stage:not(.is-mobile-390):not(.is-mobile-320) .cal-filter-pill,
+  .preview-stage.is-desktop-1280 .cal-filter-pill {
+    padding: 0 9px;
+    font-size: 0.75rem;
+    gap: 4px;
   }
 
   .preview-stage:not(.is-mobile-390):not(.is-mobile-320) .preview-toast {
@@ -1667,32 +1682,28 @@ button {
 
 .cal-filter-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 5px;
-  border-radius: 999px;
+  padding: 6px;
+  border-radius: 20px;
   background: rgba(6, 107, 110, 0.24);
   border: 1px solid var(--border-subtle);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.cal-filter-bar::-webkit-scrollbar {
-  display: none;
 }
 
 .cal-filter-pill {
-  flex: none;
+  flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  gap: 5px;
   min-height: 36px;
-  padding: 0 13px;
+  padding: 0 11px;
   border-radius: 999px;
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   font-weight: 600;
   white-space: nowrap;
   transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
@@ -1826,15 +1837,14 @@ button {
   transform: translateX(calc(var(--swipe-w) * -1));
 }
 
-.cal-event-card.is-reminder::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 10px;
-  width: 4px;
-  border-radius: 0 4px 4px 0;
-  background: var(--mint);
+.cal-event-card.is-reminder {
+  padding-left: 20px;
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.22) 0%, rgba(6, 107, 110, 0.36) 44%, rgba(12, 39, 71, 0.72) 100%);
+  box-shadow: inset 7px 0 0 0 var(--mint);
+}
+
+.cal-swipe-row > .cal-event-card.is-reminder {
+  background: linear-gradient(90deg, rgba(20, 184, 166, 0.24) 0%, rgba(6, 107, 110, 0.42) 48%, rgba(12, 39, 71, 0.96) 100%);
 }
 
 .cal-event-tile {
