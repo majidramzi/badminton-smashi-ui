@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi View Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=21">
+  <link rel="stylesheet" href="./app-shell.css?v=22">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -159,7 +159,7 @@
   </dialog>
 
   <script>
-    const ICON_VER = '21';
+    const ICON_VER = '22';
 
     const COURT_DEMO_STEPS = [
       { n: 1, who: 'P1', zone: 'A8', zoneName: 'Mid center', p1: [30, 50], p2: [76, 30], text: 'Feeder (P1) enters at A8 (Mid center).' },
@@ -1240,6 +1240,10 @@
         location.href = './calendar.html';
       } else if (from === 'design') {
         location.href = './design-training.html';
+      } else if (from === 'notifications') {
+        location.href = './notifications.html';
+      } else if (from === 'invite') {
+        location.href = './training-invite.html';
       } else {
         location.href = './home.html';
       }
