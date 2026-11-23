@@ -1,3 +1,16 @@
+> **SUPERSEDED / LEGACY v4 PROMPT NOTICE**
+>
+> This prompt was written for the **early v4 starter components** (`src/components/`) and is **no longer current** (for example: current Montserrat fonts **are** bundled in `assets/fonts/Montserrat/`, all 13+ interactive screens exist in `previews/`, and navigation/UI specs moved to `design-system/`).
+>
+> **Engineers building `badminton-web` or `badminton-mobile` should use the authoritative specs and assets:**
+> - [`README.md`](../README.md) — Current screen status & live links
+> - [`design-system/tokens/`](../design-system/tokens/) — Fixed Smashi Dark tokens (`colors.json`, `typography.json`, `spacing.json`, `effects.json`)
+> - [`design-system/web/implementation.md`](../design-system/web/implementation.md) — Web implementation contract
+> - [`design-system/mobile/implementation.md`](../design-system/mobile/implementation.md) — Mobile implementation contract
+> - [`design-system/screens/*/specification.md`](../design-system/screens/) — Per-screen behavior & visual specs
+> - [`previews/*.html`](../previews/) & [`previews/app-shell.css`](../previews/app-shell.css) — Visual source of truth
+> - [`assets/app-icon/`](../assets/app-icon/README.md) & [`previews/icons/`](../previews/icons/) — Regenerated app/web icons and shared SVGs
+
 # Cursor / Claude implementation prompt — Smashi UI v4
 You are integrating the provided Smashi design handoff into an EXISTING Next.js + React + TypeScript + Tailwind application. Do not scaffold a replacement app.
 

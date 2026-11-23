@@ -1,3 +1,14 @@
+> **SUPERSEDED / LEGACY v4 INTEGRATION GUIDE NOTICE**
+>
+> The paths and instructions below (`src/components/SmashiDashboard.tsx`, `src/styles/smashi.css`, `assets/icons/*_normal.svg`) belong to the **early v4 starter kit** and are superseded by the current multi-screen design system.
+>
+> **Web and Mobile teams should follow the current guides instead:**
+> - **Web Implementation Guide:** [`design-system/web/implementation.md`](../design-system/web/implementation.md)
+> - **Mobile Implementation Guide:** [`design-system/mobile/implementation.md`](../design-system/mobile/implementation.md)
+> - **Design Tokens:** [`design-system/tokens/README.md`](../design-system/tokens/README.md)
+> - **Screen Specifications & Interactive Previews:** [`README.md`](../README.md), [`design-system/screens/`](../design-system/screens/), and [`previews/`](../previews/)
+> - **Unified Icons (no `_normal/_hover` dual SVGs needed):** [`previews/icons/lucide/`](../previews/icons/lucide/) (94 SVGs), [`previews/icons/custom/`](../previews/icons/custom/) (23 badminton SVGs), and [`assets/app-icon/`](../assets/app-icon/README.md) (Web, iOS, Android, OG & splash icons)
+
 # Integration instructions for Majid
 
 ## Web (Next.js + React + TypeScript + Tailwind + custom CSS)
