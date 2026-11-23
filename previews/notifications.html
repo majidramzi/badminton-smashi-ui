@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Notifications &amp; Invitations — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=24">
+  <link rel="stylesheet" href="./app-shell.css?v=25">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -82,7 +82,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -183,7 +183,7 @@
   </div>
 
   <script>
-    const ICON_VER = '23';
+    const ICON_VER = '25';
 
     const INITIAL_NOTIFICATIONS = [
       {
@@ -195,8 +195,7 @@
         body: 'Smashi confirmed a new training pattern (strong drill: Backhand Clear Drive Net Sequence). Tap to view your Progress tab.',
         time: '1d ago',
         unread: true,
-        href: '#profile/progress',
-        action: 'Open Profile -> Progress insights'
+        href: './profile.html?tab=learning&from=notifications'
       },
       {
         id: 'n2',
@@ -223,7 +222,7 @@
       {
         id: 'n4',
         kind: 'invite',
-        avatar: { initials: 'AL', tone: 'sand', name: 'Alex', href: '#user/alex' },
+        avatar: { initials: 'AL', tone: 'sand', name: 'Alex', href: './profile.html?user=alex&from=notifications' },
         title: 'Training scheduled with you',
         body: 'Alex designed a training with you on 2026-11-19 at 15:00 (90 min).',
         time: '1d ago',
@@ -239,8 +238,7 @@
         body: 'Smashi confirmed a new training pattern (block length sensitivity: Straight Drop to Cross Lift). Tap to view your Progress tab.',
         time: '1d ago',
         unread: false,
-        href: '#profile/progress',
-        action: 'Open Profile -> Progress insights'
+        href: './profile.html?tab=learning&from=notifications'
       },
       {
         id: 'n6',
@@ -273,7 +271,7 @@
         pending: true,
         statusLabel: 'Waiting for acceptances',
         title: 'Training today 20:15',
-        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=notifications' },
         guests: 1,
         when: 'Fri, Nov 6 \u00b7 20:15 \u2013 21:15 (60 min) \u00b7 Esport \u00b7 3',
         ago: 'Just now',
@@ -285,7 +283,7 @@
         pending: false,
         statusLabel: 'Training created',
         title: 'Training',
-        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=notifications' },
         guests: 0,
         when: 'Thu, Nov 19 \u00b7 15:00 \u2013 16:30 (90 min)',
         ago: '1d ago',
@@ -297,7 +295,7 @@
         pending: false,
         statusLabel: 'Training created',
         title: 'Training',
-        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=notifications' },
         guests: 1,
         when: 'Wed, Nov 18 \u00b7 12:00 \u2013 13:30 (90 min)',
         ago: '2d ago',
@@ -309,7 +307,7 @@
         pending: false,
         statusLabel: 'Training created',
         title: 'Training 44',
-        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' },
+        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=notifications' },
         guests: 0,
         when: 'Tue, Nov 17 \u00b7 21:00 \u2013 22:00 (60 min) \u00b7 Esport \u00b7 3',
         ago: '2d ago',
@@ -321,7 +319,7 @@
         pending: false,
         statusLabel: 'Accepted',
         title: 'Match',
-        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' },
+        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=notifications' },
         guests: 4,
         when: 'Sat, Nov 14 \u00b7 19:00 \u2013 23:00 (120 min) \u00b7 Olari \u00b7 1,2,3,4',
         ago: '3d ago',
@@ -336,7 +334,7 @@
         pending: true,
         statusLabel: '1 / 2 accepted',
         title: 'Smashi Match Prep & Front-Court Pace',
-        host: { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+        host: { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
         guests: 1,
         when: 'Fri, Nov 20 \u00b7 18:30 \u2013 20:00 (90 min) \u00b7 Tali Hall \u00b7 4',
         ago: '2h ago',
@@ -348,7 +346,7 @@
         pending: false,
         statusLabel: 'All accepted',
         title: 'Club Doubles Rotation',
-        host: { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+        host: { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
         guests: 0,
         when: 'Sun, Nov 22 \u00b7 17:00 \u2013 19:00 (120 min) \u00b7 Esport \u00b7 2',
         ago: '2d ago',
@@ -421,7 +419,7 @@
 
       ntfList.innerHTML = list.map((item) => {
         const leading = item.avatar
-          ? `<a href="${item.avatar.href}" class="avatar ${item.avatar.tone === 'sand' ? 'avatar--sand' : ''} avatar-link" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${item.avatar.name}'s profile" data-action="Open ${item.avatar.name}'s profile">${item.avatar.initials}</a>`
+          ? `<a href="${item.avatar.href}" class="avatar ${item.avatar.tone === 'sand' ? 'avatar--sand' : ''} avatar-link" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${item.avatar.name}'s profile">${item.avatar.initials}</a>`
           : `<span class="ntf-card__icon ${item.tone === 'sand' ? 'ntf-card__icon--sand' : ''}" aria-hidden="true"><span class="ui-icon" data-lucide="${item.icon}"></span></span>`;
         const attrAction = item.action ? `data-action="${item.action}"` : '';
         return `
@@ -479,7 +477,7 @@
         const guestText = inv.guests ? ` \u00b7 +${inv.guests} guest${inv.guests > 1 ? 's' : ''}` : '';
         return `
           <article class="ntf-invite-card ${inv.pending ? 'is-pending' : ''}">
-            <a href="${inv.host.href}" class="${avatarCls}" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${inv.host.name}'s profile" data-action="Open ${inv.host.name}'s profile">${inv.host.initials}</a>
+            <a href="${inv.host.href}" class="${avatarCls}" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${inv.host.name}'s profile">${inv.host.initials}</a>
             <div>
               <div class="ntf-invite-head">
                 <span class="chip ${isMatch ? 'chip--sand' : 'chip--mint'}">${inv.kind}</span>
@@ -488,7 +486,7 @@
               <h3 class="ntf-invite-title">
                 <a href="${inv.href}" class="card-cover-link">${inv.title}</a>
               </h3>
-              <p class="ntf-invite-host">Hosted by <a href="${inv.host.href}" class="user-link" data-action="Open ${inv.host.name}'s profile">${inv.host.name}</a>${guestText}</p>
+              <p class="ntf-invite-host">Hosted by <a href="${inv.host.href}" class="user-link">${inv.host.name}</a>${guestText}</p>
               <p class="ntf-invite-when tabular">${inv.when}</p>
               <div class="ntf-invite-foot">
                 <span class="tabular">${inv.ago}</span>

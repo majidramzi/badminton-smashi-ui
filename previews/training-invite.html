@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Training Invite — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=24">
+  <link rel="stylesheet" href="./app-shell.css?v=25">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -91,7 +91,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -165,15 +165,15 @@
   </dialog>
 
   <script>
-    const ICON_VER = '24';
+    const ICON_VER = '25';
 
     const FRIEND_POOL = [
-      { id: 'mina', name: 'Mina', initials: 'MN', tone: 'teal', skill: 'intermediate', href: '#user/mina' },
-      { id: 'kian', name: 'Kian', initials: 'KN', tone: 'sand', skill: 'advanced', href: '#user/kian' },
-      { id: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', skill: 'beginner', href: '#user/tara' },
-      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'teal', skill: 'intermediate', href: '#user/nima' },
-      { id: 'liam', name: 'Liam', initials: 'LM', tone: 'sand', skill: 'advanced', href: '#user/liam' },
-      { id: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', skill: 'beginner', href: '#user/sara' }
+      { id: 'mina', name: 'Mina', initials: 'MN', tone: 'teal', skill: 'intermediate', href: './profile.html?user=mina&from=invite' },
+      { id: 'kian', name: 'Kian', initials: 'KN', tone: 'sand', skill: 'advanced', href: './profile.html?user=kian&from=invite' },
+      { id: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', skill: 'beginner', href: './profile.html?user=tara&from=invite' },
+      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'teal', skill: 'intermediate', href: './profile.html?user=nima&from=invite' },
+      { id: 'liam', name: 'Liam', initials: 'LM', tone: 'sand', skill: 'advanced', href: './profile.html?user=liam&from=invite' },
+      { id: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', skill: 'beginner', href: './profile.html?user=sara&from=invite' }
     ];
 
     const PRESETS = {
@@ -185,8 +185,8 @@
         message: 'Let\u2019s play tonight',
         guests: 1,
         players: [
-          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: '#user/alex' },
-          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'pending', skill: 'beginner', href: '#profile' }
+          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'pending', skill: 'beginner', href: './profile.html' }
         ]
       },
       'recipient-accepted': {
@@ -197,8 +197,8 @@
         message: 'Let\u2019s play tonight',
         guests: 1,
         players: [
-          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: '#user/alex' },
-          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'beginner', href: '#profile' }
+          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'beginner', href: './profile.html' }
         ]
       },
       'host-view': {
@@ -209,9 +209,9 @@
         message: 'Bringing fresh multi-shuttles for net pace drills!',
         guests: 1,
         players: [
-          { id: 'you', name: 'Arash', roleLabel: 'Host (You)', isHost: true, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'intermediate', href: '#profile' },
-          { id: 'alex', name: 'Alex', roleLabel: 'Friend', isHost: false, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: '#user/alex' },
-          { id: 'sam', name: 'Sam', roleLabel: 'Friend', isHost: false, initials: 'SM', tone: 'teal', status: 'pending', skill: 'beginner', href: '#user/sam' }
+          { id: 'you', name: 'Arash', roleLabel: 'Host (You)', isHost: true, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'intermediate', href: './profile.html' },
+          { id: 'alex', name: 'Alex', roleLabel: 'Friend', isHost: false, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'sam', name: 'Sam', roleLabel: 'Friend', isHost: false, initials: 'SM', tone: 'teal', status: 'pending', skill: 'beginner', href: './profile.html?user=sam&from=invite' }
         ]
       }
     };
@@ -447,12 +447,12 @@
         const rowMarkup = `
           <div class="inv-player-row">
             <span class="inv-avatar-wrap">
-              <a href="${p.href}" class="${avatarCls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>
+              <a href="${p.href}" class="${avatarCls}" aria-label="Open ${p.name}'s profile">${p.initials}</a>
               <span class="inv-status-dot ${dotCls}" title="${statusLabel}" aria-hidden="true"></span>
             </span>
             <div>
               <div class="inv-player-name">
-                <a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>
+                <a href="${p.href}" class="user-link">${p.name}</a>
                 <span style="color:var(--text-muted);">&middot;</span>
                 <span style="color:var(--mint);font-size:0.8125rem;">${p.roleLabel}</span>
               </div>

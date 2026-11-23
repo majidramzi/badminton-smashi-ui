@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi View Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=22">
+  <link rel="stylesheet" href="./app-shell.css?v=25">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -91,7 +91,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -188,7 +188,7 @@
         status: 'completed',
         kindLabel: 'GROUP',
         isGroup: true,
-        hostedBy: { name: 'Alex', href: '#user/alex' },
+        hostedBy: { name: 'Alex', href: './profile.html?user=alex&from=view-training' },
         title: 'Decision-Making Recovery Drill & Match Prep',
         when: 'Wed, Nov 18 \u00b7 12:00 \u00b7 99 min (90 min planned)',
         location: 'Esport \u00b7 Court 3',
@@ -196,8 +196,8 @@
         intensity: 'Moderate',
         participantsLabel: 'You trained with',
         participants: [
-          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
-          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' }
+          { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' }
         ],
         guests: 1,
         whyOpen: true,
@@ -320,7 +320,7 @@
         status: 'planned',
         kindLabel: 'GROUP',
         isGroup: true,
-        hostedBy: { name: 'You', href: '#profile' },
+        hostedBy: { name: 'You', href: './profile.html' },
         title: 'Smashi Match Prep & Front-Court Pace',
         when: 'Fri, Nov 20 \u00b7 18:30 \u00b7 90 min planned',
         location: 'Tali Badminton Hall \u00b7 Court 4',
@@ -328,9 +328,9 @@
         intensity: 'Moderate',
         participantsLabel: 'Training with',
         participants: [
-          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
-          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
-          { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' }
+          { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' },
+          { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=view-training' }
         ],
         guests: 0,
         whyOpen: true,
@@ -448,8 +448,8 @@
         intensity: 'Moderate',
         participantsLabel: 'You trained with',
         participants: [
-          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
-          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' }
+          { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' }
         ],
         guests: 0,
         whyOpen: false,
@@ -628,11 +628,11 @@
     function renderParticipantsHtml() {
       const avatars = state.participants.map((p) => {
         const cls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
-        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>`;
+        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile">${p.initials}</a>`;
       }).join('');
       const names = state.participants.map((p, idx) => {
         const sep = idx === 0 ? '' : idx === state.participants.length - 1 ? ' &amp; ' : ', ';
-        return `${sep}<a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>`;
+        return `${sep}<a href="${p.href}" class="user-link">${p.name}</a>`;
       }).join('');
       const guest = state.guests ? ` (+${state.guests} guest${state.guests > 1 ? 's' : ''})` : '';
       return `
@@ -762,7 +762,7 @@
       const hideShuttle = ctlShuttle.value === 'hide';
       const isCompleted = state.status === 'completed';
       const hostedHtml = state.hostedBy
-        ? `<span class="vt-meta-chip">Hosted by <a href="${state.hostedBy.href}" class="user-link" data-action="Open ${state.hostedBy.name}'s profile">${state.hostedBy.name}</a></span>`
+        ? `<span class="vt-meta-chip">Hosted by <a href="${state.hostedBy.href}" class="user-link">${state.hostedBy.name}</a></span>`
         : '';
 
       const drills = allDrills();
@@ -1244,6 +1244,8 @@
         location.href = './notifications.html';
       } else if (from === 'invite') {
         location.href = './training-invite.html';
+      } else if (from === 'profile') {
+        location.href = './profile.html?tab=activities';
       } else {
         location.href = './home.html';
       }

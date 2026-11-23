@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=22">
+  <link rel="stylesheet" href="./app-shell.css?v=25">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -102,7 +102,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -183,9 +183,9 @@
                   <span>Group (4)</span>
                 </div>
                 <div class="avatar-stack" aria-label="4 participants">
-                  <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
-                  <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
-                  <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                  <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                  <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                  <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
                   <span class="avatar avatar--count" aria-hidden="true">+1</span>
                 </div>
               </div>
@@ -257,14 +257,14 @@
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 17:00 &bull; 6 min (30 min)</div>
                           <div class="feed-participants">
                             <span class="avatar-stack">
-                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
-                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
-                              <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                              <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                              <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                              <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
                             </span>
                             <span>
-                              <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a>,
-                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a> &amp;
-                              <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>
+                              <a href="./profile.html" class="user-link">You</a>,
+                              <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a> &amp;
+                              <a href="./profile.html?user=sam&from=home" class="user-link">Sam</a>
                             </span>
                           </div>
                         </div>
@@ -288,13 +288,13 @@
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 15:00 &bull; 17 min (90 min)</div>
                           <div class="feed-participants">
                             <span class="avatar-stack">
-                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
-                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
-                              <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                              <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                              <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                              <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
                             </span>
                             <span>
-                              with <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
-                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>
+                              with <a href="./profile.html" class="user-link">You</a> &amp;
+                              <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a>
                             </span>
                           </div>
                         </div>
@@ -318,12 +318,12 @@
                           <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 12:00 &bull; 99 min (90 min)</div>
                           <div class="feed-participants">
                             <span class="avatar-stack">
-                              <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
-                              <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
+                              <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                              <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
                             </span>
                             <span>
-                              with <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
-                              <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a> (+1 guest)
+                              with <a href="./profile.html" class="user-link">You</a> &amp;
+                              <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a> (+1 guest)
                             </span>
                           </div>
                         </div>
@@ -368,21 +368,21 @@
                   <div class="accordion-body">
                     <div class="accordion-subhead">
                       <span class="accordion-subhead__meta tabular">Showing 3 recent updates</span>
-                      <a href="#friends" class="link-action" data-action="Friends screen">Friends</a>
+                      <a href="./profile.html?tab=friends" class="link-action">Friends</a>
                     </div>
 
                     <div class="list-stack" id="friends-list">
                       <article class="subfeed-card">
                         <span class="avatar-stack">
-                          <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
-                          <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
-                          <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
+                          <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                          <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                          <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>,
-                            <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
-                            <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>
+                            <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a>,
+                            <a href="./profile.html" class="user-link">You</a> &amp;
+                            <a href="./profile.html?user=sam&from=home" class="user-link">Sam</a>
                             <a href="#session/backhand-clear" class="card-cover-link" data-action="Friend session: Backhand Clear Drive Net Sequence"> finished Backhand Clear Drive Net Sequence</a>
                           </div>
                           <div class="chip-row">
@@ -395,15 +395,15 @@
 
                       <article class="subfeed-card">
                         <span class="avatar-stack">
-                          <a href="#user/sam" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile" data-action="Open Sam's profile">SM</a>
-                          <a href="#profile" class="avatar avatar-link" aria-label="Open your profile (Arash)" data-action="Open your profile (Arash)">AR</a>
-                          <a href="#user/alex" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile" data-action="Open Alex's profile">AL</a>
+                          <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
+                          <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                          <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#user/sam" class="user-link" data-action="Open Sam's profile">Sam</a>,
-                            <a href="#profile" class="user-link" data-action="Open your profile (Arash)">You</a> &amp;
-                            <a href="#user/alex" class="user-link" data-action="Open Alex's profile">Alex</a>
+                            <a href="./profile.html?user=sam&from=home" class="user-link">Sam</a>,
+                            <a href="./profile.html" class="user-link">You</a> &amp;
+                            <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a>
                             <a href="#session/smash-drop" class="card-cover-link" data-action="Friend session: Smash & Drop vs All Shots"> finished Smash &amp; Drop vs All Shots</a>
                           </div>
                           <div class="chip-row">
@@ -416,11 +416,11 @@
 
                       <article class="subfeed-card">
                         <span class="avatar-stack">
-                          <a href="#user/maya" class="avatar avatar--sand avatar-link" aria-label="Open Maya's profile" data-action="Open Maya's profile">MY</a>
+                          <a href="./profile.html?user=maya&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Maya's profile">MY</a>
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#user/maya" class="user-link" data-action="Open Maya's profile">Maya</a>
+                            <a href="./profile.html?user=maya&from=home" class="user-link">Maya</a>
                             <a href="#session/net-lift" class="card-cover-link" data-action="Friend session: Net Lift Recovery Drill"> finished Net Lift Recovery Drill</a>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 18:30 &bull; 60 min &bull; 2d ago</div>
@@ -441,7 +441,7 @@
                 <h2 class="empty-card__title" id="friends-empty-heading">Friends Activity</h2>
                 <p class="empty-card__desc">No friend activity yet — connect in Friends to see completions.</p>
               </div>
-              <a href="#friends" class="link-action" data-action="Friends screen from empty Friends Activity">Friends</a>
+              <a href="./profile.html?tab=friends" class="link-action">Friends</a>
             </section>
           </div>
         </main>
@@ -460,7 +460,7 @@
             <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
             <span>Calendar</span>
           </a>
-          <a href="#profile" class="dock-item" data-action="Profile tab">
+          <a href="./profile.html" class="dock-item">
             <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
             <span>Profile</span>
           </a>
@@ -471,7 +471,7 @@
 
   <script>
     function applyIcons() {
-      const v = '22';
+      const v = '25';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
@@ -652,7 +652,7 @@
     });
 
     cardInsights.addEventListener('click', () => {
-      setToast('Design preview: opens Profile -> Learning insights (only shown when real insight data exists).');
+      location.href = './profile.html?tab=learning';
     });
 
     document.querySelectorAll('[data-action]').forEach((el) => {
