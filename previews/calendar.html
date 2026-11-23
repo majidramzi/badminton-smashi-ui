@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Calendar — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=22">
+  <link rel="stylesheet" href="./app-shell.css?v=25">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -87,7 +87,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -200,7 +200,7 @@
             <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
             <span>Calendar</span>
           </a>
-          <a href="#profile" class="dock-item" data-action="Profile tab (upcoming in sequence)">
+          <a href="./profile.html" class="dock-item">
             <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
             <span>Profile</span>
           </a>
@@ -328,9 +328,9 @@
         court: 'Court 4',
         group: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'MY', name: 'Maya', href: '#user/maya', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'MY', name: 'Maya', href: './profile.html?user=maya&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -353,8 +353,8 @@
         court: 'Court 1',
         group: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -379,8 +379,8 @@
         upcoming: true,
         designAction: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' }
         ]
       },
       {
@@ -403,9 +403,9 @@
         group: true,
         upcoming: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -420,8 +420,8 @@
         group: true,
         designAction: true,
         participants: [
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' }
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' }
         ]
       },
       {
@@ -435,9 +435,9 @@
         group: true,
         designAction: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -451,8 +451,8 @@
         group: true,
         upcoming: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -659,12 +659,12 @@
 
       const avatars = evt.participants.map((p) => {
         const cls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
-        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>`;
+        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile">${p.initials}</a>`;
       }).join('');
 
       const links = evt.participants.map((p, idx) => {
         const sep = idx === 0 ? '' : idx === evt.participants.length - 1 ? ' &amp; ' : ', ';
-        return `${sep}<a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>`;
+        return `${sep}<a href="${p.href}" class="user-link">${p.name}</a>`;
       }).join('');
 
       const guestText = evt.guests ? ` (+${evt.guests} guest${evt.guests > 1 ? 's' : ''})` : '';
@@ -1108,8 +1108,8 @@
         upcoming: dateVal >= TODAY_ISO,
         participants: draftGroup === 'group'
           ? [
-              { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-              { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+              { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+              { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' }
             ]
           : []
       };
