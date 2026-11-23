@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi View Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=25">
+  <link rel="stylesheet" href="./app-shell.css?v=36">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -41,7 +41,9 @@
           <label for="ctl-session">Session</label>
           <select id="ctl-session">
             <option value="group-completed" selected>Completed &middot; Group (99m)</option>
-            <option value="planned-ready">Planned &middot; Ready to train</option>
+            <option value="planned-ready">Scheduled &middot; Ready to start (90m)</option>
+            <option value="live-running">In Progress &middot; Live stages (90m)</option>
+            <option value="feedback-step">Post-Cool-down &middot; Training feedback</option>
             <option value="compact-technique">Compact &middot; Collapsed view</option>
           </select>
         </div>
@@ -135,7 +137,7 @@
           </a>
         </div>
 
-        <div class="vt-layout">
+        <div class="vt-layout" id="vt-layout">
           <div class="vt-main" id="vt-main-col"></div>
           <aside class="vt-sidebar" id="vt-side-col" aria-label="Completion and feedback"></aside>
         </div>
@@ -158,8 +160,27 @@
     <div class="smashi-dialog__body" id="slot-modal-body"></div>
   </dialog>
 
+  <!-- Cancel Training Confirmation Modal -->
+  <dialog class="smashi-dialog" id="cancel-training-dialog" aria-labelledby="cancel-dialog-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="cancel-dialog-title">Cancel training session?</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-cancel-modal" aria-label="Keep training session">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <p class="vt-why-summary" id="cancel-dialog-copy">
+        Are you sure you want to cancel this session? Your planned drills and court slot will be removed from today&rsquo;s active schedule.
+      </p>
+      <div class="vt-stage-btns" style="margin-top:6px;">
+        <button type="button" class="vt-stage-btn vt-stage-btn--ghost" id="keep-training-btn">Keep session</button>
+        <button type="button" class="vt-stage-btn vt-square-action--danger" id="confirm-cancel-btn" style="border-width:1px;border-style:solid;">Cancel training</button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    const ICON_VER = '22';
+    const ICON_VER = '32';
 
     const COURT_DEMO_STEPS = [
       { n: 1, who: 'P1', zone: 'A8', zoneName: 'Mid center', p1: [30, 50], p2: [76, 30], text: 'Feeder (P1) enters at A8 (Mid center).' },
@@ -316,126 +337,9 @@
           }
         ]
       },
-      'planned-ready': {
-        status: 'planned',
-        kindLabel: 'GROUP',
-        isGroup: true,
-        hostedBy: { name: 'You', href: './profile.html' },
-        title: 'Smashi Match Prep & Front-Court Pace',
-        when: 'Fri, Nov 20 \u00b7 18:30 \u00b7 90 min planned',
-        location: 'Tali Badminton Hall \u00b7 Court 4',
-        shuttle: 'Single & Multi shuttle',
-        intensity: 'Moderate',
-        participantsLabel: 'Training with',
-        participants: [
-          { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
-          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' },
-          { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=view-training' }
-        ],
-        guests: 0,
-        whyOpen: true,
-        whySummary: 'Generated from your Design a Training preferences to sharpen front-court interception before evening match play.',
-        whyReasons: [
-          'Balanced around Moderate intensity for 90 minutes.',
-          'Combines Single & Multi shuttle drills for 3 players on court.',
-          'Focuses on front-court drops and fast recovery footwork.'
-        ],
-        phases: [
-          {
-            id: 'warmup',
-            label: 'WARM-UP \u00b7 0 MIN (10 MIN)',
-            open: false,
-            simple: {
-              title: 'Warm-up \u00b7 dynamic ankle & shoulder prep',
-              dur: '0 min (10 min)',
-              players: '3 Players',
-              shuttle: 'Single Shuttle',
-              desc: 'Shadow net lunges, shoulder bands, and progressive clears to open up smoothly.'
-            }
-          },
-          {
-            id: 'game-practice',
-            label: 'GAME PRACTICE \u00b7 15 MIN (30 MIN)',
-            open: true,
-            drills: [
-              {
-                id: 'decision-making',
-                num: 1,
-                title: 'Decision-Making Recovery Drill',
-                plannedMin: 15,
-                actualMin: 15,
-                pct: 100,
-                players: '3 Players',
-                shuttle: 'Multi Shuttle',
-                open: true,
-                activeTab: 'demo',
-                demoPlaying: false,
-                stepIndex: 0,
-                stepPlaying: false,
-                muted: false,
-                scriptExpanded: false,
-                desc: 'Improve tactical decision making under movement pressure with multi-shuttle feeds to alternating corners.'
-              },
-              {
-                id: 'drops-footwork',
-                num: 2,
-                title: 'Drops and Footwork',
-                plannedMin: 15,
-                actualMin: 0,
-                pct: 0,
-                players: '3 Players',
-                shuttle: 'Single Shuttle',
-                open: true,
-                activeTab: 'step',
-                demoPlaying: false,
-                stepIndex: 0,
-                stepPlaying: false,
-                muted: false,
-                scriptExpanded: false,
-                desc: 'Play tight drops from back corners and recover to base ready for the net counter.'
-              }
-            ]
-          },
-          {
-            id: 'free-match',
-            label: 'FREE MATCH \u00b7 0 MIN (40 MIN)',
-            open: false,
-            simple: {
-              title: 'Half-court & full-court points',
-              dur: '0 min (40 min)',
-              players: '3 Players',
-              shuttle: 'Single Shuttle',
-              desc: 'Apply recovery habits directly into rotating 11-point match games.'
-            }
-          },
-          {
-            id: 'cool-down',
-            label: 'COOL-DOWN \u00b7 0 MIN (10 MIN)',
-            open: false,
-            simple: {
-              title: 'Cool-down \u00b7 stretch & breathe',
-              dur: '0 min (10 min)',
-              players: '3 Players',
-              shuttle: 'Single Shuttle',
-              desc: 'Hamstring, calf, and hip mobility stretches before leaving court.'
-            }
-          }
-        ],
-        feedback: [
-          {
-            id: 'q1',
-            question: 'How well did today\u2019s drills fit the level of your group?',
-            options: ['Too Easy', 'Balanced', 'Too Hard'],
-            selected: ''
-          },
-          {
-            id: 'q2',
-            question: 'Across your recent sessions, movement has come up as the main challenge. Should I adapt your next sessions around this?',
-            options: ['Yes, adapt', 'Keep current'],
-            selected: ''
-          }
-        ]
-      },
+      'planned-ready': null,
+      'live-running': null,
+      'feedback-step': null,
       'compact-technique': {
         status: 'completed',
         kindLabel: 'GROUP',
@@ -526,9 +430,258 @@
       }
     };
 
+    function buildLiveTrainingPreset(mode) {
+      const isRunning = mode === 'live-running';
+      const isFeedback = mode === 'feedback-step';
+      const stages = [
+        {
+          id: 'warmup',
+          badge: 'Warm-up',
+          labelUpper: 'WARM-UP',
+          title: 'Warm-up \u00b7 movement & activation',
+          targetMin: 10,
+          maxCapMin: 12,
+          kind: 'stage',
+          status: (isRunning || isFeedback) ? 'done' : 'ready',
+          elapsedSec: (isRunning || isFeedback) ? 52 : 0,
+          desc: 'Light footwork, dynamic mobility, and a few easy hits so your body is ready.'
+        },
+        {
+          id: 'drill-1',
+          badge: 'Drill 1',
+          labelUpper: 'DRILL 1',
+          drillId: 'clear-net',
+          title: 'Clear net',
+          targetMin: 10,
+          maxCapMin: 12,
+          kind: 'drill',
+          status: isFeedback ? 'done' : isRunning ? 'running' : 'ready',
+          elapsedSec: isFeedback ? 60 : isRunning ? 18 : 0,
+          desc: 'Player1 feeds a high shuttle. Player2 performs a straight clear. Player2 moves forward to play a cross-court net shot. Player3 hand-feeds a net shuttle. Player2 performs a net kill. Player2 recovers and repeats. The same sequence is performed on both court sides.'
+        },
+        {
+          id: 'drill-2',
+          badge: 'Drill 2',
+          labelUpper: 'DRILL 2',
+          drillId: 'net-rotation',
+          title: 'Three-Player Net Rotation',
+          targetMin: 15,
+          maxCapMin: 18,
+          kind: 'drill',
+          status: isFeedback ? 'done' : 'ready',
+          elapsedSec: 0,
+          desc: 'Improve coordination between front-court and rear-court responsibilities. Player A plays a cross drop. Front player answers with a straight net shot. Player A then plays a cross net shot and the third player lifts high to continue the sequence.'
+        },
+        {
+          id: 'drill-3',
+          badge: 'Drill 3',
+          labelUpper: 'DRILL 3',
+          drillId: 'drop-lift-clear',
+          title: 'Drop Lift Clear',
+          targetMin: 20,
+          maxCapMin: 24,
+          kind: 'drill',
+          status: isFeedback ? 'done' : 'ready',
+          elapsedSec: 0,
+          desc: 'Rear player1 feeds a high shuttle. Working player2 plays any drop shot. Front player3 lifts to restart the sequence.'
+        },
+        {
+          id: 'free-match',
+          badge: 'Free Match',
+          labelUpper: 'FREE MATCH',
+          title: 'Free match \u00b7 open play & review',
+          targetMin: 25,
+          maxCapMin: 30,
+          kind: 'stage',
+          status: isFeedback ? 'done' : 'ready',
+          elapsedSec: 0,
+          desc: 'Play a free match, practice game situations, or revisit today\u2019s drills at your own pace.'
+        },
+        {
+          id: 'cool-down',
+          badge: 'Cool-down',
+          labelUpper: 'COOL-DOWN',
+          title: 'Cool-down \u00b7 stretch & recover',
+          targetMin: 10,
+          maxCapMin: 12,
+          kind: 'stage',
+          status: isFeedback ? 'done' : 'ready',
+          elapsedSec: 0,
+          desc: 'Easy movement and short stretches so you finish fresh for the next session.'
+        }
+      ];
+
+      return {
+        usesLiveFlow: true,
+        sessionPhase: isFeedback ? 'feedback' : isRunning ? 'running' : 'scheduled',
+        cancelled: false,
+        status: 'planned',
+        kindLabel: 'GROUP',
+        isGroup: true,
+        hostedBy: { name: 'You', href: './profile.html' },
+        title: 'Clear Net & Three-Player Rotation',
+        when: 'Today, Nov 23 \u00b7 13:30 \u00b7 90 min',
+        startedWhen: 'Today, Nov 23 \u00b7 Started 12:21 (planned 13:30) \u00b7 90 min',
+        location: 'Esport \u00b7 Court 2',
+        shuttle: 'Single & Multi Shuttle',
+        intensity: 'Hard Intensity',
+        focusTags: [
+          { icon: 'users', label: '3 Players' },
+          { customIcon: 'shuttlecock', label: 'Single & Multi Shuttle' },
+          { icon: 'sliders-horizontal', label: 'Technique' },
+          { icon: 'gauge', label: 'Hard Intensity' },
+          { icon: 'heart-pulse', label: 'Smash \u00b7 Drop \u00b7 Clear' }
+        ],
+        participantsLabel: 'Training with',
+        participants: [
+          { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' },
+          { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=view-training' }
+        ],
+        guests: 0,
+        whyOpen: false,
+        whySummary: 'Structured around net consistency and three-player recovery transitions with progressively deeper shuttles.',
+        whyReasons: [
+          'Opens with 10 min of movement prep before high-intensity net rotation.',
+          'Builds front-court deception from Clear net into Three-Player Net Rotation and Drop Lift Clear.',
+          'Reserves 25 min of Free Match and 10 min of Cool-down to consolidate habits under rally pace.'
+        ],
+        totalTargetSec: 90 * 60,
+        autoCapMin: 99,
+        liveSessionSec: isFeedback ? 132 : isRunning ? 103 : 0,
+        activeStageId: null,
+        liveStages: stages,
+        phases: [
+          {
+            id: 'warmup',
+            label: 'WARM-UP \u00b7 10 MIN',
+            open: false,
+            simple: {
+              title: 'Warm-up \u00b7 movement & activation',
+              dur: '10 min',
+              players: '3 Players',
+              shuttle: 'Single & Multi Shuttle',
+              desc: 'Light footwork, dynamic mobility, and a few easy hits so your body is ready.'
+            }
+          },
+          {
+            id: 'technique',
+            label: 'TECHNIQUE \u00b7 45 MIN',
+            open: true,
+            drills: [
+              {
+                id: 'clear-net',
+                num: 1,
+                title: 'Clear net',
+                plannedMin: 10,
+                actualMin: isFeedback ? 1 : 0,
+                pct: isFeedback ? 100 : isRunning ? 50 : 0,
+                players: '3 Players',
+                shuttle: 'Single & Multi Shuttle',
+                open: true,
+                activeTab: 'demo',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Player1 feeds a high shuttle. Player2 performs a straight clear. Player2 moves forward to play a cross-court net shot. Player3 hand-feeds a net shuttle. Player2 performs a net kill. Player2 recovers and repeats. The same sequence is performed on both court sides.'
+              },
+              {
+                id: 'net-rotation',
+                num: 2,
+                title: 'Three-Player Net Rotation',
+                plannedMin: 15,
+                actualMin: 0,
+                pct: isFeedback ? 100 : 0,
+                players: '3 Players',
+                shuttle: 'Single & Multi Shuttle',
+                open: false,
+                activeTab: 'demo',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Improve coordination between front-court and rear-court responsibilities. Player A plays a cross drop. Front player answers with a straight net shot. Player A then plays a cross net shot and the third player lifts high to continue the sequence.'
+              },
+              {
+                id: 'drop-lift-clear',
+                num: 3,
+                title: 'Drop Lift Clear',
+                plannedMin: 20,
+                actualMin: 0,
+                pct: isFeedback ? 100 : 0,
+                players: '3 Players',
+                shuttle: 'Single & Multi Shuttle',
+                open: false,
+                activeTab: 'step',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Rear player1 feeds a high shuttle. Working player2 plays any drop shot. Front player3 lifts to restart the sequence.'
+              }
+            ]
+          },
+          {
+            id: 'free-match',
+            label: 'FREE MATCH \u00b7 25 MIN',
+            open: false,
+            simple: {
+              title: 'Free match \u00b7 open play & review',
+              dur: '25 min',
+              players: '3 Players',
+              shuttle: 'Single & Multi Shuttle',
+              desc: 'Play a free match, practice game situations, or revisit today\u2019s drills at your own pace.'
+            }
+          },
+          {
+            id: 'cool-down',
+            label: 'COOL-DOWN \u00b7 10 MIN',
+            open: false,
+            simple: {
+              title: 'Cool-down \u00b7 stretch & recover',
+              dur: '10 min',
+              players: '3 Players',
+              shuttle: 'Single & Multi Shuttle',
+              desc: 'Easy movement and short stretches so you finish fresh for the next session.'
+            }
+          }
+        ],
+        under30Reasons: [
+          'Yes, I completed it',
+          'Too difficult',
+          'Too tired / intense',
+          'Ran out of time',
+          'Pain or discomfort',
+          'Partner / shuttle issue'
+        ],
+        under30Selections: {},
+        adjustmentNote: 'I tried a modified technique setup today, but it looks like it still wasn\u2019t the right fit. I\u2019ll adjust for next time.',
+        feedback: [
+          {
+            id: 'q1',
+            question: '1. Straight Drop to Cross Lift was difficult for you recently. I changed the setup with Clear net today. How did this version feel?',
+            options: ['Much Better', 'Still Difficult', 'Too Easy'],
+            selected: ''
+          },
+          {
+            id: 'q2',
+            question: '2. I\u2019ve noticed shorter drill blocks seem to work better for you than long 12+ minute sets. Should I keep using shorter blocks?',
+            options: ['Yes', 'No'],
+            selected: ''
+          }
+        ]
+      };
+    }
+
     const params = new URLSearchParams(location.search);
     const sourceParam = params.get('source');
     const sessionParam = params.get('session');
+    const stateParam = params.get('state');
+    const presetParam = params.get('preset');
 
     const ctlViewport = document.getElementById('ctl-viewport');
     const ctlRole = document.getElementById('ctl-role');
@@ -537,24 +690,37 @@
     const stage = document.getElementById('stage');
     const appViewport = stage.querySelector('.app-viewport');
     const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const layoutEl = document.getElementById('vt-layout');
     const mainCol = document.getElementById('vt-main-col');
     const sideCol = document.getElementById('vt-side-col');
     const toastEl = document.getElementById('preview-toast');
     const slotModal = document.getElementById('slot-modal');
     const slotModalTitle = document.getElementById('slot-modal-title');
     const slotModalBody = document.getElementById('slot-modal-body');
+    const cancelModal = document.getElementById('cancel-training-dialog');
 
-    let state = clonePreset(sourceParam === 'generated' ? 'planned-ready' : sessionParam === 'compact' ? 'compact-technique' : 'group-completed');
-    if (sourceParam === 'generated') {
-      ctlSession.value = 'planned-ready';
+    let initialPresetKey = 'group-completed';
+    if (stateParam === 'running' || presetParam === 'live-running') {
+      initialPresetKey = 'live-running';
+    } else if (presetParam === 'feedback') {
+      initialPresetKey = 'feedback-step';
+    } else if (sourceParam === 'generated' || sessionParam === 'planned') {
+      initialPresetKey = 'planned-ready';
     } else if (sessionParam === 'compact') {
-      ctlSession.value = 'compact-technique';
+      initialPresetKey = 'compact-technique';
     }
 
+    let state = clonePreset(initialPresetKey);
+    ctlSession.value = initialPresetKey;
+
     let playTimer = null;
+    let sessionTimer = null;
     let modalDrillId = null;
 
     function clonePreset(key) {
+      if (key === 'planned-ready' || key === 'live-running' || key === 'feedback-step') {
+        return buildLiveTrainingPreset(key);
+      }
       return JSON.parse(JSON.stringify(PRESETS[key] || PRESETS['group-completed']));
     }
 
@@ -576,6 +742,151 @@
         clearInterval(playTimer);
         playTimer = null;
       }
+    }
+
+    function stopSessionTimer() {
+      if (sessionTimer) {
+        clearInterval(sessionTimer);
+        sessionTimer = null;
+      }
+    }
+
+    function stopAllTimers() {
+      stopTimers();
+      stopSessionTimer();
+    }
+
+    function formatClock(sec) {
+      const safe = Math.max(0, Math.floor(sec));
+      const m = Math.floor(safe / 60);
+      const s = safe % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getStageLock(stage) {
+      if (!state.usesLiveFlow) return { locked: false, reason: '' };
+      const warmup = state.liveStages.find((s) => s.id === 'warmup');
+      const warmupDone = warmup && warmup.status === 'done';
+      if (stage.id === 'warmup') return { locked: false, reason: '' };
+      if (!warmupDone) {
+        return {
+          locked: true,
+          reason: 'Complete Warm-up first to unlock the rest of your session.'
+        };
+      }
+      if (stage.id === 'cool-down') {
+        const middleDone = state.liveStages
+          .filter((s) => s.id !== 'warmup' && s.id !== 'cool-down')
+          .every((s) => s.status === 'done');
+        const reached80Pct = state.liveSessionSec >= Math.round(state.totalTargetSec * 0.8);
+        if (!middleDone && !reached80Pct) {
+          const thresholdMin = Math.round((state.totalTargetSec * 0.8) / 60);
+          return {
+            locked: true,
+            reason: `Unlocks at 80% of session time (${thresholdMin}m) or after finishing all drills & Free Match.`
+          };
+        }
+      }
+      return { locked: false, reason: '' };
+    }
+
+    function updateLiveTimerDom() {
+      if (!state.usesLiveFlow || state.sessionPhase !== 'running' || state.cancelled) return;
+      const sessClock = document.querySelector('[data-live-session-clock]');
+      const sessBar = document.querySelector('[data-live-session-bar]');
+      if (sessClock) sessClock.textContent = formatClock(state.liveSessionSec);
+      if (sessBar) {
+        const pct = Math.min(100, Math.max(2, (state.liveSessionSec / state.totalTargetSec) * 100));
+        sessBar.style.width = `${pct.toFixed(2)}%`;
+      }
+      state.liveStages.forEach((st) => {
+        const targetSec = st.targetMin * 60;
+        const pct = Math.min(100, st.elapsedSec > 0 ? Math.max(3, (st.elapsedSec / targetSec) * 100) : 0);
+        const stageClock = document.querySelector(`[data-live-stage-clock="${st.id}"]`);
+        const stageBar = document.querySelector(`[data-live-stage-bar="${st.id}"]`);
+        if (stageClock) stageClock.textContent = `${formatClock(st.elapsedSec)} (${String(st.targetMin).padStart(2, '0')}:00)`;
+        if (stageBar) stageBar.style.width = `${pct.toFixed(2)}%`;
+      });
+    }
+
+    function ensureSessionTimer() {
+      const shouldRun = Boolean(state.usesLiveFlow && state.sessionPhase === 'running' && !state.cancelled);
+      if (!shouldRun) {
+        stopSessionTimer();
+        return;
+      }
+      if (!sessionTimer) {
+        sessionTimer = setInterval(() => {
+          if (!state.usesLiveFlow || state.sessionPhase !== 'running' || state.cancelled) {
+            stopSessionTimer();
+            return;
+          }
+          const wasCoolLocked = getStageLock(state.liveStages.find((s) => s.id === 'cool-down')).locked;
+          state.liveSessionSec += 1;
+          state.liveStages.forEach((st) => {
+            if (st.status === 'running') {
+              st.elapsedSec += 1;
+            }
+          });
+          const nowCoolLocked = getStageLock(state.liveStages.find((s) => s.id === 'cool-down')).locked;
+          if (wasCoolLocked && !nowCoolLocked) {
+            renderAll();
+          } else {
+            updateLiveTimerDom();
+          }
+        }, 1000);
+      }
+    }
+
+    function findStage(stageId) {
+      return (state.liveStages || []).find((s) => s.id === stageId) || null;
+    }
+
+    function completeLiveStage(stageId) {
+      const stageObj = findStage(stageId);
+      if (!stageObj) return;
+      const lock = getStageLock(stageObj);
+      if (lock.locked) {
+        setToast(lock.reason);
+        return;
+      }
+      stageObj.status = 'done';
+      if (stageObj.drillId) {
+        const d = findDrill(stageObj.drillId);
+        if (d) {
+          d.actualMin = Math.round(stageObj.elapsedSec / 60);
+          d.pct = 100;
+        }
+      }
+      state.activeStageId = null;
+
+      if (stageObj.id === 'cool-down') {
+        stopSessionTimer();
+        state.sessionPhase = 'feedback';
+        renderAll();
+        setToast('Cool-down completed — share quick feedback to finish your session.');
+        return;
+      }
+
+      renderAll();
+      setToast(`${stageObj.badge} completed.`);
+    }
+
+    function startLiveStage(stageId) {
+      const stageObj = findStage(stageId);
+      if (!stageObj || stageObj.status === 'done') return;
+      const lock = getStageLock(stageObj);
+      if (lock.locked) {
+        setToast(lock.reason);
+        return;
+      }
+      state.liveStages.forEach((s) => {
+        if (s.status === 'running') s.status = 'ready';
+      });
+      stageObj.status = 'running';
+      if (stageObj.elapsedSec === 0) stageObj.elapsedSec = 1;
+      renderAll();
+      setToast(`${stageObj.badge} running.`);
     }
 
     function findDrill(drillId) {
@@ -644,7 +955,7 @@
       `;
     }
 
-    function renderDrillHtml(drill) {
+    function renderDrillMediaHtml(drill) {
       const step = COURT_DEMO_STEPS[drill.stepIndex] || COURT_DEMO_STEPS[0];
       const isStep = drill.activeTab === 'step';
       const p1Loc = step.who === 'P1' ? `${step.zone} (${step.zoneName})` : 'A8 (Mid center)';
@@ -731,13 +1042,27 @@
       `;
 
       return `
+        <div class="vt-mode-tabs" role="tablist" aria-label="${drill.title} mode">
+          <button type="button" role="tab" aria-selected="${!isStep}" class="vt-mode-tab ${!isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:demo">Demo</button>
+          <button type="button" role="tab" aria-selected="${isStep}" class="vt-mode-tab ${isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:step">Step by step</button>
+        </div>
+        ${mediaHtml}
+        <p class="vt-drill-desc">${drill.desc}</p>
+      `;
+    }
+
+    function renderDrillHtml(drill) {
+      const timeText = state.usesLiveFlow
+        ? `${drill.plannedMin} min`
+        : `${drill.actualMin} min (${drill.plannedMin} min)`;
+      return `
         <article class="vt-drill-card ${drill.open ? 'is-open' : ''}" data-drill="${drill.id}">
           <button type="button" class="vt-drill-head" data-toggle-drill="${drill.id}" aria-expanded="${drill.open}">
             <span class="vt-drill-num tabular">${drill.num}</span>
             <div>
               <div class="vt-drill-head__title-row">
                 <span class="vt-drill-title">${drill.title}</span>
-                <span class="vt-drill-time tabular">${drill.actualMin} min (${drill.plannedMin} min)</span>
+                <span class="vt-drill-time tabular">${timeText}</span>
               </div>
               <div class="vt-drill-meta" style="margin-top:5px;">
                 <span class="vt-drill-meta__item"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span>${drill.players}</span>
@@ -747,20 +1072,307 @@
             <span class="ui-icon vt-chevron vt-drill-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
           </button>
           <div class="vt-drill-body">
-            <div class="vt-mode-tabs" role="tablist" aria-label="${drill.title} mode">
-              <button type="button" role="tab" aria-selected="${!isStep}" class="vt-mode-tab ${!isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:demo">Demo</button>
-              <button type="button" role="tab" aria-selected="${isStep}" class="vt-mode-tab ${isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:step">Step by step</button>
-            </div>
-            ${mediaHtml}
-            <p class="vt-drill-desc">${drill.desc}</p>
+            ${renderDrillMediaHtml(drill)}
           </div>
         </article>
       `;
     }
 
+    function renderLiveStageDetail(stageObj) {
+      const lock = getStageLock(stageObj);
+      const isRunning = stageObj.status === 'running';
+      const isDone = stageObj.status === 'done';
+      const targetSec = stageObj.targetMin * 60;
+      const stagePct = Math.min(100, stageObj.elapsedSec > 0 ? Math.max(3, (stageObj.elapsedSec / targetSec) * 100) : 0);
+
+      let badgeCls = 'vt-detail-state-pill';
+      let badgeLabel = 'Ready';
+      if (isDone) {
+        badgeCls += ' is-done';
+        badgeLabel = 'Done';
+      } else if (isRunning) {
+        badgeCls += ' is-running';
+        badgeLabel = 'In progress';
+      } else if (lock.locked) {
+        badgeCls += ' is-locked';
+        badgeLabel = 'Locked';
+      }
+
+      const drill = stageObj.drillId ? findDrill(stageObj.drillId) : null;
+      const bodyCardHtml = drill
+        ? `
+          <article class="card vt-drill-card is-open" style="padding:16px;display:grid;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <span class="vt-drill-num tabular">${drill.num}</span>
+                <h3 class="vt-drill-title" style="margin:0;">${drill.title}</h3>
+              </div>
+              <span class="vt-stage-card__dur tabular">${drill.plannedMin} min</span>
+            </div>
+            ${renderDrillMediaHtml(drill)}
+          </article>
+        `
+        : `
+          <article class="card" style="display:grid;gap:8px;">
+            <div class="vt-stage-card__title-row">
+              <h3 class="vt-stage-card__title">${stageObj.title}</h3>
+              <span class="vt-stage-card__dur tabular">${stageObj.targetMin} min</span>
+            </div>
+            <p class="vt-why-summary">${stageObj.desc}</p>
+          </article>
+        `;
+
+      let actionButtonsHtml = '';
+      if (isDone) {
+        actionButtonsHtml = `
+          <button type="button" class="vt-stage-btn vt-stage-btn--done" disabled>
+            <span class="ui-icon" data-lucide="check" aria-hidden="true"></span>
+            <span>Stage completed</span>
+          </button>
+        `;
+      } else if (isRunning) {
+        actionButtonsHtml = `
+          <button type="button" class="vt-stage-btn vt-stage-btn--primary" style="grid-column:1 / -1;" data-complete-stage="${stageObj.id}">
+            <span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span>
+            <span>Yes, Complete</span>
+          </button>
+        `;
+      } else if (lock.locked) {
+        actionButtonsHtml = `
+          <button type="button" class="vt-stage-btn vt-stage-btn--ghost" disabled>
+            <span class="ui-icon" data-lucide="lock" aria-hidden="true"></span>
+            <span>Start</span>
+          </button>
+          <button type="button" class="vt-stage-btn vt-stage-btn--ghost" disabled>
+            <span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span>
+            <span>Yes, Complete</span>
+          </button>
+        `;
+      } else {
+        actionButtonsHtml = `
+          <button type="button" class="vt-stage-btn vt-stage-btn--primary" data-start-stage="${stageObj.id}">
+            <span class="ui-icon" data-lucide="play" aria-hidden="true"></span>
+            <span>Start</span>
+          </button>
+          <button type="button" class="vt-stage-btn vt-stage-btn--ghost" data-complete-stage="${stageObj.id}">
+            <span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span>
+            <span>Yes, Complete</span>
+          </button>
+        `;
+      }
+
+      return `
+        <div class="vt-detail-nav">
+          <button type="button" class="vt-detail-back" data-close-stage-detail="1">
+            <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+            <span>All stages / drills</span>
+          </button>
+          <span class="${badgeCls}">${isDone ? '&#10003; ' : ''}${badgeLabel}</span>
+        </div>
+        ${bodyCardHtml}
+        <section class="card vt-detail-timer-card" aria-label="Stage timer and completion">
+          <div class="vt-detail-timer-card__top">
+            <span class="vt-detail-timer-card__label tabular">${stageObj.labelUpper} &middot; TARGET ${stageObj.targetMin}M</span>
+            <span class="vt-detail-timer-card__cap tabular">Max ${String(stageObj.maxCapMin).padStart(2, '0')}:00</span>
+          </div>
+          <div class="vt-stage-target-box__row tabular" style="font-size:0.8125rem;">
+            <span>Elapsed</span>
+            <span class="vt-stage-target-box__rec" data-live-stage-clock="${stageObj.id}">${formatClock(stageObj.elapsedSec)} (${String(stageObj.targetMin).padStart(2, '0')}:00)</span>
+          </div>
+          <div class="vt-progress-bar" aria-hidden="true">
+            <div class="vt-progress-bar__fill" data-live-stage-bar="${stageObj.id}" style="width:${stagePct.toFixed(2)}%;"></div>
+          </div>
+          <p class="vt-detail-timer-card__q">Did you complete this stage?</p>
+          ${lock.locked ? `<p class="vt-stage-lock-note">${lock.reason}</p>` : ''}
+          <div class="vt-stage-btns">
+            ${actionButtonsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLiveStagesGrid() {
+      const stagesHtml = state.liveStages.map((st) => {
+        const lock = getStageLock(st);
+        const isRunning = st.status === 'running';
+        const isDone = st.status === 'done';
+        const targetSec = st.targetMin * 60;
+        const stagePct = Math.min(100, st.elapsedSec > 0 ? Math.max(3, (st.elapsedSec / targetSec) * 100) : 0);
+
+        let cardCls = 'vt-stage-card';
+        if (isRunning) cardCls += ' is-running';
+        else if (isDone) cardCls += ' is-done';
+        else if (lock.locked) cardCls += ' is-locked';
+
+        let statusHtml = '';
+        if (isDone) {
+          statusHtml = `<span class="vt-stage-status vt-stage-status--done"><span class="ui-icon" data-lucide="check" aria-hidden="true"></span>Done</span>`;
+        } else if (isRunning) {
+          statusHtml = `<span class="vt-stage-status vt-stage-status--running"><span class="running-dot" aria-hidden="true"></span>Running</span>`;
+        } else if (lock.locked) {
+          statusHtml = `<span class="vt-stage-status" aria-label="Locked"><span class="ui-icon" data-lucide="lock" aria-hidden="true"></span></span>`;
+        }
+
+        let btnsHtml = '';
+        if (isDone) {
+          btnsHtml = `
+            <button type="button" class="vt-stage-btn vt-stage-btn--done" disabled>
+              <span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span>
+              <span>Done</span>
+            </button>
+          `;
+        } else if (isRunning) {
+          btnsHtml = `
+            <button type="button" class="vt-stage-btn vt-stage-btn--primary" data-open-stage="${st.id}">
+              <span class="ui-icon" data-lucide="eye" aria-hidden="true"></span>
+              <span>Open</span>
+            </button>
+            <button type="button" class="vt-stage-btn vt-stage-btn--ghost" data-complete-stage="${st.id}">
+              <span>Complete</span>
+            </button>
+          `;
+        } else if (lock.locked) {
+          btnsHtml = `
+            <button type="button" class="vt-stage-btn vt-stage-btn--ghost" disabled>
+              <span class="ui-icon" data-lucide="lock" aria-hidden="true"></span>
+              <span>Start</span>
+            </button>
+            <button type="button" class="vt-stage-btn vt-stage-btn--ghost" disabled>
+              <span>Complete</span>
+            </button>
+          `;
+        } else {
+          btnsHtml = `
+            <button type="button" class="vt-stage-btn vt-stage-btn--primary" data-start-stage="${st.id}">
+              <span class="ui-icon" data-lucide="play" aria-hidden="true"></span>
+              <span>Start</span>
+            </button>
+            <button type="button" class="vt-stage-btn vt-stage-btn--ghost" data-complete-stage="${st.id}">
+              <span>Complete</span>
+            </button>
+          `;
+        }
+
+        return `
+          <article class="${cardCls}">
+            <div class="vt-stage-card__top">
+              <span class="vt-stage-pill">${st.badge}</span>
+              ${statusHtml}
+            </div>
+            <div class="vt-stage-card__title-row">
+              <h3 class="vt-stage-card__title">${st.title}</h3>
+              <span class="vt-stage-card__dur tabular">${st.targetMin} min</span>
+            </div>
+            <button type="button" class="vt-stage-preview-box" data-open-stage="${st.id}">
+              <p class="vt-stage-preview-box__txt">${st.desc}</p>
+              <span class="vt-stage-preview-box__link">View stage details &rarr;</span>
+            </button>
+            <div class="vt-stage-target-box">
+              <div class="vt-stage-target-box__row tabular">
+                <span>Target ${st.targetMin}m</span>
+                ${(isDone || isRunning) ? `<span class="vt-stage-target-box__rec" data-live-stage-clock="${st.id}">${formatClock(st.elapsedSec)} (${String(st.targetMin).padStart(2, '0')}:00)</span>` : ''}
+              </div>
+              <div class="vt-progress-bar" aria-hidden="true">
+                <div class="vt-progress-bar__fill" data-live-stage-bar="${st.id}" style="width:${stagePct.toFixed(2)}%;"></div>
+              </div>
+            </div>
+            ${lock.locked ? `<p class="vt-stage-lock-note">${lock.reason}</p>` : ''}
+            <div class="vt-stage-btns">
+              ${btnsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="vt-stages-head">
+          <h2 class="vt-stages-head__title">Training Stages &amp; Drills</h2>
+          <p class="vt-stages-head__hint">Tap any card for details</p>
+        </div>
+        <div class="vt-stages-carousel" aria-label="Training stages">
+          ${stagesHtml}
+        </div>
+      `;
+    }
+
+    function renderFeedbackMain() {
+      const drillStages = state.liveStages.filter((s) => s.kind === 'drill');
+      const under30 = drillStages.filter((s) => s.elapsedSec < s.targetMin * 60 * 0.3);
+      const leadDrillName = (under30[0] || drillStages[0] || { title: state.title }).title;
+
+      const under30Html = under30.length
+        ? `
+          <div class="vt-fb-section-head">
+            <h2 class="vt-fb-section-title">Drills under 30% of planned time</h2>
+            <p class="vt-fb-section-desc">In our system, the following drills were performed for less than 30% of the planned duration (or not started). Did you complete them, or what was the reason?</p>
+          </div>
+          ${under30.map((st) => {
+            const recMin = Math.round(st.elapsedSec / 60);
+            const pct = Math.min(100, Math.round((st.elapsedSec / (st.targetMin * 60)) * 100));
+            const picked = state.under30Selections[st.id] || '';
+            return `
+              <article class="vt-fb-block">
+                <div>
+                  <h3 class="vt-fb-block__title">${st.title}</h3>
+                  <p class="vt-fb-block__meta tabular">Recorded ${recMin} min of ${st.targetMin} min (${pct}%)</p>
+                </div>
+                <div class="vt-fb-chips" role="group" aria-label="${st.title} completion reason">
+                  ${state.under30Reasons.map((reason) => `
+                    <button type="button" class="vt-fb-chip ${picked === reason ? 'is-active' : ''}" data-pick-under30="${st.id}:${reason}">${reason}</button>
+                  `).join('')}
+                </div>
+              </article>
+            `;
+          }).join('')}
+        `
+        : '';
+
+      return `
+        <section class="vt-fb-page" aria-label="Training feedback">
+          <div class="vt-fb-header">
+            <button type="button" class="vt-fb-back-link" id="fb-back-to-live">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Back</span>
+            </button>
+            <h2 class="vt-fb-title">Training feedback</h2>
+            <p class="vt-fb-sub">Share how &ldquo;${leadDrillName}&rdquo; went.</p>
+          </div>
+          <div class="card vt-fb-card">
+            ${under30Html}
+            <div class="vt-fb-note">
+              <span class="vt-fb-note__kicker">Smashi adjustment note</span>
+              <p class="vt-fb-note__body">${state.adjustmentNote}</p>
+            </div>
+            <div class="vt-fb-section-head">
+              <h2 class="vt-fb-section-title">Quick check-in</h2>
+              <p class="vt-fb-section-desc">Smashi picked ${state.feedback.length} quick questions based on today&rsquo;s session.</p>
+            </div>
+            ${state.feedback.map((item) => `
+              <article class="vt-fb-block">
+                <h3 class="vt-fb-block__title">${item.question}</h3>
+                <div class="vt-fb-chips" role="group" aria-label="Quick check-in options">
+                  ${item.options.map((opt) => `
+                    <button type="button" class="vt-fb-chip ${item.selected === opt ? 'is-active' : ''}" data-pick-fb="${item.id}:${opt}">${opt}</button>
+                  `).join('')}
+                </div>
+              </article>
+            `).join('')}
+            <button type="button" class="vt-fb-submit" id="submit-training-feedback">Submit feedback</button>
+          </div>
+        </section>
+      `;
+    }
+
     function renderMain() {
+      if (state.usesLiveFlow && state.sessionPhase === 'feedback') {
+        mainCol.innerHTML = renderFeedbackMain();
+        return;
+      }
+
       const hideShuttle = ctlShuttle.value === 'hide';
       const isCompleted = state.status === 'completed';
+      const isLiveRunning = Boolean(state.usesLiveFlow && state.sessionPhase === 'running' && !state.cancelled);
+      const isScheduled = Boolean(state.usesLiveFlow && state.sessionPhase === 'scheduled');
       const hostedHtml = state.hostedBy
         ? `<span class="vt-meta-chip">Hosted by <a href="${state.hostedBy.href}" class="user-link">${state.hostedBy.name}</a></span>`
         : '';
@@ -768,14 +1380,24 @@
       const drills = allDrills();
       const doneDrills = drills.filter((d) => d.pct === 100).length;
 
+      let statusBadgeCls = isCompleted ? 'vt-pill-status--completed' : 'vt-pill-status--planned';
+      let statusIcon = isCompleted ? 'circle-check' : 'clock';
+      let statusLabel = isCompleted ? 'Completed' : state.usesLiveFlow ? 'Scheduled' : 'Planned';
+      if (state.cancelled) {
+        statusLabel = 'Cancelled';
+        statusIcon = 'x';
+      }
+
+      const whenDisplay = isLiveRunning ? (state.startedWhen || state.when) : state.when;
+
       const summaryHtml = `
         <section class="card vt-summary-card ${hideShuttle ? 'no-shuttle' : ''}" aria-label="Session summary">
           <img class="vt-summary-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
           <div class="vt-summary-top">
             <div class="vt-badge-cluster">
-              <span class="vt-pill-status ${isCompleted ? 'vt-pill-status--completed' : 'vt-pill-status--planned'}">
-                <span class="ui-icon" data-lucide="${isCompleted ? 'circle-check' : 'clock'}" aria-hidden="true"></span>
-                <span>${isCompleted ? 'Completed' : 'Planned'}</span>
+              <span class="vt-pill-status ${statusBadgeCls}" ${state.cancelled ? 'style="border-color:#F87171;background:rgba(239,68,68,0.14);color:#FCA5A5;"' : ''}>
+                <span class="ui-icon" data-lucide="${statusIcon}" aria-hidden="true"></span>
+                <span>${statusLabel}</span>
               </span>
               <span class="vt-pill-group">
                 <span class="ui-icon" data-lucide="${state.isGroup ? 'users' : 'user'}" aria-hidden="true"></span>
@@ -784,7 +1406,7 @@
             </div>
           </div>
           <h2 class="vt-session-title">${state.title}</h2>
-          <p class="vt-session-when tabular">${state.when}</p>
+          <p class="vt-session-when tabular">${whenDisplay}</p>
           <div class="vt-meta-row">
             ${hostedHtml}
             <span class="vt-meta-chip"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${state.location}</span>
@@ -792,13 +1414,15 @@
             <span class="vt-meta-chip"><span class="ui-icon" data-lucide="gauge" aria-hidden="true"></span>${state.intensity}</span>
           </div>
           ${renderParticipantsHtml()}
-          <div class="vt-summary-actions">
-            <span class="tabular" style="font-size:0.8125rem;font-weight:700;color:var(--mint);">${doneDrills} / ${drills.length} drills completed</span>
-            <button type="button" class="${isCompleted ? 'btn-pill-ghost' : 'btn-pill-mint'}" id="toggle-session-status" style="min-height:36px;padding:0 14px;font-size:0.8125rem;">
-              <span class="ui-icon" data-lucide="${isCompleted ? 'rotate-ccw' : 'check'}" aria-hidden="true"></span>
-              <span>${isCompleted ? 'Reopen as planned' : 'Mark session completed'}</span>
-            </button>
-          </div>
+          ${(state.usesLiveFlow && state.sessionPhase !== 'completed') ? '' : `
+            <div class="vt-summary-actions">
+              <span class="tabular" style="font-size:0.8125rem;font-weight:700;color:var(--mint);">${doneDrills} / ${drills.length} drills completed</span>
+              <button type="button" class="${isCompleted ? 'btn-pill-ghost' : 'btn-pill-mint'}" id="toggle-session-status" style="min-height:36px;padding:0 14px;font-size:0.8125rem;">
+                <span class="ui-icon" data-lucide="${isCompleted ? 'rotate-ccw' : 'check'}" aria-hidden="true"></span>
+                <span>${isCompleted ? 'Reopen as planned' : 'Mark session completed'}</span>
+              </button>
+            </div>
+          `}
         </section>
       `;
 
@@ -820,6 +1444,74 @@
           </div>
         </section>
       `;
+
+      if (isLiveRunning) {
+        const doneCount = state.liveStages.filter((s) => s.status === 'done').length;
+        const sessPct = Math.min(100, Math.max(2, (state.liveSessionSec / state.totalTargetSec) * 100));
+        const unifiedLiveCardHtml = `
+          <section class="card vt-summary-card vt-live-session-card ${hideShuttle ? 'no-shuttle' : ''}" aria-label="In-progress training session summary and timer">
+            <img class="vt-summary-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
+            <div class="vt-summary-top">
+              <div class="vt-badge-cluster">
+                <span class="vt-pill-status vt-pill-status--running">
+                  <span class="running-dot" aria-hidden="true"></span>
+                  <span>In progress</span>
+                </span>
+                <span class="vt-pill-group">
+                  <span class="ui-icon" data-lucide="${state.isGroup ? 'users' : 'user'}" aria-hidden="true"></span>
+                  <span>${state.kindLabel}</span>
+                </span>
+              </div>
+            </div>
+            <h2 class="vt-session-title">${state.title}</h2>
+            <p class="vt-session-when tabular">${whenDisplay}</p>
+            <div class="vt-live-timer-band">
+              <div class="vt-live-session-card__top">
+                <span class="vt-live-session-card__eyebrow">
+                  <span>Total session time</span>
+                </span>
+                <span class="vt-live-session-card__done tabular">${doneCount} / ${state.liveStages.length} stages completed</span>
+              </div>
+              <div class="vt-live-session-card__timer-row">
+                <div class="vt-live-clock tabular">
+                  <span class="vt-live-clock__now" data-live-session-clock>${formatClock(state.liveSessionSec)}</span>
+                  <span class="vt-live-clock__target">/ ${String(Math.round(state.totalTargetSec / 60)).padStart(2, '0')}:00</span>
+                </div>
+                <span class="vt-live-cap tabular">Auto-complete cap: ${state.autoCapMin}:00</span>
+              </div>
+              <div class="vt-progress-bar" aria-hidden="true">
+                <div class="vt-progress-bar__fill" data-live-session-bar style="width:${sessPct.toFixed(2)}%;"></div>
+              </div>
+            </div>
+            <div class="vt-meta-row">
+              ${hostedHtml}
+              <span class="vt-meta-chip"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${state.location}</span>
+              ${state.focusTags.map((t) => `
+                <span class="vt-meta-chip">
+                  ${t.customIcon
+                    ? `<span class="ui-icon" data-custom-icon="${t.customIcon}" aria-hidden="true"></span>`
+                    : `<span class="ui-icon" data-lucide="${t.icon}" aria-hidden="true"></span>`}
+                  <span>${t.label}</span>
+                </span>
+              `).join('')}
+            </div>
+            ${renderParticipantsHtml()}
+          </section>
+        `;
+
+        const activeStage = state.activeStageId ? findStage(state.activeStageId) : null;
+        const stagesAreaHtml = activeStage ? renderLiveStageDetail(activeStage) : renderLiveStagesGrid();
+
+        const footerHtml = `
+          <div class="vt-live-banner" role="status">
+            Training in progress &middot; Complete Cool-down to finish
+          </div>
+          <button type="button" class="vt-cancel-link vt-live-cancel" id="open-cancel-modal-live">Cancel training</button>
+        `;
+
+        mainCol.innerHTML = unifiedLiveCardHtml + whyHtml + stagesAreaHtml + footerHtml;
+        return;
+      }
 
       const phasesHtml = state.phases.map((ph) => {
         const inner = ph.simple
@@ -853,10 +1545,50 @@
         `;
       }).join('');
 
-      mainCol.innerHTML = summaryHtml + whyHtml + phasesHtml;
+      let scheduledActionHtml = '';
+      if (isScheduled) {
+        if (state.cancelled) {
+          scheduledActionHtml = `
+            <div class="vt-action-bar">
+              <button type="button" class="btn-pill-ghost" id="restore-session-btn" style="min-height:46px;">
+                <span class="ui-icon" data-lucide="rotate-ccw" aria-hidden="true"></span>
+                <span>Restore scheduled session</span>
+              </button>
+            </div>
+          `;
+        } else {
+          scheduledActionHtml = `
+            <div class="vt-action-bar">
+              <div class="vt-action-bar__row">
+                <button type="button" class="vt-start-btn" id="btn-start-training">
+                  <span class="ui-icon" data-lucide="play" aria-hidden="true"></span>
+                  <span>Start training</span>
+                </button>
+                <a href="./design-training.html?mode=edit&from=view-training" class="vt-square-action" aria-label="Edit training in Design a Training">
+                  <span class="ui-icon" data-lucide="square-pen" aria-hidden="true"></span>
+                </a>
+                <button type="button" class="vt-square-action vt-square-action--danger" id="open-cancel-modal-mobile" aria-label="Cancel training">
+                  <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+                </button>
+              </div>
+              <button type="button" class="vt-cancel-link" id="open-cancel-modal-web">Cancel training</button>
+            </div>
+          `;
+        }
+      }
+
+      mainCol.innerHTML = summaryHtml + whyHtml + phasesHtml + scheduledActionHtml;
     }
 
     function renderSidebar() {
+      const isSingleCol = Boolean(state.usesLiveFlow && state.sessionPhase !== 'completed');
+      layoutEl.classList.toggle('vt-layout--single', isSingleCol);
+      sideCol.hidden = isSingleCol;
+      if (isSingleCol) {
+        sideCol.innerHTML = '';
+        return;
+      }
+
       const drills = allDrills();
       const avgPct = drills.length ? Math.round(drills.reduce((s, d) => s + d.pct, 0) / drills.length) : 0;
 
@@ -1171,10 +1903,112 @@
           if (item) {
             item.selected = opt;
             renderAll();
-            setToast(`Feedback saved: "${opt}"`);
+            setToast(`Feedback selected: "${opt}"`);
           }
         });
       });
+
+      document.querySelectorAll('[data-pick-under30]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.pickUnder30.indexOf(':');
+          const stageId = btn.dataset.pickUnder30.slice(0, idx);
+          const reason = btn.dataset.pickUnder30.slice(idx + 1);
+          state.under30Selections[stageId] = reason;
+          renderAll();
+          setToast(`Recorded reason: "${reason}"`);
+        });
+      });
+
+      const startTrainingBtn = document.getElementById('btn-start-training');
+      if (startTrainingBtn) {
+        startTrainingBtn.addEventListener('click', () => {
+          state.sessionPhase = 'running';
+          state.liveSessionSec = 1;
+          state.whyOpen = false;
+          state.activeStageId = null;
+          renderAll();
+          setToast('Training started — complete Warm-up first to unlock the rest of your session.');
+        });
+      }
+
+      ['open-cancel-modal-mobile', 'open-cancel-modal-web', 'open-cancel-modal-live'].forEach((btnId) => {
+        const btn = document.getElementById(btnId);
+        if (btn && cancelModal && cancelModal.showModal) {
+          btn.addEventListener('click', () => cancelModal.showModal());
+        }
+      });
+
+      const restoreBtn = document.getElementById('restore-session-btn');
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', () => {
+          state.cancelled = false;
+          state.sessionPhase = 'scheduled';
+          state.status = 'planned';
+          renderAll();
+          setToast('Scheduled training session restored.');
+        });
+      }
+
+      document.querySelectorAll('[data-open-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStageId = btn.dataset.openStage;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-close-stage-detail]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeStageId = null;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-start-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          startLiveStage(btn.dataset.startStage);
+        });
+      });
+
+      document.querySelectorAll('[data-complete-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          completeLiveStage(btn.dataset.completeStage);
+        });
+      });
+
+      const fbBackBtn = document.getElementById('fb-back-to-live');
+      if (fbBackBtn) {
+        fbBackBtn.addEventListener('click', () => {
+          state.sessionPhase = 'running';
+          const cool = findStage('cool-down');
+          if (cool) cool.status = 'ready';
+          renderAll();
+          setToast('Returned to active stages.');
+        });
+      }
+
+      const submitFbBtn = document.getElementById('submit-training-feedback');
+      if (submitFbBtn) {
+        submitFbBtn.addEventListener('click', () => {
+          stopSessionTimer();
+          state.liveStages.forEach((st) => {
+            if (st.drillId) {
+              const d = findDrill(st.drillId);
+              if (d) {
+                const picked = state.under30Selections[st.id];
+                d.actualMin = Math.round(st.elapsedSec / 60);
+                d.pct = picked && picked !== 'Yes, I completed it'
+                  ? Math.min(99, Math.round((st.elapsedSec / (st.targetMin * 60)) * 100))
+                  : 100;
+              }
+            }
+          });
+          state.status = 'completed';
+          state.sessionPhase = 'completed';
+          state.when = `Today, Nov 23 \u00b7 Completed (${formatClock(state.liveSessionSec)} recorded)`;
+          renderAll();
+          setToast('Training feedback submitted — session marked completed.');
+        });
+      }
 
       document.querySelectorAll('[data-action]').forEach((el) => {
         el.addEventListener('click', (e) => {
@@ -1223,6 +2057,7 @@
       applyIcons();
       bindEvents();
       syncPreviewHarness();
+      ensureSessionTimer();
       document.querySelectorAll('.vt-script-list').forEach((listEl) => {
         const activeBtn = listEl.querySelector('.vt-script-step.is-active');
         if (activeBtn && listEl.scrollHeight > listEl.clientHeight) {
@@ -1258,6 +2093,23 @@
       if (e.target === slotModal) slotModal.close();
     });
 
+    if (cancelModal) {
+      document.getElementById('close-cancel-modal').addEventListener('click', () => cancelModal.close());
+      document.getElementById('keep-training-btn').addEventListener('click', () => cancelModal.close());
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        cancelModal.close();
+        stopAllTimers();
+        state.cancelled = true;
+        state.sessionPhase = 'scheduled';
+        state.activeStageId = null;
+        renderAll();
+        setToast('Training session cancelled in preview.');
+      });
+      cancelModal.addEventListener('click', (e) => {
+        if (e.target === cancelModal) cancelModal.close();
+      });
+    }
+
     ctlViewport.addEventListener('change', () => {
       syncPreviewHarness();
       setToast('Preview updated \u2014 synthetic fixtures only, no live backend calls.');
@@ -1268,7 +2120,7 @@
       setToast('Preview updated \u2014 switched Surface / Role and synced Viewport.');
     });
     ctlSession.addEventListener('change', () => {
-      stopTimers();
+      stopAllTimers();
       state = clonePreset(ctlSession.value);
       renderAll();
       setToast('Session preset switched.');

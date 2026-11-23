@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=25">
+  <link rel="stylesheet" href="./app-shell.css?v=31">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -27,7 +27,8 @@
         <div class="preview-group">
           <label for="ctl-state">Data state</label>
           <select id="ctl-state">
-            <option value="populated">Full data (all cards)</option>
+            <option value="populated">Full data (Upcoming)</option>
+            <option value="running">Running activity (In Progress)</option>
             <option value="no-optional">No Upcoming &amp; no AI Insights</option>
             <option value="zero">Zero-data new player</option>
           </select>
@@ -163,31 +164,57 @@
 
             <article class="card card--interactive upcoming-card" id="card-upcoming" aria-labelledby="upcoming-title-link">
               <div>
-                <div class="upcoming-eyebrow">
+                <div class="upcoming-eyebrow" id="upcoming-eyebrow">
                   <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
                   <span>Upcoming Training</span>
                 </div>
+                <div class="running-eyebrow-row" id="running-eyebrow" hidden>
+                  <span class="running-pill">
+                    <span class="running-dot" aria-hidden="true"></span>
+                    <span>In Progress</span>
+                  </span>
+                  <span class="running-elapsed tabular" id="running-elapsed">
+                    <span class="ui-icon" data-lucide="timer" aria-hidden="true"></span>
+                    <span id="running-timer-text">18:42 elapsed</span>
+                  </span>
+                </div>
+
                 <div class="upcoming-title">
                   <a href="./view-training.html?source=generated&from=home" class="card-cover-link" id="upcoming-title-link">Techniques &amp; Net Play</a>
                 </div>
-                <div class="meta-inline tabular">
+                <div class="meta-inline tabular" id="upcoming-meta">
                   <span class="meta-item"><span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>Today</span>
                   <span class="meta-item"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>17:00</span>
                   <span class="meta-item"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>Court 2</span>
                 </div>
+                <div class="running-mini-progress" id="running-progress" hidden>
+                  <div class="running-mini-progress__head">
+                    <span>Drill 3 of 6 &bull; Front-court touch</span>
+                    <strong class="tabular">50%</strong>
+                  </div>
+                  <div class="running-mini-track" aria-hidden="true">
+                    <div class="running-mini-fill" style="width: 50%;"></div>
+                  </div>
+                </div>
               </div>
               <div class="upcoming-divider" aria-hidden="true"></div>
-              <div>
-                <div class="group-head">
-                  <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
-                  <span>Group (4)</span>
+              <div class="upcoming-side">
+                <div>
+                  <div class="group-head">
+                    <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+                    <span>Group (4)</span>
+                  </div>
+                  <div class="avatar-stack" aria-label="4 participants">
+                    <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
+                    <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
+                    <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
+                    <span class="avatar avatar--count" aria-hidden="true">+1</span>
+                  </div>
                 </div>
-                <div class="avatar-stack" aria-label="4 participants">
-                  <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
-                  <a href="./profile.html?user=alex&from=home" class="avatar avatar--sand avatar-link" aria-label="Open Alex's profile">AL</a>
-                  <a href="./profile.html?user=sam&from=home" class="avatar avatar--teal avatar-link" aria-label="Open Sam's profile">SM</a>
-                  <span class="avatar avatar--count" aria-hidden="true">+1</span>
-                </div>
+                <span class="running-resume-pill" id="running-resume-pill" hidden>
+                  <span class="ui-icon" data-lucide="play" aria-hidden="true"></span>
+                  <span>Resume</span>
+                </span>
               </div>
             </article>
 
@@ -383,7 +410,7 @@
                             <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a>,
                             <a href="./profile.html" class="user-link">You</a> &amp;
                             <a href="./profile.html?user=sam&from=home" class="user-link">Sam</a>
-                            <a href="#session/backhand-clear" class="card-cover-link" data-action="Friend session: Backhand Clear Drive Net Sequence"> finished Backhand Clear Drive Net Sequence</a>
+                            <a href="./view-training.html?session=compact&from=home" class="card-cover-link"> finished Backhand Clear Drive Net Sequence</a>
                           </div>
                           <div class="chip-row">
                             <span class="chip chip--mint">GROUP</span>
@@ -404,7 +431,7 @@
                             <a href="./profile.html?user=sam&from=home" class="user-link">Sam</a>,
                             <a href="./profile.html" class="user-link">You</a> &amp;
                             <a href="./profile.html?user=alex&from=home" class="user-link">Alex</a>
-                            <a href="#session/smash-drop" class="card-cover-link" data-action="Friend session: Smash & Drop vs All Shots"> finished Smash &amp; Drop vs All Shots</a>
+                            <a href="./view-training.html?from=home" class="card-cover-link"> finished Smash &amp; Drop vs All Shots</a>
                           </div>
                           <div class="chip-row">
                             <span class="chip chip--mint">GROUP</span>
@@ -421,7 +448,7 @@
                         <div>
                           <div class="feed-title">
                             <a href="./profile.html?user=maya&from=home" class="user-link">Maya</a>
-                            <a href="#session/net-lift" class="card-cover-link" data-action="Friend session: Net Lift Recovery Drill"> finished Net Lift Recovery Drill</a>
+                            <a href="./view-training.html?session=compact&from=home" class="card-cover-link"> finished Net Lift Recovery Drill</a>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 18:30 &bull; 60 min &bull; 2d ago</div>
                         </div>
@@ -471,7 +498,7 @@
 
   <script>
     function applyIcons() {
-      const v = '25';
+      const v = '31';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
@@ -488,7 +515,23 @@
     const ctlLists = document.getElementById('ctl-lists');
 
     const cardUpcoming = document.getElementById('card-upcoming');
+    const upcomingEyebrow = document.getElementById('upcoming-eyebrow');
+    const runningEyebrow = document.getElementById('running-eyebrow');
+    const upcomingMeta = document.getElementById('upcoming-meta');
+    const runningProgress = document.getElementById('running-progress');
+    const runningResumePill = document.getElementById('running-resume-pill');
+    const runningTimerText = document.getElementById('running-timer-text');
+    const upcomingTitleLink = document.getElementById('upcoming-title-link');
     const cardInsights = document.getElementById('card-insights');
+
+    let elapsedSeconds = 18 * 60 + 42;
+    let liveTimerId = null;
+
+    function formatElapsed(sec) {
+      const mm = Math.floor(sec / 60);
+      const ss = sec % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')} elapsed`;
+    }
     const progressCount = document.getElementById('progress-count');
     const progressBar = document.getElementById('progress-bar');
     const progressFill = document.getElementById('progress-fill');
@@ -570,12 +613,45 @@
       }
 
       const state = ctlState.value;
-      const isPopulated = state === 'populated';
+      const isRunning = state === 'running';
+      const hasSessionSlot = state === 'populated' || isRunning;
       const isZero = state === 'zero';
 
       // Optional cards hidden when missing per owner decision
-      cardUpcoming.hidden = !isPopulated;
-      cardInsights.hidden = !isPopulated;
+      cardUpcoming.hidden = !hasSessionSlot;
+      cardUpcoming.classList.toggle('is-running', isRunning);
+      upcomingEyebrow.hidden = isRunning;
+      runningEyebrow.hidden = !isRunning;
+      runningProgress.hidden = !isRunning;
+      runningResumePill.hidden = !isRunning;
+
+      if (isRunning) {
+        upcomingTitleLink.href = './view-training.html?source=generated&state=running&from=home';
+        upcomingMeta.innerHTML = `
+          <span class="meta-item"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>Started 17:00</span>
+          <span class="meta-item"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>Court 2</span>
+        `;
+        runningTimerText.textContent = formatElapsed(elapsedSeconds);
+        if (!liveTimerId && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          liveTimerId = setInterval(() => {
+            elapsedSeconds += 1;
+            runningTimerText.textContent = formatElapsed(elapsedSeconds);
+          }, 1000);
+        }
+      } else {
+        upcomingTitleLink.href = './view-training.html?source=generated&from=home';
+        upcomingMeta.innerHTML = `
+          <span class="meta-item"><span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>Today</span>
+          <span class="meta-item"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>17:00</span>
+          <span class="meta-item"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>Court 2</span>
+        `;
+        if (liveTimerId) {
+          clearInterval(liveTimerId);
+          liveTimerId = null;
+        }
+      }
+
+      cardInsights.hidden = !hasSessionSlot;
 
       recentAccordion.hidden = isZero;
       recentEmpty.hidden = !isZero;
@@ -665,6 +741,11 @@
     window.addEventListener('resize', updateDesktopScale);
     if (typeof ResizeObserver !== 'undefined') {
       new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    const initState = new URLSearchParams(location.search).get('state');
+    if (initState && ['populated', 'running', 'no-optional', 'zero'].includes(initState)) {
+      ctlState.value = initState;
     }
 
     syncPreview();
