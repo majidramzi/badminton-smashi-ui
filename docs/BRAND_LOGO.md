@@ -33,7 +33,7 @@ These match the `brand` primitives in [colors.json](../design-system/tokens/colo
 
 - Preserve proportions (web: auto dimension or `object-fit: contain`; native: `resizeMode="contain"`). Do not crop, stretch, trace, recolor, or replace the symbol with a glyph. These sources are raster, not editable vector masters.
 - Ignore the white background in Image 2 entirely. Do not ship the reference image as a UI asset or recreate its white backdrop. Any future full lockup must sit on the surrounding UI surface in the fixed Smashi theme, using Image 1 for the symbol. Its final artwork, clear space, minimum size and specific placements remain pending.
-- For new or revised shared surfaces, this decision supersedes earlier default logo recommendations. Existing exports remain for compatibility; they are not automatically equivalent to the supplied sources. App icon and splash migration are not part of this revision.
+- For new or revised shared surfaces, this decision supersedes earlier default logo recommendations. All regenerated web, iOS, Android, Open Graph, and Expo splash icons under [`assets/app-icon/`](../assets/app-icon/README.md) are generated directly from `Smashi-logo.png` (`795 × 822`) without legacy white ground shadow artifacts; preview all variants at [`previews/brand-icons.html`](../previews/brand-icons.html). Existing v4 compatibility exports under `assets/brand/` remain for archival reference.
 
 ## Original-file checksums (SHA-256)
 
