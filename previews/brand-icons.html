@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./app-shell.css?v=39">
+  <link rel="stylesheet" href="./app-shell.css?v=40">
   <style>
     .bi-page {
       min-height: 100vh;
@@ -204,10 +204,10 @@
       box-shadow: 0 0 0 1px rgba(143, 233, 209, 0.36);
     }
 
+    .bi-variant-open,
     .bi-variant-copy {
       position: absolute;
       top: 9px;
-      right: 9px;
       width: 28px;
       height: 28px;
       border-radius: 8px;
@@ -217,12 +217,23 @@
       display: grid;
       place-items: center;
       padding: 0;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
+    .bi-variant-open {
+      left: 9px;
+    }
+
+    .bi-variant-copy {
+      right: 9px;
+    }
+
+    .bi-variant-open:hover,
     .bi-variant-copy:hover {
       border-color: var(--mint);
       background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
     }
 
     .bi-variant-copy.is-copied {
@@ -441,7 +452,7 @@
     /* Asset Gallery Grid */
     .bi-asset-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(256px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
       gap: 14px;
     }
 
@@ -500,9 +511,17 @@
       color: var(--text-secondary);
     }
 
-    /* Copyable Path + Button Row */
-    .bi-copy-row {
+    /* Action Bar: Copy Path Button + Open in New Tab Button */
+    .bi-asset-actions {
       margin-top: 6px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .bi-copy-row {
+      flex: 1;
+      min-width: 0;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -510,7 +529,7 @@
       border-radius: 10px;
       background: rgba(6, 107, 110, 0.22);
       border: 1px solid rgba(143, 233, 209, 0.24);
-      cursor: pointer;
+      text-align: left;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
 
@@ -541,7 +560,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      min-width: 32px;
+      min-width: 30px;
       height: 30px;
       padding: 0 8px;
       border-radius: 8px;
@@ -553,49 +572,66 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
-    .bi-copy-row:hover .bi-copy-btn,
-    .bi-copy-btn:hover {
+    .bi-copy-row:hover .bi-copy-btn {
       border-color: var(--mint);
       background: rgba(20, 184, 166, 0.28);
       color: var(--off-white);
     }
 
-    .bi-copy-row.is-copied .bi-copy-btn,
-    .bi-copy-btn.is-copied {
+    .bi-copy-row.is-copied .bi-copy-btn {
       border-color: var(--mint);
       background: var(--mint);
       color: var(--navy);
     }
 
+    .bi-open-btn {
+      flex: none;
+      width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(12, 39, 71, 0.72);
+      color: var(--mint);
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-open-btn:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
     .bi-copy-btn .ui-icon,
+    .bi-open-btn .ui-icon,
     .bi-variant-copy .ui-icon,
-    .bi-custom-copy .ui-icon {
+    .bi-variant-open .ui-icon,
+    .bi-custom-copy .ui-icon,
+    .bi-custom-open .ui-icon {
       --icon-size: 14px;
     }
 
     .bi-custom-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
       gap: 10px;
     }
 
     .bi-custom-chip {
       position: relative;
-      padding: 14px 10px 12px;
       border-radius: 14px;
       border: 1px solid var(--border-card);
       background: rgba(12, 39, 71, 0.56);
-      display: grid;
-      justify-items: center;
-      gap: 8px;
-      text-align: center;
-      cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
+      overflow: hidden;
     }
 
     .bi-custom-chip:hover {
       border-color: var(--mint);
-      background: rgba(6, 107, 110, 0.32);
+      background: rgba(6, 107, 110, 0.28);
     }
 
     .bi-custom-chip.is-copied {
@@ -603,37 +639,65 @@
       background: rgba(20, 184, 166, 0.24);
     }
 
+    .bi-custom-trigger {
+      width: 100%;
+      padding: 28px 10px 12px;
+      border: 0;
+      background: transparent;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .bi-custom-trigger > .ui-icon {
+      --icon-size: 28px;
+      color: var(--mint);
+    }
+
+    .bi-custom-trigger span:last-child {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .bi-custom-open,
     .bi-custom-copy {
       position: absolute;
       top: 7px;
-      right: 7px;
       width: 24px;
       height: 24px;
       border-radius: 7px;
       border: 1px solid rgba(143, 233, 209, 0.26);
-      background: rgba(12, 39, 71, 0.72);
+      background: rgba(12, 39, 71, 0.76);
       color: var(--mint);
       display: grid;
       place-items: center;
       padding: 0;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-custom-open {
+      left: 7px;
+    }
+
+    .bi-custom-open:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
+    .bi-custom-copy {
+      right: 7px;
+      pointer-events: none;
     }
 
     .bi-custom-chip.is-copied .bi-custom-copy {
       background: var(--mint);
       border-color: var(--mint);
       color: var(--navy);
-    }
-
-    .bi-custom-chip > .ui-icon {
-      --icon-size: 28px;
-      color: var(--mint);
-    }
-
-    .bi-custom-chip span:last-child {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      word-break: break-word;
     }
 
     .bi-splash-mock {
@@ -725,7 +789,7 @@
             <p class="bi-sub">
               Generated cleanly from the owner-approved transparent mark
               (<code>assets/brand/owner-reference/Smashi-logo.png</code>, 795&times;822 RGBA) with zero ground shadow artifacts.
-              Click any copy icon below to copy the <strong>complete URL with domain</strong> so it loads directly anywhere you paste it.
+              Use the <strong>Copy</strong> button to copy the complete URL with domain, or the <strong>Open in new tab</strong> icon to view the image at its actual pixel dimensions.
             </p>
           </div>
         </div>
@@ -746,7 +810,7 @@
       <!-- 1. Condition / Background Variants Comparison -->
       <section class="bi-sec" aria-labelledby="sec-variants">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-variants">1. Background &amp; Contrast Conditions (Click card to preview &bull; Copy icon for full URL)</h2>
+          <h2 class="bi-sec__title" id="sec-variants">1. Background &amp; Contrast Conditions (Click card to preview &bull; Top icons open full size or copy URL)</h2>
           <p class="bi-sec__hint">Compare Halo Navy, Solid Navy, Deep Teal, Off White, Monochrome, and Transparent</p>
         </div>
         <div class="bi-variant-grid" id="variant-grid"></div>
@@ -884,12 +948,17 @@
                 <span style="font-size:0.75rem;color:var(--text-secondary);">smashi.app &middot; 1200&times;630 PNG</span>
               </div>
             </div>
-            <div class="bi-copy-row" data-copy-path="assets/app-icon/web/og-image-1200x630.png" role="button" tabindex="0" aria-label="Copy full URL for og-image-1200x630.png">
-              <code class="bi-asset-path">assets/app-icon/web/og-image-1200x630.png</code>
-              <span class="bi-copy-btn" aria-hidden="true">
-                <span class="ui-icon" data-copy-icon></span>
-                <span class="bi-copy-label">Copy</span>
-              </span>
+            <div class="bi-asset-actions">
+              <button type="button" class="bi-copy-row" data-copy-path="assets/app-icon/web/og-image-1200x630.png" aria-label="Copy full URL for og-image-1200x630.png">
+                <code class="bi-asset-path">assets/app-icon/web/og-image-1200x630.png</code>
+                <span class="bi-copy-btn" aria-hidden="true">
+                  <span class="ui-icon" data-copy-icon></span>
+                  <span class="bi-copy-label">Copy</span>
+                </span>
+              </button>
+              <a class="bi-open-btn" href="../assets/app-icon/web/og-image-1200x630.png" target="_blank" rel="noopener noreferrer" aria-label="Open og-image-1200x630.png in new tab" title="Open actual size (1200×630) in new tab">
+                <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+              </a>
             </div>
           </article>
         </div>
@@ -917,7 +986,7 @@
       <section class="bi-sec" aria-labelledby="sec-ui-icons">
         <div class="bi-sec__head">
           <h2 class="bi-sec__title" id="sec-ui-icons">5. In-App Custom Badminton SVGs (<code>previews/icons/custom/</code>)</h2>
-          <p class="bi-sec__hint">23 custom badminton SVGs shared alongside 94 Lucide SVGs in <code>previews/icons/lucide/</code> (Click any item to copy its full SVG URL)</p>
+          <p class="bi-sec__hint">23 custom badminton SVGs shared alongside 96 Lucide SVGs (Click icon to copy full URL, or top-left icon to open full size)</p>
         </div>
         <div class="bi-custom-grid" id="custom-svg-grid"></div>
       </section>
@@ -929,8 +998,9 @@
   <script>
     const PAGES_BASE = 'https://majidramzi.github.io/badminton-smashi-ui/';
     const RAW_BASE = 'https://raw.githubusercontent.com/majidramzi/badminton-smashi-ui/dev/';
-    const COPY_ICON_URL = 'url("./icons/lucide/copy.svg?v=39")';
-    const CHECK_ICON_URL = 'url("./icons/lucide/check.svg?v=39")';
+    const COPY_ICON_URL = 'url("./icons/lucide/copy.svg?v=40")';
+    const CHECK_ICON_URL = 'url("./icons/lucide/check.svg?v=40")';
+    const OPEN_ICON_URL = 'url("./icons/lucide/external-link.svg?v=40")';
 
     const VARIANTS = [
       {
@@ -1097,15 +1167,16 @@
 
     function flashCopiedElement(el) {
       if (!el) return;
-      el.classList.add('is-copied');
-      const icons = el.querySelectorAll('[data-copy-icon]');
+      const target = el.closest('.bi-custom-chip') || el;
+      target.classList.add('is-copied');
+      const icons = target.querySelectorAll('[data-copy-icon]');
       icons.forEach((ic) => ic.style.setProperty('--icon', CHECK_ICON_URL));
-      const label = el.querySelector('.bi-copy-label');
+      const label = target.querySelector('.bi-copy-label');
       if (label) label.textContent = 'Copied';
 
-      clearTimeout(el._copyResetTimer);
-      el._copyResetTimer = setTimeout(() => {
-        el.classList.remove('is-copied');
+      clearTimeout(target._copyResetTimer);
+      target._copyResetTimer = setTimeout(() => {
+        target.classList.remove('is-copied');
         icons.forEach((ic) => ic.style.setProperty('--icon', COPY_ICON_URL));
         if (label) label.textContent = 'Copy';
       }, 1700);
@@ -1124,6 +1195,9 @@
       const grid = document.getElementById('variant-grid');
       grid.innerHTML = VARIANTS.map((v) => `
         <article class="bi-variant-card ${v.id === activeVariant ? 'is-selected' : ''}" data-pick-variant="${v.id}">
+          <a class="bi-variant-open" href="${v.src}" target="_blank" rel="noopener noreferrer" aria-label="Open ${v.name} (512×512) in new tab" title="Open actual size (512×512) in new tab">
+            <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+          </a>
           <button type="button" class="bi-variant-copy" data-copy-path="${v.path}" aria-label="Copy full URL for ${v.name}">
             <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
           </button>
@@ -1136,7 +1210,8 @@
       `).join('');
 
       grid.querySelectorAll('[data-pick-variant]').forEach((card) => {
-        const selectVariant = () => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-copy-path], a')) return;
           activeVariant = card.dataset.pickVariant;
           const v = VARIANTS.find((x) => x.id === activeVariant);
           if (v) {
@@ -1144,13 +1219,8 @@
             document.getElementById('active-variant-hint').textContent = `Active simulator preview: ${v.name}`;
           }
           renderVariants();
-          wireCopyIcons(grid);
+          wireActionIcons(grid);
           updateOriginReadout();
-        };
-
-        card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-copy-path]')) return;
-          selectVariant();
         });
       });
     }
@@ -1167,12 +1237,17 @@
             <p class="bi-asset-meta tabular">${item.meta}</p>
             <p class="bi-asset-desc">${item.desc}</p>
           </div>
-          <div class="bi-copy-row" data-copy-path="${item.path}" role="button" tabindex="0" aria-label="Copy full URL for ${item.title}">
-            <code class="bi-asset-path">${item.path}</code>
-            <span class="bi-copy-btn" aria-hidden="true">
-              <span class="ui-icon" data-copy-icon></span>
-              <span class="bi-copy-label">Copy</span>
-            </span>
+          <div class="bi-asset-actions">
+            <button type="button" class="bi-copy-row" data-copy-path="${item.path}" aria-label="Copy full URL for ${item.title}">
+              <code class="bi-asset-path">${item.path}</code>
+              <span class="bi-copy-btn" aria-hidden="true">
+                <span class="ui-icon" data-copy-icon></span>
+                <span class="bi-copy-label">Copy</span>
+              </span>
+            </button>
+            <a class="bi-open-btn" href="../${item.path}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title} in new tab" title="Open actual size (${item.meta}) in new tab">
+              <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+            </a>
           </div>
         </article>
       `).join('');
@@ -1181,19 +1256,27 @@
     function renderCustomSvgs() {
       const el = document.getElementById('custom-svg-grid');
       el.innerHTML = CUSTOM_SVGS.map((name) => `
-        <div class="bi-custom-chip" data-copy-path="previews/icons/custom/${name}.svg" role="button" tabindex="0" aria-label="Copy full URL for ${name}.svg">
+        <article class="bi-custom-chip">
+          <a class="bi-custom-open" href="./icons/custom/${name}.svg" target="_blank" rel="noopener noreferrer" aria-label="Open ${name}.svg in new tab" title="Open ${name}.svg in new tab">
+            <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+          </a>
+          <button type="button" class="bi-custom-trigger" data-copy-path="previews/icons/custom/${name}.svg" aria-label="Copy full URL for ${name}.svg">
+            <span class="ui-icon" data-custom-icon="${name}" aria-hidden="true"></span>
+            <span>${name}.svg</span>
+          </button>
           <span class="bi-custom-copy" aria-hidden="true">
             <span class="ui-icon" data-copy-icon></span>
           </span>
-          <span class="ui-icon" data-custom-icon="${name}" aria-hidden="true"></span>
-          <span>${name}.svg</span>
-        </div>
+        </article>
       `).join('');
     }
 
-    function wireCopyIcons(root = document) {
+    function wireActionIcons(root = document) {
       root.querySelectorAll('[data-copy-icon]').forEach((el) => {
         el.style.setProperty('--icon', COPY_ICON_URL);
+      });
+      root.querySelectorAll('[data-open-icon]').forEach((el) => {
+        el.style.setProperty('--icon', OPEN_ICON_URL);
       });
       root.querySelectorAll('[data-copy-path]').forEach((el) => {
         if (el.dataset.copyBound === '1') return;
@@ -1202,13 +1285,11 @@
           e.stopPropagation();
           handleCopyTrigger(el);
         });
-        el.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            e.stopPropagation();
-            handleCopyTrigger(el);
-          }
-        });
+      });
+      root.querySelectorAll('a[target="_blank"]').forEach((a) => {
+        if (a.dataset.openBound === '1') return;
+        a.dataset.openBound = '1';
+        a.addEventListener('click', (e) => e.stopPropagation());
       });
     }
 
@@ -1223,14 +1304,14 @@
     renderAssetCards('web-asset-grid', WEB_ASSETS);
     renderAssetCards('mobile-asset-grid', MOBILE_ASSETS);
     renderCustomSvgs();
-    wireCopyIcons();
+    wireActionIcons();
     updateOriginReadout();
 
     document.querySelectorAll('[data-lucide]').forEach((el) => {
-      el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=39")`);
+      el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=40")`);
     });
     document.querySelectorAll('[data-custom-icon]').forEach((el) => {
-      el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=39")`);
+      el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=40")`);
     });
   </script>
 </body>
