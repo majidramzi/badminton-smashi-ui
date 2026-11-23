@@ -482,6 +482,8 @@
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/login.html">02 Login</a>
         <span class="flow-arrow" aria-hidden="true">&harr;</span>
+        <a class="flow-step" href="./previews/forgot-password.html">02b Reset Password</a>
+        <span class="flow-arrow" aria-hidden="true">&harr;</span>
         <a class="flow-step" href="./previews/signup.html">03 Sign Up</a>
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/home.html">04 Home</a>
@@ -529,10 +531,23 @@
           <span class="status-pill status-pill--mint">Approved Baseline</span>
         </div>
         <h3>Login</h3>
-        <p>Click <strong>Log In</strong>, <strong>Continue with Apple</strong>, or <strong>Continue with Google</strong> without credentials to enter Home, or switch to Sign Up.</p>
+        <p>Click <strong>Log In</strong>, <strong>Continue with Apple</strong>, or <strong>Continue with Google</strong> without credentials to enter Home, or switch to Sign Up / Forgot Password.</p>
         <div class="screen-card__foot">
           <span>Open Login</span>
           <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/forgot-password.html">
+        <div class="screen-card__top">
+          <span class="screen-num">02B / RECOVERY</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Forgot &amp; Reset Password</h3>
+        <p>3-step recovery flow: account email, 8-digit reset code input grid with resend/change email, and new password strength check back to Login.</p>
+        <div class="screen-card__foot">
+          <span>Open Forgot Password</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
         </div>
       </a>
 
@@ -555,7 +570,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Home Dashboard</h3>
-        <p>Responsive Mobile &amp; Desktop (1280px) views, Web Admin toggle, expanded Recent Sessions &amp; Friends Activity drawers, and clickable player profiles.</p>
+        <p>Responsive Mobile &amp; Desktop (1280px) views, live In Progress activity card, Web Admin toggle, expanded Recent Sessions &amp; Friends Activity drawers linked to View Training, and clickable player profiles.</p>
         <div class="screen-card__foot">
           <span>Open Home Dashboard</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -568,7 +583,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Calendar</h3>
-        <p>Monthly training schedule with 4-type legend, day selection, wrapping filter chips, curved Reminder accent, swipe actions, and Add event modal.</p>
+        <p>Monthly training schedule with 4-type legend, day selection, filter chips, curved Reminder accent, swipe actions, Add event modal, and non-training event detail modal (Edit/Delete/Design training).</p>
         <div class="screen-card__foot">
           <span>Open Calendar</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -581,7 +596,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Design a Training</h3>
-        <p>8-step guided training builder (date &amp; time, duration, court, friends/guests, shuttle mode, custom stroke &amp; zone focus, intensity, review) plus Building state.</p>
+        <p>8-step guided builder, Building animation, Your training is ready (&plusmn;5 min &amp; Why this training?), Review drills (Demo/Step-by-step slots, Replace/Add/Remove), and Save to calendar.</p>
         <div class="screen-card__foot">
           <span>Open Design a Training</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -594,7 +609,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>View Training</h3>
-        <p>Training summary, AI reasoning, phase accordions, Demo &amp; Step-by-step court slots, live Drill completion, and interactive Feedback.</p>
+        <p>Training summary, Start training &rarr; live In Progress stage timer, stage lock rules, stage details with Demo &amp; Step-by-step court slots, Cool-down feedback flow, and completion sidebar.</p>
         <div class="screen-card__foot">
           <span>Open View Training</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -669,7 +684,7 @@
 
     <div class="section-head">
       <h2>Design Sequence Complete</h2>
-      <p>All 12 core Smashi player &amp; mobile/web screens are interactive and cross-linked.</p>
+      <p>All 13 Smashi player &amp; mobile/web screens are interactive and cross-linked.</p>
     </div>
 
     <section class="roadmap-grid" aria-label="Optional future surfaces">

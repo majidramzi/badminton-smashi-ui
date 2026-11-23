@@ -64,7 +64,7 @@
               <span class="demo-icon" data-icon="show" aria-hidden="true"></span>
             </button>
           </div>
-          <a href="#forgot" class="forgot" id="forgot-link">Forgot password?</a>
+          <a href="./forgot-password.html" class="forgot" id="forgot-link">Forgot password?</a>
           <button class="primary" type="submit">Log In <span class="arrow" aria-hidden="true"><span class="demo-icon" data-icon="forward"></span></span></button>
         </form>
         <div class="or">OR</div>
@@ -97,10 +97,9 @@
 
     document.getElementById('login').onsubmit = (e) => { e.preventDefault(); location.href = './home.html'; };
     document.querySelectorAll('.providers button').forEach((x) => { x.onclick = () => { location.href = './home.html'; }; });
-    document.getElementById('forgot-link').onclick = (e) => {
-      e.preventDefault();
-      document.getElementById('note').textContent = 'Design preview only — Forgot password screen is queued later in the roadmap.';
-    };
+    if (new URLSearchParams(location.search).get('reset') === 'done') {
+      document.getElementById('note').textContent = 'Password updated \u2014 you can now log in with your new password.';
+    }
 
     const stage = document.getElementById('stage');
     const authViewport = stage.querySelector('.auth-viewport');

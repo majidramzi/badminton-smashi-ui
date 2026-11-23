@@ -1,74 +1,157 @@
 {
-  "$schema": "./schema.json",
   "meta": {
-    "version": "1.0.0",
+    "version": "2.0.0",
     "source": "Smashi UI Design System",
-    "lastUpdated": "2026-11-19"
+    "theme": "smashi-dark",
+    "mode": "fixed",
+    "lastUpdated": "2026-11-20",
+    "note": "Single fixed Smashi Dark theme across web and mobile; legacy semantic.light and semantic.dark roles have been removed."
   },
   "brand": {
     "navy": {
       "value": "#0C2747",
-      "description": "Primary brand navy - deep blue foundation"
+      "description": "Primary brand navy - deep blue foundation and fixed canvas background"
     },
     "deepTeal": {
       "value": "#066B6E",
-      "description": "Deep teal accent - darker complement"
+      "description": "Deep teal accent - frosted surface tint and halo foundation"
     },
     "teal": {
       "value": "#14B8A6",
-      "description": "Primary teal - main accent color"
+      "description": "Primary teal - main interactive accent and gradient start"
     },
     "mint": {
       "value": "#8FE9D1",
-      "description": "Light mint - soft highlights"
+      "description": "Light mint - links, active indicators, focus outlines, and gradient end"
     },
     "offWhite": {
       "value": "#F7FAF9",
-      "description": "Off white - light backgrounds"
+      "description": "Off white - primary foreground text on dark Navy/Teal surfaces"
     },
     "warmSand": {
       "value": "#F3EAD7",
-      "description": "Warm sand - accent backgrounds"
+      "description": "Warm sand - mobile training-creation highlights and warm callouts"
     }
   },
   "semantic": {
-    "light": {
-      "background": "#F4F7FB",
-      "surface": "#FFFFFF",
-      "surfaceElevated": "#FFFFFF",
-      "border": "#D7E0EA",
-      "text": "#0F172A",
-      "textSecondary": "#64748B",
-      "textMuted": "#94A3B8",
-      "accent": "#14B8A6",
-      "accentDark": "#0D9488",
-      "accentSoft": "#CCFBF1",
-      "danger": "#DC2626",
-      "dangerSoft": "#FEE2E2",
-      "warning": "#D97706",
-      "warningSoft": "#FEF3C7",
-      "success": "#059669",
-      "successSoft": "#D1FAE5",
-      "chip": "#E8EEF5"
+    "canvas": {
+      "value": "#0C2747",
+      "description": "Fixed screen canvas foundation (Navy)"
     },
-    "dark": {
-      "background": "#0A1118",
-      "surface": "#151C24",
-      "surfaceElevated": "#1E293B",
-      "border": "#243041",
-      "text": "#FFFFFF",
-      "textSecondary": "#9AA4B2",
-      "textMuted": "#64748B",
-      "accent": "#14B8A6",
-      "accentDark": "#0D9488",
-      "accentSoft": "#134E4A",
-      "danger": "#F87171",
-      "dangerSoft": "#991B1B",
-      "warning": "#FBBF24",
-      "warningSoft": "#92400E",
-      "success": "#34D399",
-      "successSoft": "#064E3B",
-      "chip": "#1E293B"
+    "surfaceCard": {
+      "value": "rgba(6, 107, 110, 0.30)",
+      "description": "Standard frosted card surface (--surface-card)"
+    },
+    "surfaceCardStrong": {
+      "value": "rgba(6, 107, 110, 0.42)",
+      "description": "Elevated or highlighted card surface (--surface-card-strong)"
+    },
+    "surfaceCardSoft": {
+      "value": "rgba(12, 39, 71, 0.56)",
+      "description": "Subtle recessed surface and chip container (--surface-card-soft)"
+    },
+    "surfaceDock": {
+      "value": "rgba(12, 39, 71, 0.88)",
+      "description": "Bottom navigation dock and floating sheet backing (--surface-dock)"
+    },
+    "surfaceAuthField": {
+      "value": "rgba(6, 107, 110, 0.22)",
+      "description": "Auth screen input container background"
+    },
+    "borderSubtle": {
+      "value": "rgba(247, 250, 249, 0.16)",
+      "description": "Hairline divider and quiet container border (--border-subtle)"
+    },
+    "borderCard": {
+      "value": "rgba(247, 250, 249, 0.22)",
+      "description": "Default card outline (--border-card)"
+    },
+    "borderMint": {
+      "value": "rgba(143, 233, 209, 0.38)",
+      "description": "Selected or interactive highlight border (--border-mint)"
+    },
+    "textPrimary": {
+      "value": "#F7FAF9",
+      "description": "Primary high-contrast copy (Off White)"
+    },
+    "textSecondary": {
+      "value": "rgba(247, 250, 249, 0.78)",
+      "description": "Secondary labels and metadata (--text-secondary)"
+    },
+    "textMuted": {
+      "value": "rgba(247, 250, 249, 0.68)",
+      "description": "Captions, placeholders, and muted timestamps (--text-muted)"
+    },
+    "textOnAccent": {
+      "value": "#0C2747",
+      "description": "High-contrast Navy text on Teal/Mint primary pills"
+    },
+    "accentPrimary": {
+      "value": "#14B8A6",
+      "description": "Primary interactive brand accent (Teal)"
+    },
+    "accentHighlight": {
+      "value": "#8FE9D1",
+      "description": "Active state, focus outline, and link accent (Mint)"
+    },
+    "accentWarm": {
+      "value": "#F3EAD7",
+      "description": "Mobile Design-training pills and warm callouts (Warm Sand)"
+    },
+    "ctaGradient": {
+      "value": "linear-gradient(90deg, #14B8A6, #8FE9D1)",
+      "description": "Primary pill button fill across auth and app shell"
+    },
+    "focusRing": {
+      "value": "#8FE9D1",
+      "description": "2px keyboard focus-visible outline color"
+    }
+  },
+  "statusExceptions": {
+    "note": "Narrow palette exceptions explicitly approved in reviewed screen specifications for status, intensity, and validation clarity.",
+    "presenceActive": {
+      "value": "#22C55E",
+      "description": "Profile and friend Active presence dot (profile/specification.md)"
+    },
+    "presenceIdle": {
+      "value": "#FB923C",
+      "description": "Profile and friend Idle presence dot (profile/specification.md)"
+    },
+    "presenceIdleText": {
+      "value": "#FDBA74",
+      "description": "Idle presence pill label text (app-shell.css)"
+    },
+    "intensityModerate": {
+      "value": "#FB923C",
+      "description": "Moderate intensity active border and accent (design-training/specification.md)"
+    },
+    "intensityModerateText": {
+      "value": "#FDBA74",
+      "description": "Moderate intensity sub-label and icon tint (design-training/specification.md)"
+    },
+    "intensityHard": {
+      "value": "#EF4444",
+      "description": "Hard intensity indicator tone (design-training/specification.md)"
+    },
+    "intensityHardBorder": {
+      "value": "#F87171",
+      "description": "Hard intensity selected card border (app-shell.css)"
+    },
+    "intensityHardText": {
+      "value": "#FCA5A5",
+      "description": "Hard intensity sub-label and icon tint (design-training/specification.md)"
+    },
+    "validationWeak": {
+      "value": "#FF8080",
+      "description": "Too-weak password meter and warning label on Signup & Forgot Password (signup/specification.md, forgot-password/specification.md)"
+    },
+    "validationErrorBorder": {
+      "value": "#F87171",
+      "description": "Duplicate ID or invalid field border on Edit Profile (app-shell.css)"
+    },
+    "validationErrorText": {
+      "value": "#FCA5A5",
+      "description": "Inline validation error message text on Edit Profile (app-shell.css)"
     }
   }
 }
