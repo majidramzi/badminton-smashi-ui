@@ -1,6 +1,6 @@
 # Login
 
-Structure approved; dimensions, colors and responsive behavior proposed in [preview](../../../previews/login.html). Preserve existing authentication and provider availability.
+Structure approved; dimensions, colors and responsive behavior proposed in [preview](../../../previews/login.html). Preserve existing authentication and provider availability. Clicking `Forgot password?` routes to [Forgot & Reset Password](../forgot-password/specification.md).
 
 ## Proposed shared control defaults
 

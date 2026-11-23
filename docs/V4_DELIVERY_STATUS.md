@@ -1,3 +1,17 @@
+> **SUPERSEDED / LEGACY v4 HANDOFF NOTICE**
+>
+> This file records the **initial v4 starter handoff** and does **not** reflect the current approved Smashi UI design system or all 13+ interactive screens.
+>
+> **Web and Mobile engineers: follow the current authoritative documentation instead:**
+> - **Overview & Screen Map:** [`README.md`](../README.md)
+> - **Design Tokens (colors, typography, spacing, effects):** [`design-system/tokens/`](../design-system/tokens/)
+> - **Web Implementation Guide:** [`design-system/web/implementation.md`](../design-system/web/implementation.md)
+> - **Mobile Implementation Guide:** [`design-system/mobile/implementation.md`](../design-system/mobile/implementation.md)
+> - **Per-Screen Specifications:** [`design-system/screens/*/specification.md`](../design-system/screens/)
+> - **Interactive HTML/CSS/JS Reference Previews:** [`previews/*.html`](../previews/) (open via [`index.html`](../index.html))
+> - **Shared SVG Icon Library (94 Lucide + 23 Custom):** [`previews/icons/`](../previews/icons/)
+> - **Clean Web & Mobile App Icon Pack:** [`assets/app-icon/README.md`](../assets/app-icon/README.md) &middot; [`previews/brand-icons.html`](../previews/brand-icons.html)
+
 # Smashi handoff v4 — delivery status
 
 ## Included

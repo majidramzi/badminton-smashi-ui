@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Training Invite — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=25">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./notifications.html?tab=invitations">Inbox</a>
+        <a class="preview-nav-link" href="./view-training.html">View Training</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-invite-mode">Invite state</label>
+          <select id="ctl-invite-mode">
+            <option value="recipient-pending" selected>Recipient &middot; Pending</option>
+            <option value="recipient-accepted">Recipient &middot; All accepted</option>
+            <option value="host-view">Host view &middot; Replace &amp; manage players</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show" selected>Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell vt-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="./profile.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./notifications.html?tab=invitations" class="link-action">Invitations inbox</a>
+          </div>
+        </header>
+
+        <!-- Mobile Subpage Header -->
+        <header class="vt-topbar" aria-label="Training invite header">
+          <button type="button" class="icon-btn icon-btn--back" id="inv-back-mobile" aria-label="Back to previous screen">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <h1 class="vt-page-title">Training invite</h1>
+          <a href="./notifications.html?tab=invitations" class="icon-btn" aria-label="Open Invitations inbox">
+            <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
+          </a>
+        </header>
+
+        <!-- Desktop Web Subpage Header -->
+        <div class="vt-web-header">
+          <div class="vt-web-header__left">
+            <button type="button" class="btn-pill-ghost btn-pill-ghost--back" id="inv-back-web">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Back</span>
+            </button>
+            <div>
+              <h1 class="vt-web-header__title">Training invite</h1>
+              <p class="vt-web-header__sub">Review group timing, host message, skill matching, and manage player swaps.</p>
+            </div>
+          </div>
+          <a href="./notifications.html?tab=invitations" class="btn-pill-ghost" style="text-decoration:none;">
+            <span class="ui-icon" data-lucide="inbox" aria-hidden="true"></span>
+            <span>All invitations</span>
+          </a>
+        </div>
+
+        <div class="inv-layout">
+          <div class="inv-main" id="inv-main-col"></div>
+          <aside class="inv-side" id="inv-side-col" aria-label="Invited players"></aside>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Interactive Training Invite preview — tap Accept/Decline or switch to Host view to swap/remove players.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Replace With Friend Dialog -->
+  <dialog class="smashi-dialog" id="replace-friend-modal" aria-labelledby="replace-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="replace-modal-title">Replace player with friend</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-replace-modal" aria-label="Close friend selector">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <div class="wiz-search-field">
+        <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+        <input type="text" id="replace-friend-search" placeholder="Search friends by name..." autocomplete="off">
+      </div>
+      <div class="inv-friend-pick-list" id="replace-friend-list"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const ICON_VER = '25';
+
+    const FRIEND_POOL = [
+      { id: 'mina', name: 'Mina', initials: 'MN', tone: 'teal', skill: 'intermediate', href: './profile.html?user=mina&from=invite' },
+      { id: 'kian', name: 'Kian', initials: 'KN', tone: 'sand', skill: 'advanced', href: './profile.html?user=kian&from=invite' },
+      { id: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', skill: 'beginner', href: './profile.html?user=tara&from=invite' },
+      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'teal', skill: 'intermediate', href: './profile.html?user=nima&from=invite' },
+      { id: 'liam', name: 'Liam', initials: 'LM', tone: 'sand', skill: 'advanced', href: './profile.html?user=liam&from=invite' },
+      { id: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', skill: 'beginner', href: './profile.html?user=sara&from=invite' }
+    ];
+
+    const PRESETS = {
+      'recipient-pending': {
+        roleMode: 'recipient',
+        kind: 'Training',
+        title: 'Training today 20:15',
+        when: 'Fri, Nov 6 \u00b7 20:15 \u2013 21:15 (60 min) \u00b7 Esport \u00b7 Court 3',
+        message: 'Let\u2019s play tonight',
+        guests: 1,
+        players: [
+          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'pending', skill: 'beginner', href: './profile.html' }
+        ]
+      },
+      'recipient-accepted': {
+        roleMode: 'recipient',
+        kind: 'Training',
+        title: 'Training today 20:15',
+        when: 'Fri, Nov 6 \u00b7 20:15 \u2013 21:15 (60 min) \u00b7 Esport \u00b7 Court 3',
+        message: 'Let\u2019s play tonight',
+        guests: 1,
+        players: [
+          { id: 'host', name: 'Alex', roleLabel: 'Host', isHost: true, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'you', name: 'Arash', roleLabel: 'You', isHost: false, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'beginner', href: './profile.html' }
+        ]
+      },
+      'host-view': {
+        roleMode: 'host',
+        kind: 'Training',
+        title: 'Smashi Match Prep & Front-Court Pace',
+        when: 'Fri, Nov 20 \u00b7 18:30 \u2013 20:00 (90 min) \u00b7 Tali Hall \u00b7 Court 4',
+        message: 'Bringing fresh multi-shuttles for net pace drills!',
+        guests: 1,
+        players: [
+          { id: 'you', name: 'Arash', roleLabel: 'Host (You)', isHost: true, initials: 'AR', tone: 'mint', status: 'accepted', skill: 'intermediate', href: './profile.html' },
+          { id: 'alex', name: 'Alex', roleLabel: 'Friend', isHost: false, initials: 'AL', tone: 'sand', status: 'accepted', skill: 'advanced', href: './profile.html?user=alex&from=invite' },
+          { id: 'sam', name: 'Sam', roleLabel: 'Friend', isHost: false, initials: 'SM', tone: 'teal', status: 'pending', skill: 'beginner', href: './profile.html?user=sam&from=invite' }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const roleParam = params.get('role');
+    const presetParam = params.get('preset');
+
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlInviteMode = document.getElementById('ctl-invite-mode');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mainCol = document.getElementById('inv-main-col');
+    const sideCol = document.getElementById('inv-side-col');
+    const toastEl = document.getElementById('preview-toast');
+    const replaceModal = document.getElementById('replace-friend-modal');
+    const replaceModalTitle = document.getElementById('replace-modal-title');
+    const replaceSearchInput = document.getElementById('replace-friend-search');
+    const replaceFriendList = document.getElementById('replace-friend-list');
+
+    let initialKey = 'recipient-pending';
+    if (roleParam === 'host') initialKey = 'host-view';
+    else if (presetParam === 'ready') initialKey = 'recipient-accepted';
+    ctlInviteMode.value = initialKey;
+
+    let state = clonePreset(initialKey);
+    let replaceTargetId = null;
+
+    function clonePreset(key) {
+      return JSON.parse(JSON.stringify(PRESETS[key] || PRESETS['recipient-pending']));
+    }
+
+    function isMobileSurface() {
+      const vp = ctlViewport.value;
+      if (vp === 'mobile-390' || vp === 'mobile-320') return true;
+      if (vp === 'desktop-1280') return false;
+      return ctlRole.value === 'mobile' || window.innerWidth < 840;
+    }
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+      });
+    }
+
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function summarizeStatus() {
+      const acceptedCount = state.players.filter((p) => p.status === 'accepted').length;
+      const totalRegistered = state.players.length;
+      const anyDeclined = state.players.some((p) => p.status === 'declined');
+      const allAccepted = totalRegistered > 0 && acceptedCount === totalRegistered;
+      const groupSize = totalRegistered + state.guests;
+
+      if (anyDeclined) {
+        return {
+          acceptedCount,
+          totalRegistered,
+          groupSize,
+          stateKey: 'declined',
+          pillLabel: 'Declined',
+          pillClass: 'vt-pill-status--planned',
+          note: 'You declined this training invite. Use Undo / Reconsider below if plans change.'
+        };
+      }
+      if (allAccepted) {
+        const skills = state.players.map((p) => p.skill);
+        const weakest = skills.includes('beginner') ? 'beginner' : skills.includes('intermediate') ? 'intermediate' : 'advanced';
+        return {
+          acceptedCount,
+          totalRegistered,
+          groupSize,
+          stateKey: 'ready',
+          pillLabel: 'Ready \u00b7 All accepted',
+          pillClass: 'vt-pill-status--completed',
+          note: `Everyone has accepted! Matching is locked to the weakest skill in the group (${weakest}) and your session plan is ready.`
+        };
+      }
+      return {
+        acceptedCount,
+        totalRegistered,
+        groupSize,
+        stateKey: 'pending',
+        pillLabel: 'Waiting for acceptances',
+        pillClass: 'vt-pill-status--planned',
+        note: 'Waiting for everyone to accept. Matching will use the weakest skill in the group once ready.'
+      };
+    }
+
+    function renderMain() {
+      const hideShuttle = ctlShuttle.value === 'hide';
+      const summary = summarizeStatus();
+      const youPlayer = state.players.find((p) => p.id === 'you');
+      const youStatus = youPlayer ? youPlayer.status : 'pending';
+      const guestMeta = state.guests ? ` \u00b7 +${state.guests} guest${state.guests > 1 ? 's' : ''}` : '';
+
+      let actionsHtml = '';
+      if (state.roleMode === 'host') {
+        const hasPending = state.players.some((p) => p.status === 'pending');
+        actionsHtml = `
+          <div class="inv-actions-row">
+            ${hasPending ? `
+              <button type="button" class="btn-pill-mint" id="btn-remind-pending">
+                <span class="ui-icon" data-lucide="send" aria-hidden="true"></span>
+                <span>Remind pending</span>
+              </button>
+            ` : `
+              <a href="./view-training.html?source=generated&from=invite" class="btn-pill-mint" style="text-decoration:none;">
+                <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+                <span>Open View Training</span>
+              </a>
+            `}
+            <button type="button" class="btn-pill-ghost" id="btn-cancel-invite">
+              <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+              <span>Cancel invite</span>
+            </button>
+          </div>
+        `;
+      } else if (youStatus === 'pending') {
+        actionsHtml = `
+          <div class="inv-actions-row">
+            <button type="button" class="btn-pill-mint" id="btn-accept">
+              <span class="ui-icon" data-lucide="user-check" aria-hidden="true"></span>
+              <span>Accept</span>
+            </button>
+            <button type="button" class="btn-pill-ghost" id="btn-decline">
+              <span class="ui-icon" data-lucide="user-x" aria-hidden="true"></span>
+              <span>Decline</span>
+            </button>
+          </div>
+        `;
+      } else if (youStatus === 'accepted') {
+        actionsHtml = `
+          <div class="inv-actions-row">
+            <a href="./view-training.html?source=generated&from=invite" class="btn-pill-mint" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span>Open View Training</span>
+            </a>
+            <button type="button" class="btn-pill-ghost" id="btn-reset-invite">
+              <span class="ui-icon" data-lucide="rotate-ccw" aria-hidden="true"></span>
+              <span>Reset to pending</span>
+            </button>
+          </div>
+        `;
+      } else {
+        actionsHtml = `
+          <div class="inv-actions-row">
+            <button type="button" class="btn-pill-mint" id="btn-reset-invite">
+              <span class="ui-icon" data-lucide="rotate-ccw" aria-hidden="true"></span>
+              <span>Undo / Reconsider</span>
+            </button>
+            <a href="./notifications.html?tab=invitations" class="btn-pill-ghost" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="inbox" aria-hidden="true"></span>
+              <span>Back to Invitations</span>
+            </a>
+          </div>
+        `;
+      }
+
+      mainCol.innerHTML = `
+        <section class="card inv-hero-card ${hideShuttle ? 'no-shuttle' : ''}" aria-label="Invite summary">
+          <img class="inv-hero-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
+          <div class="inv-hero-top">
+            <div class="vt-badge-cluster">
+              <span class="vt-pill-group">
+                <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+                <span>${state.kind}</span>
+              </span>
+              <span class="vt-pill-status ${summary.pillClass}">
+                <span class="ui-icon" data-lucide="${summary.stateKey === 'ready' ? 'circle-check' : 'clock'}" aria-hidden="true"></span>
+                <span>${summary.pillLabel}</span>
+              </span>
+            </div>
+          </div>
+          <h2 class="inv-title">${state.title}</h2>
+          <p class="inv-sub tabular">Group of ${summary.groupSize} &middot; ${summary.acceptedCount} / ${summary.totalRegistered} accepted${guestMeta}</p>
+          <div class="inv-when-row tabular">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>${state.when}</span>
+          </div>
+        </section>
+
+        <section class="card inv-message-card" aria-labelledby="inv-msg-heading">
+          <span class="inv-kicker" id="inv-msg-heading">
+            <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
+            <span>Message</span>
+          </span>
+          <p class="inv-message-text">${state.message}</p>
+        </section>
+
+        <div class="inv-note-box" role="note">
+          ${summary.note}
+        </div>
+
+        ${actionsHtml}
+      `;
+    }
+
+    function renderPlayers() {
+      const summary = summarizeStatus();
+      const isHost = state.roleMode === 'host';
+      const isMobile = isMobileSurface();
+
+      const playersHtml = state.players.map((p) => {
+        const avatarCls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
+        const dotCls = p.status === 'accepted' ? 'inv-status-dot--accepted' : p.status === 'declined' ? 'inv-status-dot--declined' : 'inv-status-dot--pending';
+        const statusLabel = p.status === 'accepted' ? 'Accepted' : p.status === 'declined' ? 'Declined' : 'Pending';
+        const skillCls = p.skill === 'advanced' ? 'inv-skill-pill inv-skill-pill--sand' : 'inv-skill-pill';
+        const canManage = isHost && !p.isHost;
+
+        const webBtnsHtml = (canManage && !isMobile) ? `
+          <div class="inv-web-actions" role="group" aria-label="Manage ${p.name}">
+            <button type="button" class="inv-web-btn inv-web-btn--guest" data-replace-guest="${p.id}">
+              <span class="ui-icon" data-lucide="user-round-plus" aria-hidden="true"></span>
+              <span>Replace as guest</span>
+            </button>
+            <button type="button" class="inv-web-btn inv-web-btn--friend" data-replace-friend="${p.id}">
+              <span class="ui-icon" data-lucide="arrow-left-right" aria-hidden="true"></span>
+              <span>Replace with friend</span>
+            </button>
+            <button type="button" class="inv-web-btn inv-web-btn--remove" data-remove-player="${p.id}">
+              <span class="ui-icon" data-lucide="user-minus" aria-hidden="true"></span>
+              <span>Remove</span>
+            </button>
+          </div>
+        ` : '';
+
+        const rowMarkup = `
+          <div class="inv-player-row">
+            <span class="inv-avatar-wrap">
+              <a href="${p.href}" class="${avatarCls}" aria-label="Open ${p.name}'s profile">${p.initials}</a>
+              <span class="inv-status-dot ${dotCls}" title="${statusLabel}" aria-hidden="true"></span>
+            </span>
+            <div>
+              <div class="inv-player-name">
+                <a href="${p.href}" class="user-link">${p.name}</a>
+                <span style="color:var(--text-muted);">&middot;</span>
+                <span style="color:var(--mint);font-size:0.8125rem;">${p.roleLabel}</span>
+              </div>
+              <div class="inv-player-meta">
+                <span>${statusLabel}</span>
+                <span>&middot;</span>
+                <span class="${skillCls}">${p.skill}</span>
+              </div>
+            </div>
+            <span class="ui-icon" data-lucide="${p.status === 'accepted' ? 'circle-check' : p.status === 'declined' ? 'x' : 'clock'}" aria-hidden="true" style="--icon-size:18px;color:${p.status === 'accepted' ? 'var(--mint)' : 'var(--warm-sand)'};"></span>
+            ${webBtnsHtml}
+          </div>
+        `;
+
+        if (!canManage || !isMobile) {
+          return rowMarkup;
+        }
+
+        return `
+          <div class="inv-swipe-row" data-player-row="${p.id}">
+            <div class="inv-swipe-actions" aria-hidden="true">
+              <button type="button" class="inv-swipe-btn inv-swipe-btn--guest" data-replace-guest="${p.id}" aria-label="Replace ${p.name} as guest">
+                <span class="ui-icon" data-lucide="user-round-plus" aria-hidden="true"></span>
+                <span>Replace as guest</span>
+              </button>
+              <button type="button" class="inv-swipe-btn inv-swipe-btn--friend" data-replace-friend="${p.id}" aria-label="Replace ${p.name} with friend">
+                <span class="ui-icon" data-lucide="arrow-left-right" aria-hidden="true"></span>
+                <span>Replace with friend</span>
+              </button>
+              <button type="button" class="inv-swipe-btn inv-swipe-btn--remove" data-remove-player="${p.id}" aria-label="Remove ${p.name}">
+                <span class="ui-icon" data-lucide="user-minus" aria-hidden="true"></span>
+                <span>Remove</span>
+              </button>
+            </div>
+            ${rowMarkup}
+          </div>
+        `;
+      }).join('');
+
+      const guestHtml = state.guests ? `
+        <div class="inv-player-row inv-player-row--guest">
+          <span class="inv-avatar-wrap">
+            <span class="avatar" aria-hidden="true" style="background:rgba(247,250,249,0.12);color:var(--off-white);">
+              <span class="ui-icon" data-lucide="users" aria-hidden="true" style="--icon-size:18px;"></span>
+            </span>
+          </span>
+          <div>
+            <div class="inv-player-name">${state.guests} Guest${state.guests > 1 ? 's' : ''}</div>
+            <div class="inv-player-meta">Included on court</div>
+          </div>
+          ${isHost ? `<button type="button" class="inv-web-btn inv-web-btn--remove" id="btn-remove-guest" aria-label="Remove 1 guest">-1</button>` : '<span></span>'}
+        </div>
+      ` : '';
+
+      const subbarHtml = isHost
+        ? `
+          <div class="inv-players-subbar">
+            ${isMobile
+              ? `<button type="button" class="cal-swipe-hint" id="btn-inv-swipe-demo">&larr; Swipe player row for options</button>`
+              : `<span style="font-size:0.75rem;color:var(--text-muted);">Manage invited players with row actions below.</span>`}
+            <button type="button" class="link-action" id="btn-switch-recipient" style="min-height:28px;font-size:0.75rem;">Recipient view</button>
+          </div>
+        `
+        : `
+          <div class="inv-players-subbar">
+            <span style="font-size:0.75rem;color:var(--text-muted);">Need to swap or remove a player?</span>
+            <button type="button" class="link-action" id="btn-switch-host" style="min-height:28px;font-size:0.75rem;">Switch to Host view &rarr;</button>
+          </div>
+        `;
+
+      sideCol.innerHTML = `
+        <section class="card inv-players-card" aria-labelledby="inv-players-heading">
+          <div class="inv-players-head">
+            <h2 class="inv-players-title" id="inv-players-heading">Players</h2>
+            <span class="chip chip--mint tabular">${summary.acceptedCount} / ${summary.totalRegistered} accepted</span>
+          </div>
+          ${subbarHtml}
+          ${playersHtml}
+          ${guestHtml}
+        </section>
+      `;
+    }
+
+    function renderFriendPicker() {
+      const target = state.players.find((p) => p.id === replaceTargetId);
+      replaceModalTitle.textContent = target ? `Replace ${target.name} with friend` : 'Replace player with friend';
+      const query = replaceSearchInput.value.trim().toLowerCase();
+      const activeNames = new Set(state.players.map((p) => p.name.toLowerCase()));
+      const candidates = FRIEND_POOL.filter((f) => {
+        if (activeNames.has(f.name.toLowerCase())) return false;
+        return !query || f.name.toLowerCase().startsWith(query);
+      });
+
+      if (!candidates.length) {
+        replaceFriendList.innerHTML = `<p class="field-hint" style="text-align:center;margin:8px 0;">No matching available friends.</p>`;
+        return;
+      }
+
+      replaceFriendList.innerHTML = candidates.map((f) => {
+        const avatarCls = f.tone === 'sand' ? 'avatar avatar--sand' : f.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+        const skillCls = f.skill === 'advanced' ? 'inv-skill-pill inv-skill-pill--sand' : 'inv-skill-pill';
+        return `
+          <button type="button" class="inv-friend-pick" data-pick-friend="${f.id}">
+            <span class="${avatarCls}" style="margin-left:0;width:36px;height:36px;font-size:0.75rem;">${f.initials}</span>
+            <span>
+              <strong style="display:block;font-size:0.90625rem;">${f.name}</strong>
+              <span class="${skillCls}" style="margin-top:3px;">${f.skill}</span>
+            </span>
+            <span class="chip chip--mint">Select</span>
+          </button>
+        `;
+      }).join('');
+
+      replaceFriendList.querySelectorAll('[data-pick-friend]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const picked = FRIEND_POOL.find((f) => f.id === btn.dataset.pickFriend);
+          const idx = state.players.findIndex((p) => p.id === replaceTargetId);
+          if (picked && idx !== -1) {
+            const prevName = state.players[idx].name;
+            state.players[idx] = {
+              id: picked.id,
+              name: picked.name,
+              roleLabel: 'Friend',
+              isHost: false,
+              initials: picked.initials,
+              tone: picked.tone,
+              status: 'pending',
+              skill: picked.skill,
+              href: picked.href
+            };
+            replaceModal.close();
+            renderAll();
+            setToast(`Replaced ${prevName} with ${picked.name} (Pending).`);
+          }
+        });
+      });
+    }
+
+    function bindSwipeGestures() {
+      const rows = [...sideCol.querySelectorAll('.inv-swipe-row')];
+      rows.forEach((row) => {
+        const card = row.querySelector('.inv-player-row');
+        const tray = row.querySelector('.inv-swipe-actions');
+        let startX = 0;
+        let startY = 0;
+        let dragging = false;
+        let suppressClick = false;
+        let currentOffset = 0;
+        const maxSwipe = ctlViewport.value === 'mobile-320' || window.innerWidth <= 355 ? 196 : 224;
+
+        card.addEventListener('pointerdown', (e) => {
+          if (e.button > 0) return;
+          startX = e.clientX;
+          startY = e.clientY;
+          dragging = false;
+          suppressClick = false;
+          currentOffset = row.classList.contains('is-swiped') ? -maxSwipe : 0;
+        });
+
+        card.addEventListener('pointermove', (e) => {
+          if (startX === 0 && startY === 0) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          if (!dragging) {
+            if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+              dragging = true;
+              suppressClick = true;
+              row.classList.add('is-dragging');
+              rows.forEach((other) => {
+                if (other !== row) other.classList.remove('is-swiped');
+              });
+              try { card.setPointerCapture(e.pointerId); } catch (_) {}
+            } else {
+              return;
+            }
+          }
+          const next = Math.max(-maxSwipe - 12, Math.min(0, currentOffset + dx));
+          card.style.transform = `translateX(${next}px)`;
+        });
+
+        const endDrag = (e) => {
+          if (dragging) {
+            const dx = e.clientX - startX;
+            const finalPos = Math.max(-maxSwipe - 12, Math.min(0, currentOffset + dx));
+            row.classList.remove('is-dragging');
+            card.style.transform = '';
+            const open = finalPos < -maxSwipe * 0.32;
+            row.classList.toggle('is-swiped', open);
+            if (tray) tray.setAttribute('aria-hidden', String(!open));
+            dragging = false;
+          }
+          startX = 0;
+          startY = 0;
+        };
+
+        card.addEventListener('pointerup', endDrag);
+        card.addEventListener('pointercancel', endDrag);
+        card.addEventListener('click', (e) => {
+          if (suppressClick) {
+            e.preventDefault();
+            e.stopPropagation();
+            suppressClick = false;
+          } else if (row.classList.contains('is-swiped')) {
+            e.preventDefault();
+            row.classList.remove('is-swiped');
+            if (tray) tray.setAttribute('aria-hidden', 'true');
+          }
+        }, true);
+      });
+    }
+
+    function bindEvents() {
+      const btnAccept = document.getElementById('btn-accept');
+      const btnDecline = document.getElementById('btn-decline');
+      const btnReset = document.getElementById('btn-reset-invite');
+      const btnRemind = document.getElementById('btn-remind-pending');
+      const btnCancel = document.getElementById('btn-cancel-invite');
+      const btnRemoveGuest = document.getElementById('btn-remove-guest');
+      const btnSwipeDemo = document.getElementById('btn-inv-swipe-demo');
+      const btnSwitchHost = document.getElementById('btn-switch-host');
+      const btnSwitchRecipient = document.getElementById('btn-switch-recipient');
+
+      if (btnAccept) {
+        btnAccept.addEventListener('click', () => {
+          const you = state.players.find((p) => p.id === 'you');
+          if (you) you.status = 'accepted';
+          renderAll();
+          setToast('Invite accepted! Matching is ready — you can now open View Training.');
+        });
+      }
+
+      if (btnDecline) {
+        btnDecline.addEventListener('click', () => {
+          const you = state.players.find((p) => p.id === 'you');
+          if (you) you.status = 'declined';
+          renderAll();
+          setToast('Invite declined.');
+        });
+      }
+
+      if (btnReset) {
+        btnReset.addEventListener('click', () => {
+          state = clonePreset('recipient-pending');
+          ctlInviteMode.value = 'recipient-pending';
+          renderAll();
+          setToast('Invite reset to Pending state.');
+        });
+      }
+
+      if (btnRemind) {
+        btnRemind.addEventListener('click', () => {
+          const pendingNames = state.players.filter((p) => p.status === 'pending').map((p) => p.name).join(', ');
+          setToast(`Reminder ping sent to ${pendingNames || 'pending players'}.`);
+        });
+      }
+
+      if (btnCancel) {
+        btnCancel.addEventListener('click', () => {
+          setToast('Preview action: Cancel group invite.');
+        });
+      }
+
+      if (btnRemoveGuest) {
+        btnRemoveGuest.addEventListener('click', () => {
+          if (state.guests > 0) {
+            state.guests -= 1;
+            renderAll();
+            setToast('Removed 1 guest slot.');
+          }
+        });
+      }
+
+      if (btnSwipeDemo) {
+        btnSwipeDemo.addEventListener('click', () => {
+          const rows = [...sideCol.querySelectorAll('.inv-swipe-row')];
+          if (!rows.length) return;
+          const anyOpen = rows.some((r) => r.classList.contains('is-swiped'));
+          rows.forEach((r) => {
+            r.classList.remove('is-swiped');
+            const tr = r.querySelector('.inv-swipe-actions');
+            if (tr) tr.setAttribute('aria-hidden', 'true');
+          });
+          if (!anyOpen) {
+            rows[0].classList.add('is-swiped');
+            const tr = rows[0].querySelector('.inv-swipe-actions');
+            if (tr) tr.setAttribute('aria-hidden', 'false');
+          }
+        });
+      }
+
+      if (btnSwitchHost) {
+        btnSwitchHost.addEventListener('click', () => {
+          ctlInviteMode.value = 'host-view';
+          state = clonePreset('host-view');
+          renderAll();
+          setToast(isMobileSurface() ? 'Host view active — swipe a player row left for options.' : 'Host view active — use row buttons to replace or remove players.');
+        });
+      }
+
+      if (btnSwitchRecipient) {
+        btnSwitchRecipient.addEventListener('click', () => {
+          ctlInviteMode.value = 'recipient-pending';
+          state = clonePreset('recipient-pending');
+          renderAll();
+          setToast('Switched to Recipient Pending view.');
+        });
+      }
+
+      sideCol.querySelectorAll('[data-replace-guest]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.replaceGuest;
+          const victim = state.players.find((p) => p.id === id);
+          if (!victim) return;
+          state.players = state.players.filter((p) => p.id !== id);
+          state.guests += 1;
+          renderAll();
+          setToast(`Replaced ${victim.name} as a guest slot.`);
+        });
+      });
+
+      sideCol.querySelectorAll('[data-replace-friend]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          replaceTargetId = btn.dataset.replaceFriend;
+          replaceSearchInput.value = '';
+          renderFriendPicker();
+          if (replaceModal && replaceModal.showModal) replaceModal.showModal();
+        });
+      });
+
+      sideCol.querySelectorAll('[data-remove-player]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.removePlayer;
+          const victim = state.players.find((p) => p.id === id);
+          if (!victim) return;
+          state.players = state.players.filter((p) => p.id !== id);
+          renderAll();
+          setToast(`Removed ${victim.name} from this training invite.`);
+        });
+      });
+
+      if (isMobileSurface() && state.roleMode === 'host') {
+        bindSwipeGestures();
+      }
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderMain();
+      renderPlayers();
+      applyIcons();
+      bindEvents();
+      syncPreviewHarness();
+    }
+
+    function navigateBack() {
+      const from = params.get('from');
+      if (from === 'notifications') {
+        location.href = './notifications.html?tab=invitations';
+      } else {
+        location.href = './home.html';
+      }
+    }
+
+    document.getElementById('inv-back-mobile').addEventListener('click', navigateBack);
+    document.getElementById('inv-back-web').addEventListener('click', navigateBack);
+    document.getElementById('close-replace-modal').addEventListener('click', () => replaceModal.close());
+    replaceModal.addEventListener('click', (e) => {
+      if (e.target === replaceModal) replaceModal.close();
+    });
+    replaceSearchInput.addEventListener('input', renderFriendPicker);
+
+    ctlViewport.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated \u2014 synthetic fixtures only, no live backend calls.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      renderAll();
+      setToast('Preview updated \u2014 switched Surface / Role and synced Viewport.');
+    });
+    ctlInviteMode.addEventListener('change', () => {
+      state = clonePreset(ctlInviteMode.value);
+      renderAll();
+      setToast('Invite state preset switched.');
+    });
+    ctlShuttle.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated \u2014 shuttlecock overlay toggled without shifting layout.');
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncRoleViewport(true);
+    renderAll();
+  </script>
+</body>
+</html>

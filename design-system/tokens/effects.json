@@ -1,9 +1,9 @@
 {
   "$schema": "./schema.json",
   "meta": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "Smashi UI Design System",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-20"
   },
   "glass": {
     "blur": {
@@ -11,9 +11,10 @@
       "description": "Frosted glass blur - subtle premium effect"
     },
     "background": {
-      "light": "rgba(255, 255, 255, 0.7)",
-      "dark": "rgba(21, 28, 36, 0.7)",
-      "description": "Semi-transparent glass background"
+      "card": "rgba(6, 107, 110, 0.30)",
+      "elevated": "rgba(6, 107, 110, 0.42)",
+      "dock": "rgba(12, 39, 71, 0.88)",
+      "description": "Fixed Smashi Dark frosted glass surfaces derived from Deep Teal and Navy"
     },
     "note": "Use glass selectively with readable contrast. Respect reduced-motion preferences."
   },

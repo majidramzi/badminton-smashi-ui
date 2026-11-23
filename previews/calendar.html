@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Calendar — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=20">
+  <link rel="stylesheet" href="./app-shell.css?v=30">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -87,7 +87,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -200,7 +200,7 @@
             <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
             <span>Calendar</span>
           </a>
-          <a href="#profile" class="dock-item" data-action="Profile tab (upcoming in sequence)">
+          <a href="./profile.html" class="dock-item">
             <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
             <span>Profile</span>
           </a>
@@ -281,8 +281,19 @@
         <textarea class="dark-textarea" id="evt-notes" placeholder="Optional notes"></textarea>
       </div>
 
-      <button type="submit" class="btn-pill-mint" style="justify-content:center; min-height:48px;">Add to calendar</button>
+      <button type="submit" class="btn-pill-mint" id="btn-save-event" style="justify-content:center; min-height:48px;">Add to calendar</button>
     </form>
+  </dialog>
+
+  <!-- Event Detail Modal Dialog (for Training note, Club, Match, Reminder) -->
+  <dialog class="smashi-dialog" id="event-detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="detail-dialog-title">Event details</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-detail-dialog" aria-label="Close event details">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body" id="event-detail-body"></div>
   </dialog>
 
   <script>
@@ -328,9 +339,9 @@
         court: 'Court 4',
         group: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'MY', name: 'Maya', href: '#user/maya', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'MY', name: 'Maya', href: './profile.html?user=maya&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -353,8 +364,8 @@
         court: 'Court 1',
         group: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -379,8 +390,8 @@
         upcoming: true,
         designAction: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' }
         ]
       },
       {
@@ -403,9 +414,9 @@
         group: true,
         upcoming: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -420,8 +431,8 @@
         group: true,
         designAction: true,
         participants: [
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' }
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' }
         ]
       },
       {
@@ -435,9 +446,9 @@
         group: true,
         designAction: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -451,8 +462,8 @@
         group: true,
         upcoming: true,
         participants: [
-          { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-          { initials: 'SM', name: 'Sam', href: '#user/sam', tone: 'teal' }
+          { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+          { initials: 'SM', name: 'Sam', href: './profile.html?user=sam&from=calendar', tone: 'teal' }
         ]
       },
       {
@@ -491,6 +502,10 @@
     const toast = document.getElementById('preview-toast');
 
     const dialog = document.getElementById('add-event-dialog');
+    const addDialogTitle = document.getElementById('add-dialog-title');
+    const saveEventBtn = document.getElementById('btn-save-event');
+    const detailDialog = document.getElementById('event-detail-dialog');
+    const detailBody = document.getElementById('event-detail-body');
     const form = document.getElementById('add-event-form');
     const typeHint = document.getElementById('type-hint');
     const evtTitle = document.getElementById('evt-title');
@@ -504,13 +519,14 @@
     let draftType = 'training-note';
     let draftMinutes = 60;
     let draftGroup = 'solo';
+    let editingEventId = null;
 
     function setToast(msg) {
       toast.textContent = msg;
     }
 
     function applyIcons() {
-      const v = '20';
+      const v = '30';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
@@ -659,12 +675,12 @@
 
       const avatars = evt.participants.map((p) => {
         const cls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
-        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>`;
+        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile">${p.initials}</a>`;
       }).join('');
 
       const links = evt.participants.map((p, idx) => {
         const sep = idx === 0 ? '' : idx === evt.participants.length - 1 ? ' &amp; ' : ', ';
-        return `${sep}<a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>`;
+        return `${sep}<a href="${p.href}" class="user-link">${p.name}</a>`;
       }).join('');
 
       const guestText = evt.guests ? ` (+${evt.guests} guest${evt.guests > 1 ? 's' : ''})` : '';
@@ -780,13 +796,20 @@
         const noteHtml = evt.note ? `<p class="cal-event-note">${evt.note}</p>` : '';
         const participantsHtml = buildParticipantsRow(evt);
 
+        const coverHref = evt.kind === 'session'
+          ? `./view-training.html?session=${evt.status === 'Completed' ? 'compact' : 'upcoming'}&from=calendar`
+          : `#event/${evt.id}`;
+        const coverAttr = evt.kind === 'session'
+          ? ''
+          : ` data-open-detail="${evt.id}"`;
+
         const cardMarkup = `
           <article class="${cardClass}">
             <span class="${tileClass}" aria-hidden="true">${iconMarkup}</span>
             <div>
               <div class="cal-event-head">
                 <h3 class="cal-event-title">
-                  <a href="#event/${evt.id}" class="card-cover-link" data-action="Open event detail: ${evt.title} (${dateStr})">${evt.title}</a>
+                  <a href="${coverHref}" class="card-cover-link"${coverAttr}>${evt.title}</a>
                 </h3>
                 ${chips.join('')}
               </div>
@@ -849,10 +872,10 @@
         bindSwipeGestures();
       }
 
-      scheduleList.querySelectorAll('[data-action]').forEach((el) => {
+      scheduleList.querySelectorAll('[data-open-detail]').forEach((el) => {
         el.addEventListener('click', (e) => {
           e.preventDefault();
-          setToast(`Design preview only: ${el.dataset.action}.`);
+          openEventDetail(el.dataset.openDetail);
         });
       });
 
@@ -957,6 +980,13 @@
       }
     }
 
+    function isMobileDialogSurface() {
+      const vp = ctlViewport.value;
+      if (vp === 'mobile-390' || vp === 'mobile-320') return true;
+      if (vp === 'desktop-1280') return false;
+      return ctlRole.value === 'mobile' || window.innerWidth < 840;
+    }
+
     function syncPreviewHarness() {
       syncRoleViewport(false);
       const vp = ctlViewport.value;
@@ -974,6 +1004,10 @@
       const isAdmin = ctlRole.value === 'web-admin';
       desktopAdminLink.hidden = !isAdmin;
       mobileAdminLink.hidden = !isAdmin;
+
+      const compactDialog = isMobileDialogSurface();
+      dialog.classList.toggle('smashi-dialog--mobile', compactDialog);
+      detailDialog.classList.toggle('smashi-dialog--mobile', compactDialog);
 
       updateDesktopScale();
     }
@@ -996,14 +1030,179 @@
       durationSummary.textContent = `${evtTime.value || '18:15'} \u2013 ${endH}:${endM} \u2022 ${hrLabel}`;
     }
 
-    function openAddDialog() {
-      evtDate.value = selectedIso;
+    function syncDraftSelectors() {
+      document.querySelectorAll('#type-select .pill-option').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.type === draftType);
+      });
+      typeHint.textContent = TYPE_HINTS[draftType];
+      document.querySelectorAll('#duration-select .pill-option').forEach((b) => {
+        b.classList.toggle('is-active', Number(b.dataset.min) === draftMinutes);
+      });
+      document.querySelectorAll('#invite-select .pill-option').forEach((b) => {
+        b.classList.toggle('is-active', b.dataset.group === draftGroup);
+      });
       updateDurationSummary();
+    }
+
+    function openAddDialog() {
+      editingEventId = null;
+      addDialogTitle.textContent = 'Add event';
+      saveEventBtn.textContent = 'Add to calendar';
+      draftType = 'training-note';
+      draftMinutes = 60;
+      draftGroup = 'solo';
+      evtTitle.value = TYPE_TITLES[draftType];
+      evtDate.value = selectedIso;
+      evtTime.value = '18:15';
+      evtLocation.value = '';
+      evtCourt.value = '';
+      evtNotes.value = '';
+      syncDraftSelectors();
       dialog.showModal();
+    }
+
+    function openEditDialog(evt) {
+      editingEventId = evt.id;
+      addDialogTitle.textContent = 'Edit event';
+      saveEventBtn.textContent = 'Save changes';
+      draftType = evt.kind === 'session' ? 'training-note' : evt.kind;
+      const timeMatch = (evt.time || '').match(/^(\d{2}:\d{2})(?:\s*[–-]\s*(\d{2}:\d{2}))?/);
+      const startTime = timeMatch ? timeMatch[1] : '18:15';
+      if (timeMatch && timeMatch[2]) {
+        const [sh, sm] = timeMatch[1].split(':').map(Number);
+        const [eh, em] = timeMatch[2].split(':').map(Number);
+        const diff = ((eh * 60 + em) - (sh * 60 + sm) + 1440) % 1440;
+        draftMinutes = [30, 60, 90, 120].includes(diff) ? diff : 60;
+      } else {
+        draftMinutes = 60;
+      }
+      draftGroup = evt.group ? 'group' : 'solo';
+      evtTitle.value = evt.title;
+      evtDate.value = evt.date;
+      evtTime.value = startTime;
+      const parts = (evt.court || '').split('•').map((s) => s.trim()).filter(Boolean);
+      if (parts.length >= 2) {
+        evtLocation.value = parts[0];
+        evtCourt.value = parts.slice(1).join(' • ');
+      } else if (parts.length === 1 && /court|hall/i.test(parts[0])) {
+        evtLocation.value = '';
+        evtCourt.value = parts[0];
+      } else {
+        evtLocation.value = parts[0] || '';
+        evtCourt.value = '';
+      }
+      evtNotes.value = evt.note || '';
+      syncDraftSelectors();
+      dialog.showModal();
+    }
+
+    function openEventDetail(evtId) {
+      const evt = events.find((e) => e.id === evtId);
+      if (!evt) return;
+      const ic = iconForEvent(evt);
+      const iconMarkup = ic.type === 'custom'
+        ? `<span class="ui-icon" data-custom-icon="${ic.name}" aria-hidden="true"></span>`
+        : `<span class="ui-icon" data-lucide="${ic.name}" aria-hidden="true"></span>`;
+      const tileClass = ic.sand ? 'cal-event-tile cal-event-tile--sand' : 'cal-event-tile';
+      const isMobile = ctlRole.value === 'mobile';
+      const chips = [
+        `<span class="chip ${evt.kind === 'match' ? 'chip--sand' : 'chip--mint'}">${kindLabel(evt.kind)}</span>`
+      ];
+      if (evt.upcoming) {
+        chips.push('<span class="chip chip--mint">Upcoming</span>');
+      }
+      if (evt.group) {
+        chips.push('<span class="chip chip--mint">GROUP</span>');
+      }
+
+      const participantsBlock = evt.participants && evt.participants.length
+        ? `<div class="cal-detail-participants">
+             <span class="field-label" style="margin:0;">Participants</span>
+             ${buildParticipantsRow(evt)}
+           </div>`
+        : '';
+
+      const noteBlock = evt.note
+        ? `<div class="cal-detail-note"><strong>Notes</strong>${evt.note}</div>`
+        : '';
+
+      const designBtnHtml = isMobile && evt.kind !== 'reminder'
+        ? `<button type="button" class="cal-detail-btn-design" id="detail-btn-design">
+             <span class="ui-icon" data-lucide="layers" aria-hidden="true"></span>
+             <span>Design training from this</span>
+           </button>`
+        : '';
+
+      detailBody.innerHTML = `
+        <div class="cal-detail-top">
+          <span class="${tileClass}" aria-hidden="true">${iconMarkup}</span>
+          <div class="cal-detail-heading">
+            <h3 class="cal-detail-title">${evt.title}</h3>
+            <div class="cal-detail-chips">${chips.join('')}</div>
+          </div>
+        </div>
+
+        <div class="cal-detail-meta tabular">
+          <div class="cal-detail-meta__row">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>${formatLongDate(evt.date)}</span>
+          </div>
+          <div class="cal-detail-meta__row">
+            <span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>
+            <span>${evt.time}</span>
+          </div>
+          ${evt.court ? `
+            <div class="cal-detail-meta__row">
+              <span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>
+              <span>${evt.court}</span>
+            </div>
+          ` : ''}
+        </div>
+
+        ${participantsBlock}
+        ${noteBlock}
+
+        <div class="cal-detail-actions">
+          <button type="button" class="btn-pill-ghost" id="detail-btn-edit" style="justify-content:center;min-height:44px;">
+            <span class="ui-icon" data-lucide="pencil" aria-hidden="true"></span>
+            <span>Edit</span>
+          </button>
+          <button type="button" class="cal-detail-btn-delete" id="detail-btn-delete">
+            <span class="ui-icon" data-lucide="trash-2" aria-hidden="true"></span>
+            <span>Delete</span>
+          </button>
+          ${designBtnHtml}
+        </div>
+      `;
+
+      applyIcons();
+
+      document.getElementById('detail-btn-edit').addEventListener('click', () => {
+        detailDialog.close();
+        openEditDialog(evt);
+      });
+      document.getElementById('detail-btn-delete').addEventListener('click', () => {
+        events = events.filter((e) => e.id !== evt.id);
+        detailDialog.close();
+        renderAll();
+        setToast(`Deleted "${evt.title}" from calendar (preview state only).`);
+      });
+      const detailDesignBtn = document.getElementById('detail-btn-design');
+      if (detailDesignBtn) {
+        detailDesignBtn.addEventListener('click', () => {
+          detailDialog.close();
+          location.href = `./design-training.html?date=${encodeURIComponent(evt.date)}`;
+        });
+      }
+
+      detailDialog.showModal();
     }
 
     document.getElementById('btn-add-event').addEventListener('click', openAddDialog);
     document.getElementById('close-add-dialog').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    document.getElementById('close-detail-dialog').addEventListener('click', () => detailDialog.close());
+    detailDialog.addEventListener('click', (e) => { if (e.target === detailDialog) detailDialog.close(); });
 
     document.getElementById('btn-prev-month').addEventListener('click', () => {
       viewMonth--;
@@ -1095,6 +1294,41 @@
       const endStr = `${String(Math.floor(endTotal / 60)).padStart(2, '0')}:${String(endTotal % 60).padStart(2, '0')}`;
       const courtParts = [evtLocation.value.trim(), evtCourt.value.trim()].filter(Boolean).join(' • ');
 
+      if (editingEventId) {
+        const idx = events.findIndex((ev) => ev.id === editingEventId);
+        if (idx !== -1) {
+          const prev = events[idx];
+          events[idx] = {
+            ...prev,
+            date: dateVal,
+            kind: draftType,
+            title: evtTitle.value.trim() || TYPE_TITLES[draftType],
+            time: draftType === 'reminder' ? start : `${start} – ${endStr}`,
+            court: courtParts || undefined,
+            note: evtNotes.value.trim() || undefined,
+            group: draftGroup === 'group',
+            guests: draftGroup === 'group' ? 1 : 0,
+            upcoming: dateVal >= TODAY_ISO,
+            participants: draftGroup === 'group'
+              ? (prev.participants && prev.participants.length ? prev.participants : [
+                  { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+                  { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' }
+                ])
+              : []
+          };
+          selectedIso = dateVal;
+          const dt = parseIso(dateVal);
+          viewYear = dt.getFullYear();
+          viewMonth = dt.getMonth();
+          editingEventId = null;
+          dialog.close();
+          evtNotes.value = '';
+          renderAll();
+          setToast(`Updated "${events[idx].title}" on ${formatLongDate(dateVal)} (preview state only).`);
+          return;
+        }
+      }
+
       const newEvt = {
         id: `evt-custom-${Date.now()}`,
         date: dateVal,
@@ -1108,8 +1342,8 @@
         upcoming: dateVal >= TODAY_ISO,
         participants: draftGroup === 'group'
           ? [
-              { initials: 'AR', name: 'You', href: '#profile', tone: 'mint' },
-              { initials: 'AL', name: 'Alex', href: '#user/alex', tone: 'sand' }
+              { initials: 'AR', name: 'You', href: './profile.html', tone: 'mint' },
+              { initials: 'AL', name: 'Alex', href: './profile.html?user=alex&from=calendar', tone: 'sand' }
             ]
           : []
       };
@@ -1120,6 +1354,7 @@
       viewYear = dt.getFullYear();
       viewMonth = dt.getMonth();
       if (ctlState.value !== 'populated') ctlState.value = 'populated';
+      editingEventId = null;
       dialog.close();
       evtNotes.value = '';
       renderAll();
