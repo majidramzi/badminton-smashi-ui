@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=20">
+  <link rel="stylesheet" href="./app-shell.css?v=21">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -168,7 +168,7 @@
                   <span>Upcoming Training</span>
                 </div>
                 <div class="upcoming-title">
-                  <a href="#upcoming-training" class="card-cover-link" id="upcoming-title-link" data-action="Upcoming Training: Techniques & Net Play">Techniques &amp; Net Play</a>
+                  <a href="./view-training.html?source=generated&from=home" class="card-cover-link" id="upcoming-title-link">Techniques &amp; Net Play</a>
                 </div>
                 <div class="meta-inline tabular">
                   <span class="meta-item"><span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>Today</span>
@@ -248,7 +248,7 @@
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#session/backhand-clear" class="card-cover-link" data-action="View training: Backhand Clear Drive Net Sequence">Backhand Clear Drive Net Sequence</a>
+                            <a href="./view-training.html?session=compact&from=home" class="card-cover-link">Backhand Clear Drive Net Sequence</a>
                           </div>
                           <div class="chip-row">
                             <span class="chip chip--mint">Completed</span>
@@ -279,7 +279,7 @@
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#session/smash-drop" class="card-cover-link" data-action="View training: Smash & Drop vs All Shots">Smash &amp; Drop vs All Shots</a>
+                            <a href="./view-training.html?from=home" class="card-cover-link">Smash &amp; Drop vs All Shots</a>
                           </div>
                           <div class="chip-row">
                             <span class="chip chip--mint">Completed</span>
@@ -309,7 +309,7 @@
                         </span>
                         <div>
                           <div class="feed-title">
-                            <a href="#session/decision-making" class="card-cover-link" data-action="View training: Decision-Making Recovery Drill">Decision-Making Recovery Drill</a>
+                            <a href="./view-training.html?from=home" class="card-cover-link">Decision-Making Recovery Drill</a>
                           </div>
                           <div class="chip-row">
                             <span class="chip chip--mint">Completed</span>
@@ -471,7 +471,7 @@
 
   <script>
     function applyIcons() {
-      const v = '20';
+      const v = '21';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });

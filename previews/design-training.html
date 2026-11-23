@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Design a Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=20">
+  <link rel="stylesheet" href="./app-shell.css?v=21">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -314,7 +314,7 @@
     }
 
     function applyIcons() {
-      const v = '20';
+      const v = '21';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
@@ -1252,7 +1252,11 @@
               <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
               <span>Back to Review</span>
             </button>
-            <a href="./calendar.html" class="btn-pill-mint" style="text-decoration:none;">
+            <a href="./view-training.html?source=generated&from=design" class="btn-pill-mint" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span>View training</span>
+            </a>
+            <a href="./calendar.html" class="btn-pill-ghost" style="text-decoration:none;">
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Open Calendar</span>
             </a>

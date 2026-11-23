@@ -1,0 +1,1283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi View Training — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=21">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./calendar.html">Calendar</a>
+        <a class="preview-nav-link" href="./design-training.html">Design</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-session">Session</label>
+          <select id="ctl-session">
+            <option value="group-completed" selected>Completed &middot; Group (99m)</option>
+            <option value="planned-ready">Planned &middot; Ready to train</option>
+            <option value="compact-technique">Compact &middot; Collapsed view</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show" selected>Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell vt-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link is-active">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./design-training.html" class="link-action">Design training</a>
+          </div>
+        </header>
+
+        <!-- Mobile Subpage Header -->
+        <header class="vt-topbar" aria-label="View training header">
+          <button type="button" class="icon-btn icon-btn--back" id="vt-back-mobile" aria-label="Back to previous screen">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <h1 class="vt-page-title">View training</h1>
+          <a href="./calendar.html" class="icon-btn" aria-label="Open Calendar">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+          </a>
+        </header>
+
+        <!-- Desktop Web Subpage Header -->
+        <div class="vt-web-header">
+          <div class="vt-web-header__left">
+            <button type="button" class="btn-pill-ghost btn-pill-ghost--back" id="vt-back-web">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Back</span>
+            </button>
+            <div>
+              <h1 class="vt-web-header__title">View training</h1>
+              <p class="vt-web-header__sub">Session breakdown, court demo &amp; step-by-step slots, drill completion, and AI feedback.</p>
+            </div>
+          </div>
+          <a href="./calendar.html" class="btn-pill-ghost" style="text-decoration:none;">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>Open Calendar</span>
+          </a>
+        </div>
+
+        <div class="vt-layout">
+          <div class="vt-main" id="vt-main-col"></div>
+          <aside class="vt-sidebar" id="vt-side-col" aria-label="Completion and feedback"></aside>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Interactive View Training preview — Demo &amp; Step-by-step slots are replaced by app/web media.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Slot Modal for Demo / Step by step Expand -->
+  <dialog class="smashi-dialog" id="slot-modal" aria-labelledby="slot-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="slot-modal-title">Court Player Slot</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-slot-modal" aria-label="Close slot preview">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body" id="slot-modal-body"></div>
+  </dialog>
+
+  <script>
+    const ICON_VER = '21';
+
+    const COURT_DEMO_STEPS = [
+      { n: 1, who: 'P1', zone: 'A8', zoneName: 'Mid center', p1: [30, 50], p2: [76, 30], text: 'Feeder (P1) enters at A8 (Mid center).' },
+      { n: 2, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], text: 'Receiver (P2) enters at B5 (Back right).' },
+      { n: 3, who: 'P1', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], shuttle: [[30, 50], [86, 72]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B5 (Back right).' },
+      { n: 4, who: 'P2', zone: 'A2', zoneName: 'Front left', p1: [26, 46], p2: [86, 72], shuttle: [[86, 72], [41, 27]], text: 'Receiver (P2) at B5 (Back right) plays shot to A2 (Front left).' },
+      { n: 5, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [26, 46], p2: [69, 50], text: 'Receiver (P2) moves from B5 (Back right) to B8 (Mid center).' },
+      { n: 6, who: 'P1', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 28]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B6 (Back left).' },
+      { n: 7, who: 'P2', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [86, 28], text: 'Receiver (P2) moves from B8 (Mid center) to B6 (Back left).' },
+      { n: 8, who: 'P2', zone: 'A1', zoneName: 'Front right', p1: [28, 54], p2: [86, 28], shuttle: [[86, 28], [41, 73]], text: 'Receiver (P2) at B6 (Back left) plays shot to A1 (Front right).' },
+      { n: 9, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [28, 54], p2: [69, 50], text: 'Receiver (P2) moves from B6 (Back left) to B8 (Mid center).' },
+      { n: 10, who: 'P1', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 72]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B5 (Back right).' },
+      { n: 11, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], text: 'Receiver (P2) moves from B8 (Mid center) to B5 (Back right).' },
+      { n: 12, who: 'P2', zone: 'A1', zoneName: 'Front right', p1: [28, 54], p2: [86, 72], shuttle: [[86, 72], [41, 73]], text: 'Receiver (P2) at B5 (Back right) plays shot to A1 (Front right).' },
+      { n: 13, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [28, 54], p2: [69, 50], text: 'Receiver (P2) moves from B5 (Back right) to B8 (Mid center).' },
+      { n: 14, who: 'P1', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 28]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B6 (Back left).' },
+      { n: 15, who: 'P2', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [86, 28], text: 'Receiver (P2) moves from B8 (Mid center) to B6 (Back left).' },
+      { n: 16, who: 'P2', zone: 'A2', zoneName: 'Front left', p1: [26, 46], p2: [86, 28], shuttle: [[86, 28], [41, 27]], text: 'Receiver (P2) at B6 (Back left) plays shot to A2 (Front left).' },
+      { n: 17, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [26, 46], p2: [69, 50], text: 'Receiver (P2) moves from B6 (Back left) to B8 (Mid center).' },
+      { n: 18, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [84, 70], text: 'Receiver (P2) moves from B8 (Mid center) to B5 (Back right).' },
+      { n: 19, who: 'Loop', zone: 'A8', zoneName: 'Repeat cycle', p1: [30, 50], p2: [86, 72], text: 'Loop: after the last step, repeat the sequence from step 1.' }
+    ];
+
+    const PRESETS = {
+      'group-completed': {
+        status: 'completed',
+        kindLabel: 'GROUP',
+        isGroup: true,
+        hostedBy: { name: 'Alex', href: '#user/alex' },
+        title: 'Decision-Making Recovery Drill & Match Prep',
+        when: 'Wed, Nov 18 \u00b7 12:00 \u00b7 99 min (90 min planned)',
+        location: 'Esport \u00b7 Court 3',
+        shuttle: 'Single shuttle',
+        intensity: 'Moderate',
+        participantsLabel: 'You trained with',
+        participants: [
+          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' }
+        ],
+        guests: 1,
+        whyOpen: true,
+        whySummary: 'This session included 2 focused drills for match prep. Anything that doesn\u2019t fit cleanly stays for another day \u2014 quality over quantity.',
+        whyReasons: [
+          'Targeted around your recent too repetitive focus.',
+          'Your recent sessions suggest moderate intensity works well for you.',
+          'Targeted around your recent movement focus.',
+          'Shorter drill blocks have worked better for your completion.'
+        ],
+        phases: [
+          {
+            id: 'warmup',
+            label: 'WARM-UP \u00b7 12 MIN (10 MIN)',
+            open: true,
+            simple: {
+              title: 'Warm-up \u00b7 movement & activation',
+              dur: '12 min (10 min)',
+              players: '4 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Light footwork, dynamic mobility, and a few easy hits so your body was ready.'
+            }
+          },
+          {
+            id: 'game-practice',
+            label: 'GAME PRACTICE \u00b7 20 MIN (20 MIN)',
+            open: true,
+            drills: [
+              {
+                id: 'decision-making',
+                num: 1,
+                title: 'Decision-Making Recovery Drill',
+                plannedMin: 15,
+                actualMin: 15,
+                pct: 100,
+                players: '4 Players',
+                shuttle: 'Single Shuttle',
+                open: true,
+                activeTab: 'demo',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Improve tactical decision making under movement pressure. Player A feeds and changes location while Player B chooses the most effective tactical response.'
+              },
+              {
+                id: 'drops-footwork',
+                num: 2,
+                title: 'Drops and Footwork',
+                plannedMin: 5,
+                actualMin: 5,
+                pct: 100,
+                players: '4 Players',
+                shuttle: 'Single Shuttle',
+                open: true,
+                activeTab: 'step',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Link smooth rear-court straight drops with quick split-step recovery back to base.'
+              }
+            ]
+          },
+          {
+            id: 'free-match',
+            label: 'FREE MATCH \u00b7 0 MIN (50 MIN)',
+            open: true,
+            simple: {
+              title: 'Free match \u00b7 open play & review',
+              dur: '0 min (50 min)',
+              players: '4 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Played a free match, practiced game situations, and revisited the session\u2019s drills.'
+            }
+          },
+          {
+            id: 'cool-down',
+            label: 'COOL-DOWN \u00b7 0 MIN (10 MIN)',
+            open: true,
+            simple: {
+              title: 'Cool-down \u00b7 stretch & recover',
+              dur: '0 min (10 min)',
+              players: '4 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Easy movement and short stretches so you finished fresh for the next session.'
+            }
+          }
+        ],
+        feedback: [
+          {
+            id: 'q1',
+            question: 'I\u2019ve noticed shorter drill blocks seem to work better for you than long 12+ minute sets. Should I keep using shorter blocks?',
+            options: ['Yes', 'No'],
+            selected: 'Yes'
+          },
+          {
+            id: 'q2',
+            question: 'You\u2019ve done Decision-Making Recovery Drill a few times now. Should I keep including it in your sessions?',
+            options: ['Yes', 'Not now'],
+            selected: 'Yes'
+          },
+          {
+            id: 'q3',
+            question: 'How well did today\u2019s drills fit the level of your group?',
+            options: ['Too Easy', 'Balanced', 'Too Hard'],
+            selected: 'Too Easy'
+          },
+          {
+            id: 'q4',
+            question: 'Across your recent sessions, movement has come up as the main challenge. Should I adapt your next sessions around this?',
+            options: ['Yes, adapt', 'Keep current'],
+            selected: 'Yes, adapt'
+          }
+        ]
+      },
+      'planned-ready': {
+        status: 'planned',
+        kindLabel: 'GROUP',
+        isGroup: true,
+        hostedBy: { name: 'You', href: '#profile' },
+        title: 'Smashi Match Prep & Front-Court Pace',
+        when: 'Fri, Nov 20 \u00b7 18:30 \u00b7 90 min planned',
+        location: 'Tali Badminton Hall \u00b7 Court 4',
+        shuttle: 'Single & Multi shuttle',
+        intensity: 'Moderate',
+        participantsLabel: 'Training with',
+        participants: [
+          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+          { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' }
+        ],
+        guests: 0,
+        whyOpen: true,
+        whySummary: 'Generated from your Design a Training preferences to sharpen front-court interception before evening match play.',
+        whyReasons: [
+          'Balanced around Moderate intensity for 90 minutes.',
+          'Combines Single & Multi shuttle drills for 3 players on court.',
+          'Focuses on front-court drops and fast recovery footwork.'
+        ],
+        phases: [
+          {
+            id: 'warmup',
+            label: 'WARM-UP \u00b7 0 MIN (10 MIN)',
+            open: false,
+            simple: {
+              title: 'Warm-up \u00b7 dynamic ankle & shoulder prep',
+              dur: '0 min (10 min)',
+              players: '3 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Shadow net lunges, shoulder bands, and progressive clears to open up smoothly.'
+            }
+          },
+          {
+            id: 'game-practice',
+            label: 'GAME PRACTICE \u00b7 15 MIN (30 MIN)',
+            open: true,
+            drills: [
+              {
+                id: 'decision-making',
+                num: 1,
+                title: 'Decision-Making Recovery Drill',
+                plannedMin: 15,
+                actualMin: 15,
+                pct: 100,
+                players: '3 Players',
+                shuttle: 'Multi Shuttle',
+                open: true,
+                activeTab: 'demo',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Improve tactical decision making under movement pressure with multi-shuttle feeds to alternating corners.'
+              },
+              {
+                id: 'drops-footwork',
+                num: 2,
+                title: 'Drops and Footwork',
+                plannedMin: 15,
+                actualMin: 0,
+                pct: 0,
+                players: '3 Players',
+                shuttle: 'Single Shuttle',
+                open: true,
+                activeTab: 'step',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Play tight drops from back corners and recover to base ready for the net counter.'
+              }
+            ]
+          },
+          {
+            id: 'free-match',
+            label: 'FREE MATCH \u00b7 0 MIN (40 MIN)',
+            open: false,
+            simple: {
+              title: 'Half-court & full-court points',
+              dur: '0 min (40 min)',
+              players: '3 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Apply recovery habits directly into rotating 11-point match games.'
+            }
+          },
+          {
+            id: 'cool-down',
+            label: 'COOL-DOWN \u00b7 0 MIN (10 MIN)',
+            open: false,
+            simple: {
+              title: 'Cool-down \u00b7 stretch & breathe',
+              dur: '0 min (10 min)',
+              players: '3 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Hamstring, calf, and hip mobility stretches before leaving court.'
+            }
+          }
+        ],
+        feedback: [
+          {
+            id: 'q1',
+            question: 'How well did today\u2019s drills fit the level of your group?',
+            options: ['Too Easy', 'Balanced', 'Too Hard'],
+            selected: ''
+          },
+          {
+            id: 'q2',
+            question: 'Across your recent sessions, movement has come up as the main challenge. Should I adapt your next sessions around this?',
+            options: ['Yes, adapt', 'Keep current'],
+            selected: ''
+          }
+        ]
+      },
+      'compact-technique': {
+        status: 'completed',
+        kindLabel: 'GROUP',
+        isGroup: true,
+        hostedBy: null,
+        title: 'Straight Clear-Cross Drop Attack',
+        when: 'Thu, Nov 6 \u00b7 16:15 \u00b7 90 min',
+        location: 'Smashi Arena \u00b7 Court 2',
+        shuttle: 'Single shuttle',
+        intensity: 'Moderate',
+        participantsLabel: 'You trained with',
+        participants: [
+          { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' }
+        ],
+        guests: 0,
+        whyOpen: false,
+        whySummary: 'Compact technique block pairing deep straight clears with deceptive cross-court drops.',
+        whyReasons: [
+          'Builds consistency between rear-court clears and drops using the same swing prep.',
+          'Keeps recovery steps clean between corners.'
+        ],
+        phases: [
+          {
+            id: 'warmup',
+            label: 'WARM-UP \u00b7 10 MIN',
+            open: false,
+            simple: {
+              title: 'Warm-up \u00b7 mobility & clears',
+              dur: '10 min',
+              players: '2 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Easy clears and chasses to set rhythm.'
+            }
+          },
+          {
+            id: 'technique',
+            label: 'TECHNIQUE \u00b7 15 MIN',
+            open: false,
+            drills: [
+              {
+                id: 'clear-drop',
+                num: 1,
+                title: 'Straight Clear-Cross Drop Attack',
+                plannedMin: 15,
+                actualMin: 21,
+                pct: 100,
+                players: '2 Players',
+                shuttle: 'Single Shuttle',
+                open: true,
+                activeTab: 'step',
+                demoPlaying: false,
+                stepIndex: 0,
+                stepPlaying: false,
+                muted: false,
+                scriptExpanded: false,
+                desc: 'Alternate straight deep clears with tight cross drops from rear court under realistic rally pace.'
+              }
+            ]
+          },
+          {
+            id: 'cool-down',
+            label: 'COOL-DOWN \u00b7 10 MIN',
+            open: false,
+            simple: {
+              title: 'Cool-down \u00b7 stretch & recover',
+              dur: '10 min',
+              players: '2 Players',
+              shuttle: 'Single Shuttle',
+              desc: 'Slow walk and static lower-body stretches.'
+            }
+          }
+        ],
+        feedback: [
+          {
+            id: 'q3',
+            question: 'How well did today\u2019s drills fit the level of your group?',
+            options: ['Too Easy', 'Balanced', 'Too Hard'],
+            selected: 'Balanced'
+          },
+          {
+            id: 'q4',
+            question: 'Across your recent sessions, movement has come up as the main challenge. Should I adapt your next sessions around this?',
+            options: ['Yes, adapt', 'Keep current'],
+            selected: 'Yes, adapt'
+          }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    const sourceParam = params.get('source');
+    const sessionParam = params.get('session');
+
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlSession = document.getElementById('ctl-session');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mainCol = document.getElementById('vt-main-col');
+    const sideCol = document.getElementById('vt-side-col');
+    const toastEl = document.getElementById('preview-toast');
+    const slotModal = document.getElementById('slot-modal');
+    const slotModalTitle = document.getElementById('slot-modal-title');
+    const slotModalBody = document.getElementById('slot-modal-body');
+
+    let state = clonePreset(sourceParam === 'generated' ? 'planned-ready' : sessionParam === 'compact' ? 'compact-technique' : 'group-completed');
+    if (sourceParam === 'generated') {
+      ctlSession.value = 'planned-ready';
+    } else if (sessionParam === 'compact') {
+      ctlSession.value = 'compact-technique';
+    }
+
+    let playTimer = null;
+    let modalDrillId = null;
+
+    function clonePreset(key) {
+      return JSON.parse(JSON.stringify(PRESETS[key] || PRESETS['group-completed']));
+    }
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+      });
+      document.querySelectorAll('[data-custom-icon]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=${ICON_VER}")`);
+      });
+    }
+
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function stopTimers() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+    }
+
+    function findDrill(drillId) {
+      for (const ph of state.phases) {
+        if (ph.drills) {
+          const found = ph.drills.find((d) => d.id === drillId);
+          if (found) return found;
+        }
+      }
+      return null;
+    }
+
+    function allDrills() {
+      const list = [];
+      state.phases.forEach((ph) => {
+        if (ph.drills) ph.drills.forEach((d) => list.push(d));
+      });
+      return list;
+    }
+
+    function courtSvgMarkup(step, compact) {
+      const s = step || COURT_DEMO_STEPS[0];
+      const [p1x, p1y] = s.p1;
+      const [p2x, p2y] = s.p2;
+      const lineMarkup = s.shuttle
+        ? `<line x1="${s.shuttle[0][0] * 3.2}" y1="${s.shuttle[0][1] * 1.8}" x2="${s.shuttle[1][0] * 3.2}" y2="${s.shuttle[1][1] * 1.8}" stroke="#F3EAD7" stroke-width="2" stroke-dasharray="5 4" opacity="0.9" />
+           <circle cx="${s.shuttle[1][0] * 3.2}" cy="${s.shuttle[1][1] * 1.8}" r="4.2" fill="#F3EAD7" />`
+        : '';
+      return `
+        <svg class="vt-slot-bg-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect x="20" y="16" width="280" height="148" rx="4" fill="rgba(6, 107, 110, 0.34)" stroke="rgba(247, 250, 249, 0.56)" stroke-width="1.6" />
+          <line x1="20" y1="30" x2="300" y2="30" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="20" y1="150" x2="300" y2="150" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="40" y1="16" x2="40" y2="164" stroke="rgba(247, 250, 249, 0.32)" stroke-width="1" />
+          <line x1="280" y1="16" x2="280" y2="164" stroke="rgba(247, 250, 249, 0.32)" stroke-width="1" />
+          <line x1="120" y1="16" x2="120" y2="164" stroke="rgba(247, 250, 249, 0.42)" stroke-width="1.1" />
+          <line x1="200" y1="16" x2="200" y2="164" stroke="rgba(247, 250, 249, 0.42)" stroke-width="1.1" />
+          <line x1="20" y1="90" x2="120" y2="90" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="200" y1="90" x2="300" y2="90" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="160" y1="12" x2="160" y2="168" stroke="#8FE9D1" stroke-width="2" stroke-dasharray="4 3" />
+          ${compact ? '' : lineMarkup}
+        </svg>
+        ${compact ? '' : `
+          <span class="vt-court-marker vt-court-marker--p1" style="left:${p1x}%;top:${p1y}%;">P1</span>
+          <span class="vt-court-marker vt-court-marker--p2" style="left:${p2x}%;top:${p2y}%;">P2</span>
+        `}
+      `;
+    }
+
+    function renderParticipantsHtml() {
+      const avatars = state.participants.map((p) => {
+        const cls = p.tone === 'sand' ? 'avatar avatar--sand avatar-link' : p.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
+        return `<a href="${p.href}" class="${cls}" aria-label="Open ${p.name}'s profile" data-action="Open ${p.name}'s profile">${p.initials}</a>`;
+      }).join('');
+      const names = state.participants.map((p, idx) => {
+        const sep = idx === 0 ? '' : idx === state.participants.length - 1 ? ' &amp; ' : ', ';
+        return `${sep}<a href="${p.href}" class="user-link" data-action="Open ${p.name}'s profile">${p.name}</a>`;
+      }).join('');
+      const guest = state.guests ? ` (+${state.guests} guest${state.guests > 1 ? 's' : ''})` : '';
+      return `
+        <div class="feed-participants">
+          <span style="font-size:0.8125rem;font-weight:600;color:var(--text-secondary);">${state.participantsLabel}</span>
+          <span class="avatar-stack">${avatars}</span>
+          <span>${names}${guest}</span>
+        </div>
+      `;
+    }
+
+    function renderDrillHtml(drill) {
+      const step = COURT_DEMO_STEPS[drill.stepIndex] || COURT_DEMO_STEPS[0];
+      const isStep = drill.activeTab === 'step';
+      const p1Loc = step.who === 'P1' ? `${step.zone} (${step.zoneName})` : 'A8 (Mid center)';
+      const p2Loc = step.who === 'P2' ? `${step.zone} (${step.zoneName})` : 'B5 (Back right)';
+
+      const mediaHtml = !isStep ? `
+        <div class="vt-media-slot" aria-label="Drill demo video placeholder slot">
+          ${courtSvgMarkup(step, true)}
+          <span class="vt-slot-kicker">Demo video slot &middot; app / web media</span>
+          <button type="button" class="vt-slot-expand-btn" data-expand-slot="${drill.id}" aria-label="Expand demo slot">
+            <span class="ui-icon" data-lucide="maximize-2" aria-hidden="true"></span>
+          </button>
+          <div class="vt-demo-center">
+            <p class="vt-demo-overlay-title">${drill.title}</p>
+            <button type="button" class="vt-demo-play-btn" data-toggle-demo="${drill.id}" aria-label="${drill.demoPlaying ? 'Pause demo preview' : 'Play demo preview'}">
+              <span class="ui-icon" data-lucide="${drill.demoPlaying ? 'pause' : 'play'}" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="vt-demo-status-bar">
+            <span class="tabular">${drill.demoPlaying ? 'Playing slot preview' : 'Video slot ready'}</span>
+            <span class="vt-demo-bar-track" aria-hidden="true"><span class="vt-demo-bar-fill" style="width:${drill.demoPlaying ? '42%' : '12%'};"></span></span>
+            <span class="tabular">${drill.demoPlaying ? '0:19 / 0:45' : '0:45'}</span>
+          </div>
+        </div>
+      ` : `
+        <div class="vt-court-slot" aria-label="Interactive step-by-step court player slot">
+          ${courtSvgMarkup(step, false)}
+          <span class="vt-slot-kicker">Court player slot &middot; app / web renderer</span>
+          <button type="button" class="vt-slot-expand-btn" data-expand-slot="${drill.id}" aria-label="Expand court slot">
+            <span class="ui-icon" data-lucide="maximize-2" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vt-court-badges">
+          <span class="vt-court-badge tabular"><span class="vt-dot vt-dot--sand" aria-hidden="true"></span>P1 &middot; Feeder ${p1Loc}</span>
+          <span class="vt-court-badge tabular"><span class="vt-dot vt-dot--mint" aria-hidden="true"></span>P2 &middot; Receiver ${p2Loc}</span>
+        </div>
+        <div class="vt-player-panel">
+          <div class="vt-player-panel__top">
+            <span class="tabular">Step ${step.n} / ${COURT_DEMO_STEPS.length}</span>
+            <span class="vt-loop-tag">
+              <span class="ui-icon" data-lucide="repeat" aria-hidden="true"></span>
+              <span>loop on</span>
+            </span>
+          </div>
+          <div class="vt-player-btns">
+            <button type="button" class="vt-ctrl-btn" data-toggle-mute="${drill.id}" aria-label="${drill.muted ? 'Unmute step audio' : 'Mute step audio'}">
+              <span class="ui-icon" data-lucide="${drill.muted ? 'volume-x' : 'volume-2'}" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vt-ctrl-btn is-primary" data-play-all="${drill.id}">
+              <span class="ui-icon" data-lucide="${drill.stepPlaying ? 'pause' : 'play'}" aria-hidden="true"></span>
+              <span>${drill.stepPlaying ? 'Pause' : 'Play all'}</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-replay-step="${drill.id}">
+              <span class="ui-icon" data-lucide="rotate-ccw" aria-hidden="true"></span>
+              <span>Replay step</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-prev-step="${drill.id}" ${drill.stepIndex === 0 ? 'disabled' : ''}>
+              <span class="ui-icon" data-lucide="skip-back" aria-hidden="true"></span>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-next-step="${drill.id}">
+              <span>Next</span>
+              <span class="ui-icon" data-lucide="skip-forward" aria-hidden="true"></span>
+            </button>
+          </div>
+          <input type="range" class="vt-step-range" min="0" max="${COURT_DEMO_STEPS.length - 1}" value="${drill.stepIndex}" data-step-range="${drill.id}" aria-label="Step timeline slider">
+          <p class="vt-step-caption">${step.text}</p>
+        </div>
+        <div>
+          <div class="vt-script-head">
+            <span class="vt-script-label">Court demo script</span>
+            <button type="button" class="link-action" data-toggle-script="${drill.id}" style="min-height:28px;font-size:0.75rem;">
+              ${drill.scriptExpanded ? 'Compact scroll' : 'Show all 19 steps'}
+            </button>
+          </div>
+          <div class="vt-script-list ${drill.scriptExpanded ? 'is-expanded' : ''}" style="margin-top:8px;">
+            ${COURT_DEMO_STEPS.map((st, i) => `
+              <button type="button" class="vt-script-step ${i === drill.stepIndex ? 'is-active' : ''}" data-pick-step="${drill.id}:${i}">
+                <strong class="tabular">Step ${st.n}:</strong> ${st.text}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      return `
+        <article class="vt-drill-card ${drill.open ? 'is-open' : ''}" data-drill="${drill.id}">
+          <button type="button" class="vt-drill-head" data-toggle-drill="${drill.id}" aria-expanded="${drill.open}">
+            <span class="vt-drill-num tabular">${drill.num}</span>
+            <div>
+              <div class="vt-drill-head__title-row">
+                <span class="vt-drill-title">${drill.title}</span>
+                <span class="vt-drill-time tabular">${drill.actualMin} min (${drill.plannedMin} min)</span>
+              </div>
+              <div class="vt-drill-meta" style="margin-top:5px;">
+                <span class="vt-drill-meta__item"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span>${drill.players}</span>
+                <span class="vt-drill-meta__item"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${drill.shuttle}</span>
+              </div>
+            </div>
+            <span class="ui-icon vt-chevron vt-drill-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+          </button>
+          <div class="vt-drill-body">
+            <div class="vt-mode-tabs" role="tablist" aria-label="${drill.title} mode">
+              <button type="button" role="tab" aria-selected="${!isStep}" class="vt-mode-tab ${!isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:demo">Demo</button>
+              <button type="button" role="tab" aria-selected="${isStep}" class="vt-mode-tab ${isStep ? 'is-active' : ''}" data-set-tab="${drill.id}:step">Step by step</button>
+            </div>
+            ${mediaHtml}
+            <p class="vt-drill-desc">${drill.desc}</p>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMain() {
+      const hideShuttle = ctlShuttle.value === 'hide';
+      const isCompleted = state.status === 'completed';
+      const hostedHtml = state.hostedBy
+        ? `<span class="vt-meta-chip">Hosted by <a href="${state.hostedBy.href}" class="user-link" data-action="Open ${state.hostedBy.name}'s profile">${state.hostedBy.name}</a></span>`
+        : '';
+
+      const drills = allDrills();
+      const doneDrills = drills.filter((d) => d.pct === 100).length;
+
+      const summaryHtml = `
+        <section class="card vt-summary-card ${hideShuttle ? 'no-shuttle' : ''}" aria-label="Session summary">
+          <img class="vt-summary-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
+          <div class="vt-summary-top">
+            <div class="vt-badge-cluster">
+              <span class="vt-pill-status ${isCompleted ? 'vt-pill-status--completed' : 'vt-pill-status--planned'}">
+                <span class="ui-icon" data-lucide="${isCompleted ? 'circle-check' : 'clock'}" aria-hidden="true"></span>
+                <span>${isCompleted ? 'Completed' : 'Planned'}</span>
+              </span>
+              <span class="vt-pill-group">
+                <span class="ui-icon" data-lucide="${state.isGroup ? 'users' : 'user'}" aria-hidden="true"></span>
+                <span>${state.kindLabel}</span>
+              </span>
+            </div>
+          </div>
+          <h2 class="vt-session-title">${state.title}</h2>
+          <p class="vt-session-when tabular">${state.when}</p>
+          <div class="vt-meta-row">
+            ${hostedHtml}
+            <span class="vt-meta-chip"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${state.location}</span>
+            <span class="vt-meta-chip"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${state.shuttle}</span>
+            <span class="vt-meta-chip"><span class="ui-icon" data-lucide="gauge" aria-hidden="true"></span>${state.intensity}</span>
+          </div>
+          ${renderParticipantsHtml()}
+          <div class="vt-summary-actions">
+            <span class="tabular" style="font-size:0.8125rem;font-weight:700;color:var(--mint);">${doneDrills} / ${drills.length} drills completed</span>
+            <button type="button" class="${isCompleted ? 'btn-pill-ghost' : 'btn-pill-mint'}" id="toggle-session-status" style="min-height:36px;padding:0 14px;font-size:0.8125rem;">
+              <span class="ui-icon" data-lucide="${isCompleted ? 'rotate-ccw' : 'check'}" aria-hidden="true"></span>
+              <span>${isCompleted ? 'Reopen as planned' : 'Mark session completed'}</span>
+            </button>
+          </div>
+        </section>
+      `;
+
+      const whyHtml = `
+        <section class="card vt-accordion-card ${state.whyOpen ? 'is-open' : ''}">
+          <button type="button" class="vt-accordion-btn" id="toggle-why" aria-expanded="${state.whyOpen}">
+            <span class="vt-accordion-btn__lead">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span class="vt-why-kicker">Why this training?</span>
+            </span>
+            <span class="ui-icon vt-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+          </button>
+          <div class="vt-accordion-body">
+            <p class="vt-why-summary">${state.whySummary}</p>
+            <p class="vt-why-subhead">I designed this training this way because:</p>
+            <ul class="vt-why-list">
+              ${state.whyReasons.map((r) => `<li>${r}</li>`).join('')}
+            </ul>
+          </div>
+        </section>
+      `;
+
+      const phasesHtml = state.phases.map((ph) => {
+        const inner = ph.simple
+          ? `
+            <div class="vt-phase-simple">
+              <div class="vt-phase-simple__top">
+                <h3 class="vt-phase-simple__title">${ph.simple.title}</h3>
+                <span class="vt-phase-simple__dur tabular">${ph.simple.dur}</span>
+              </div>
+              <div class="vt-drill-meta">
+                <span class="vt-drill-meta__item"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span>${ph.simple.players}</span>
+                <span class="vt-drill-meta__item"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${ph.simple.shuttle}</span>
+              </div>
+              <p class="vt-phase-simple__desc">${ph.simple.desc}</p>
+            </div>
+          `
+          : ph.drills.map((d) => renderDrillHtml(d)).join('');
+
+        return `
+          <section class="card vt-accordion-card ${ph.open ? 'is-open' : ''}" data-phase="${ph.id}">
+            <button type="button" class="vt-accordion-btn" data-toggle-phase="${ph.id}" aria-expanded="${ph.open}">
+              <span class="vt-accordion-btn__lead">
+                <span class="vt-phase-kicker tabular">${ph.label}</span>
+              </span>
+              <span class="ui-icon vt-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+            <div class="vt-accordion-body">
+              ${inner}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      mainCol.innerHTML = summaryHtml + whyHtml + phasesHtml;
+    }
+
+    function renderSidebar() {
+      const drills = allDrills();
+      const avgPct = drills.length ? Math.round(drills.reduce((s, d) => s + d.pct, 0) / drills.length) : 0;
+
+      const completionHtml = `
+        <section class="card vt-side-card" aria-labelledby="vt-completion-heading">
+          <div class="vt-side-head">
+            <div class="vt-side-head__lead">
+              <span class="ui-icon" data-lucide="list-checks" aria-hidden="true"></span>
+              <h2 class="vt-side-title" id="vt-completion-heading">Drill completion</h2>
+            </div>
+            <span class="chip chip--mint tabular">${avgPct}% total</span>
+          </div>
+          ${drills.map((d) => {
+            const stateLabel = d.pct === 100 ? 'Completed' : d.pct > 0 ? 'In progress' : 'Planned';
+            return `
+              <article class="vt-completion-item">
+                <h3 class="vt-completion-item__title tabular">${d.title} &bull; ${d.pct}% (${stateLabel})</h3>
+                <div class="vt-progress-bar" aria-hidden="true">
+                  <div class="vt-progress-bar__fill" style="width:${d.pct}%;"></div>
+                </div>
+                <p class="vt-completion-item__meta tabular">Planned ${d.plannedMin} min &bull; Actual ${d.actualMin} min</p>
+                <div class="vt-completion-controls">
+                  <div class="vt-pct-group" role="group" aria-label="${d.title} completion">
+                    ${[0, 50, 100].map((val) => `
+                      <button type="button" class="vt-pct-btn ${d.pct === val ? 'is-active' : ''}" data-set-pct="${d.id}:${val}">${val}%</button>
+                    `).join('')}
+                  </div>
+                  <div class="vt-min-stepper" aria-label="Adjust actual minutes">
+                    <button type="button" class="vt-min-btn" data-adj-min="${d.id}:-1" aria-label="Decrease actual minutes">-</button>
+                    <span class="vt-min-val tabular">${d.actualMin}m</span>
+                    <button type="button" class="vt-min-btn" data-adj-min="${d.id}:1" aria-label="Increase actual minutes">+</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </section>
+      `;
+
+      const feedbackHtml = `
+        <section class="card vt-side-card" aria-labelledby="vt-feedback-heading">
+          <div class="vt-side-head">
+            <div class="vt-side-head__lead">
+              <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
+              <h2 class="vt-side-title" id="vt-feedback-heading">Feedback</h2>
+            </div>
+            <span class="vt-feedback-saved">Tap to reply</span>
+          </div>
+          ${state.feedback.map((item) => `
+            <article class="vt-feedback-item">
+              <p class="vt-feedback-q">${item.question}</p>
+              <div class="vt-feedback-choices" role="group" aria-label="Feedback options">
+                ${item.options.map((opt) => `
+                  <button type="button" class="vt-choice-chip ${item.selected === opt ? 'is-active' : ''}" data-pick-fb="${item.id}:${opt}">${opt}</button>
+                `).join('')}
+              </div>
+            </article>
+          `).join('')}
+        </section>
+      `;
+
+      sideCol.innerHTML = completionHtml + feedbackHtml;
+    }
+
+    function renderSlotModal() {
+      if (!modalDrillId || !slotModal.open) return;
+      const drill = findDrill(modalDrillId);
+      if (!drill) return;
+      const step = COURT_DEMO_STEPS[drill.stepIndex] || COURT_DEMO_STEPS[0];
+      const isStep = drill.activeTab === 'step';
+      slotModalTitle.textContent = `${drill.title} \u2014 ${isStep ? 'Court Player Slot' : 'Demo Video Slot'}`;
+      slotModalBody.innerHTML = isStep
+        ? `
+          <div class="vt-court-slot">
+            ${courtSvgMarkup(step, false)}
+            <span class="vt-slot-kicker">Expanded court slot</span>
+          </div>
+          <p class="vt-step-caption" style="text-align:center;">Step ${step.n} / ${COURT_DEMO_STEPS.length}: ${step.text}</p>
+          <div class="vt-player-btns" style="justify-content:center;">
+            <button type="button" class="vt-ctrl-btn" data-modal-step="-1" ${drill.stepIndex === 0 ? 'disabled' : ''}>Prev step</button>
+            <button type="button" class="vt-ctrl-btn is-primary" data-modal-step="1">Next step</button>
+          </div>
+        `
+        : `
+          <div class="vt-media-slot">
+            ${courtSvgMarkup(step, true)}
+            <span class="vt-slot-kicker">Expanded demo slot</span>
+            <div class="vt-demo-center">
+              <p class="vt-demo-overlay-title">${drill.title}</p>
+              <button type="button" class="vt-demo-play-btn" data-toggle-demo="${drill.id}">
+                <span class="ui-icon" data-lucide="${drill.demoPlaying ? 'pause' : 'play'}" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+          <p class="vt-drill-desc">${drill.desc}</p>
+        `;
+      applyIcons();
+
+      slotModalBody.querySelectorAll('[data-modal-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = Number(btn.dataset.modalStep);
+          drill.stepIndex = (drill.stepIndex + delta + COURT_DEMO_STEPS.length) % COURT_DEMO_STEPS.length;
+          renderAll();
+          renderSlotModal();
+        });
+      });
+      slotModalBody.querySelectorAll('[data-toggle-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          drill.demoPlaying = !drill.demoPlaying;
+          renderAll();
+          renderSlotModal();
+        });
+      });
+    }
+
+    function bindEvents() {
+      const toggleStatus = document.getElementById('toggle-session-status');
+      if (toggleStatus) {
+        toggleStatus.addEventListener('click', () => {
+          const makeCompleted = state.status !== 'completed';
+          state.status = makeCompleted ? 'completed' : 'planned';
+          if (makeCompleted) {
+            allDrills().forEach((d) => {
+              d.pct = 100;
+              if (d.actualMin === 0) d.actualMin = d.plannedMin;
+            });
+          }
+          renderAll();
+          setToast(makeCompleted ? 'Session marked completed.' : 'Session reopened as planned.');
+        });
+      }
+
+      const toggleWhy = document.getElementById('toggle-why');
+      if (toggleWhy) {
+        toggleWhy.addEventListener('click', () => {
+          state.whyOpen = !state.whyOpen;
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('[data-toggle-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ph = state.phases.find((p) => p.id === btn.dataset.togglePhase);
+          if (ph) {
+            ph.open = !ph.open;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-drill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.toggleDrill);
+          if (drill) {
+            drill.open = !drill.open;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-set-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [id, tab] = btn.dataset.setTab.split(':');
+          const drill = findDrill(id);
+          if (drill) {
+            drill.activeTab = tab;
+            drill.stepPlaying = false;
+            drill.demoPlaying = false;
+            stopTimers();
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-demo]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.toggleDemo);
+          if (!drill) return;
+          drill.demoPlaying = !drill.demoPlaying;
+          setToast(drill.demoPlaying ? 'Demo slot preview playing (replaced by native/web video).' : 'Demo slot paused.');
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-mute]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.toggleMute);
+          if (drill) {
+            drill.muted = !drill.muted;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-play-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.playAll);
+          if (!drill) return;
+          const willPlay = !drill.stepPlaying;
+          allDrills().forEach((d) => { d.stepPlaying = false; });
+          stopTimers();
+          drill.stepPlaying = willPlay;
+          if (willPlay) {
+            playTimer = setInterval(() => {
+              drill.stepIndex = (drill.stepIndex + 1) % COURT_DEMO_STEPS.length;
+              renderAll();
+            }, 1350);
+          }
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-replay-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.replayStep);
+          if (drill) {
+            setToast(`Replaying Step ${drill.stepIndex + 1}: ${COURT_DEMO_STEPS[drill.stepIndex].text}`);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-prev-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.prevStep);
+          if (drill && drill.stepIndex > 0) {
+            drill.stepIndex -= 1;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-next-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.nextStep);
+          if (drill) {
+            drill.stepIndex = (drill.stepIndex + 1) % COURT_DEMO_STEPS.length;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-step-range]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const drill = findDrill(inp.dataset.stepRange);
+          if (drill) {
+            drill.stepIndex = Number(inp.value);
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-pick-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [id, idxStr] = btn.dataset.pickStep.split(':');
+          const drill = findDrill(id);
+          if (drill) {
+            drill.stepIndex = Number(idxStr);
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-script]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const drill = findDrill(btn.dataset.toggleScript);
+          if (drill) {
+            drill.scriptExpanded = !drill.scriptExpanded;
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-expand-slot]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modalDrillId = btn.dataset.expandSlot;
+          if (slotModal && slotModal.showModal) slotModal.showModal();
+          renderSlotModal();
+        });
+      });
+
+      document.querySelectorAll('[data-set-pct]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [id, pctStr] = btn.dataset.setPct.split(':');
+          const drill = findDrill(id);
+          if (drill) {
+            drill.pct = Number(pctStr);
+            if (drill.pct === 100 && drill.actualMin === 0) drill.actualMin = drill.plannedMin;
+            if (drill.pct === 0) drill.actualMin = 0;
+            if (allDrills().every((d) => d.pct === 100)) state.status = 'completed';
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-adj-min]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [id, deltaStr] = btn.dataset.adjMin.split(':');
+          const drill = findDrill(id);
+          if (drill) {
+            drill.actualMin = Math.max(0, drill.actualMin + Number(deltaStr));
+            renderAll();
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-pick-fb]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = btn.dataset.pickFb.indexOf(':');
+          const id = btn.dataset.pickFb.slice(0, idx);
+          const opt = btn.dataset.pickFb.slice(idx + 1);
+          const item = state.feedback.find((f) => f.id === id);
+          if (item) {
+            item.selected = opt;
+            renderAll();
+            setToast(`Feedback saved: "${opt}"`);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderMain();
+      renderSidebar();
+      applyIcons();
+      bindEvents();
+      syncPreviewHarness();
+      document.querySelectorAll('.vt-script-list').forEach((listEl) => {
+        const activeBtn = listEl.querySelector('.vt-script-step.is-active');
+        if (activeBtn && listEl.scrollHeight > listEl.clientHeight) {
+          const relTop = activeBtn.offsetTop - listEl.offsetTop;
+          if (relTop < listEl.scrollTop || relTop + activeBtn.offsetHeight > listEl.scrollTop + listEl.clientHeight) {
+            listEl.scrollTop = Math.max(0, relTop - 40);
+          }
+        }
+      });
+    }
+
+    function navigateBack() {
+      const from = params.get('from');
+      if (from === 'calendar') {
+        location.href = './calendar.html';
+      } else if (from === 'design') {
+        location.href = './design-training.html';
+      } else {
+        location.href = './home.html';
+      }
+    }
+
+    document.getElementById('vt-back-mobile').addEventListener('click', navigateBack);
+    document.getElementById('vt-back-web').addEventListener('click', navigateBack);
+    document.getElementById('close-slot-modal').addEventListener('click', () => slotModal.close());
+    slotModal.addEventListener('click', (e) => {
+      if (e.target === slotModal) slotModal.close();
+    });
+
+    ctlViewport.addEventListener('change', () => {
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 synthetic fixtures only, no live backend calls.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 switched Surface / Role and synced Viewport.');
+    });
+    ctlSession.addEventListener('change', () => {
+      stopTimers();
+      state = clonePreset(ctlSession.value);
+      renderAll();
+      setToast('Session preset switched.');
+    });
+    ctlShuttle.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated \u2014 shuttlecock overlay toggled without shifting layout.');
+    });
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncRoleViewport(true);
+    renderAll();
+  </script>
+</body>
+</html>
