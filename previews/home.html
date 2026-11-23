@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=21">
+  <link rel="stylesheet" href="./app-shell.css?v=22">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -117,10 +117,10 @@
               <span class="ui-icon" data-lucide="shield" aria-hidden="true" style="--icon-size:16px"></span>
               <span>Admin</span>
             </button>
-            <button type="button" class="icon-btn" id="btn-notifications" aria-label="Notifications (unread items)" data-action="Notifications & Invitations hub">
+            <a href="./notifications.html" class="icon-btn" id="btn-notifications" aria-label="Notifications (unread items)">
               <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
               <span class="unread-dot" id="unread-dot" aria-hidden="true"></span>
-            </button>
+            </a>
           </div>
         </header>
 
@@ -471,7 +471,7 @@
 
   <script>
     function applyIcons() {
-      const v = '21';
+      const v = '22';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });

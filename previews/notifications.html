@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Notifications &amp; Invitations — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=24">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./training-invite.html">Training Invite</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-state">Inbox state</label>
+          <select id="ctl-state">
+            <option value="populated" selected>Populated (unread &amp; invites)</option>
+            <option value="empty">Empty / Caught up</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell vt-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./design-training.html" class="link-action">Design training</a>
+          </div>
+        </header>
+
+        <!-- Mobile Subpage Header -->
+        <header class="ntf-topbar" aria-label="Notifications header">
+          <a href="./home.html" class="icon-btn icon-btn--back" aria-label="Back to Home">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </a>
+          <h1 class="vt-page-title" id="ntf-mobile-title">Notifications</h1>
+          <button type="button" class="ntf-head-action" id="btn-mark-all-mobile">
+            <span class="ui-icon" data-lucide="check-check" aria-hidden="true"></span>
+            <span>Mark all as read</span>
+          </button>
+        </header>
+
+        <!-- Desktop Web Subpage Header -->
+        <div class="vt-web-header">
+          <div class="vt-web-header__left">
+            <a href="./home.html" class="btn-pill-ghost btn-pill-ghost--back" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <div>
+              <h1 class="vt-web-header__title">Notifications &amp; Invitations</h1>
+              <p class="vt-web-header__sub">AI coaching insights, completed trainings, and group invitations side by side.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-pill-mint" id="btn-mark-all-web" style="min-height:40px;padding:0 16px;">
+            <span class="ui-icon" data-lucide="check-check" aria-hidden="true"></span>
+            <span>Mark all as read</span>
+          </button>
+        </div>
+
+        <!-- Mobile Segment Switcher (Notifications | Invitations) -->
+        <div class="ntf-segment" role="tablist" aria-label="Inbox sections">
+          <button type="button" role="tab" class="ntf-segment__btn is-active" id="tab-notifications" aria-selected="true">
+            <span>Notifications</span>
+            <span class="ntf-badge-pill tabular" id="badge-unread">4</span>
+          </button>
+          <button type="button" role="tab" class="ntf-segment__btn" id="tab-invitations" aria-selected="false">
+            <span>Invitations</span>
+            <span class="ntf-badge-pill tabular" id="badge-invites">1</span>
+          </button>
+        </div>
+
+        <div class="ntf-layout" id="ntf-layout" data-mobile-tab="notifications">
+          <section class="ntf-col ntf-col--notifications" aria-labelledby="ntf-desk-title">
+            <div class="ntf-panel-head">
+              <h2 class="ntf-panel-title" id="ntf-desk-title">
+                <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
+                <span>Notifications</span>
+              </h2>
+              <span class="chip chip--mint tabular" id="desk-unread-chip">4 unread</span>
+            </div>
+            <div class="ntf-list" id="ntf-list"></div>
+          </section>
+
+          <section class="ntf-col ntf-col--invitations" aria-labelledby="inv-desk-title">
+            <div class="ntf-panel-head">
+              <h2 class="ntf-panel-title" id="inv-desk-title">
+                <span class="ui-icon" data-lucide="inbox" aria-hidden="true"></span>
+                <span>Invitations</span>
+              </h2>
+              <span class="chip chip--sand tabular" id="desk-pending-chip">1 pending</span>
+            </div>
+
+            <div class="ntf-subtabs" role="tablist" aria-label="Invitation direction">
+              <button type="button" role="tab" class="ntf-subtab is-active" id="subtab-received" aria-selected="true">
+                <span class="ui-icon" data-lucide="inbox" aria-hidden="true" style="--icon-size:15px;"></span>
+                <span>Received</span>
+              </button>
+              <button type="button" role="tab" class="ntf-subtab" id="subtab-sent" aria-selected="false">
+                <span class="ui-icon" data-lucide="send" aria-hidden="true" style="--icon-size:15px;"></span>
+                <span>Sent</span>
+              </button>
+            </div>
+
+            <div class="ntf-list" id="inv-list"></div>
+          </section>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Tap any invitation card to open Training Invite, or tap a completed training notification to open View Training.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICON_VER = '23';
+
+    const INITIAL_NOTIFICATIONS = [
+      {
+        id: 'n1',
+        kind: 'insight',
+        icon: 'lightbulb',
+        tone: 'mint',
+        title: 'New Smashi coaching insight',
+        body: 'Smashi confirmed a new training pattern (strong drill: Backhand Clear Drive Net Sequence). Tap to view your Progress tab.',
+        time: '1d ago',
+        unread: true,
+        href: '#profile/progress',
+        action: 'Open Profile -> Progress insights'
+      },
+      {
+        id: 'n2',
+        kind: 'completed',
+        icon: 'trophy',
+        tone: 'mint',
+        title: 'Training completed!',
+        body: 'Nice work completing \u201cBackhand Clear Drive Net Sequence\u201d. Your feedback is saved for your next session.',
+        time: '1d ago',
+        unread: true,
+        href: './view-training.html?session=compact&from=notifications'
+      },
+      {
+        id: 'n3',
+        kind: 'completed',
+        icon: 'trophy',
+        tone: 'mint',
+        title: 'Training completed!',
+        body: 'Nice work completing \u201cSmash & Drop vs All Shots\u201d. Your feedback is saved for your next session.',
+        time: '1d ago',
+        unread: true,
+        href: './view-training.html?from=notifications'
+      },
+      {
+        id: 'n4',
+        kind: 'invite',
+        avatar: { initials: 'AL', tone: 'sand', name: 'Alex', href: '#user/alex' },
+        title: 'Training scheduled with you',
+        body: 'Alex designed a training with you on 2026-11-19 at 15:00 (90 min).',
+        time: '1d ago',
+        unread: true,
+        href: './training-invite.html?from=notifications'
+      },
+      {
+        id: 'n5',
+        kind: 'insight',
+        icon: 'lightbulb',
+        tone: 'mint',
+        title: 'New Smashi coaching insight',
+        body: 'Smashi confirmed a new training pattern (block length sensitivity: Straight Drop to Cross Lift). Tap to view your Progress tab.',
+        time: '1d ago',
+        unread: false,
+        href: '#profile/progress',
+        action: 'Open Profile -> Progress insights'
+      },
+      {
+        id: 'n6',
+        kind: 'insight',
+        icon: 'lightbulb',
+        tone: 'sand',
+        title: 'Progress noticed by Smashi!',
+        body: 'Decision-Making Recovery Drill \u2014 improved from early exit to 100% completion. Tap to view your Smashi Learning Profile.',
+        time: '1d ago',
+        unread: false,
+        href: './view-training.html?from=notifications'
+      },
+      {
+        id: 'n7',
+        kind: 'insight',
+        icon: 'lightbulb',
+        tone: 'sand',
+        title: 'Progress noticed by Smashi!',
+        body: 'Drops and Footwork \u2014 improved from early exit to 100% completion. Tap to view your Smashi Learning Profile.',
+        time: '1d ago',
+        unread: false,
+        href: './view-training.html?from=notifications'
+      }
+    ];
+
+    const INVITATIONS_RECEIVED = [
+      {
+        id: 'ir0',
+        kind: 'Training',
+        pending: true,
+        statusLabel: 'Waiting for acceptances',
+        title: 'Training today 20:15',
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        guests: 1,
+        when: 'Fri, Nov 6 \u00b7 20:15 \u2013 21:15 (60 min) \u00b7 Esport \u00b7 3',
+        ago: 'Just now',
+        href: './training-invite.html?preset=pending&from=notifications'
+      },
+      {
+        id: 'ir1',
+        kind: 'Training',
+        pending: false,
+        statusLabel: 'Training created',
+        title: 'Training',
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        guests: 0,
+        when: 'Thu, Nov 19 \u00b7 15:00 \u2013 16:30 (90 min)',
+        ago: '1d ago',
+        href: './training-invite.html?preset=ready&from=notifications'
+      },
+      {
+        id: 'ir2',
+        kind: 'Training',
+        pending: false,
+        statusLabel: 'Training created',
+        title: 'Training',
+        host: { name: 'Alex', initials: 'AL', tone: 'sand', href: '#user/alex' },
+        guests: 1,
+        when: 'Wed, Nov 18 \u00b7 12:00 \u2013 13:30 (90 min)',
+        ago: '2d ago',
+        href: './training-invite.html?preset=ready&from=notifications'
+      },
+      {
+        id: 'ir3',
+        kind: 'Training',
+        pending: false,
+        statusLabel: 'Training created',
+        title: 'Training 44',
+        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' },
+        guests: 0,
+        when: 'Tue, Nov 17 \u00b7 21:00 \u2013 22:00 (60 min) \u00b7 Esport \u00b7 3',
+        ago: '2d ago',
+        href: './training-invite.html?preset=ready&from=notifications'
+      },
+      {
+        id: 'ir4',
+        kind: 'Match',
+        pending: false,
+        statusLabel: 'Accepted',
+        title: 'Match',
+        host: { name: 'Sam', initials: 'SM', tone: 'teal', href: '#user/sam' },
+        guests: 4,
+        when: 'Sat, Nov 14 \u00b7 19:00 \u2013 23:00 (120 min) \u00b7 Olari \u00b7 1,2,3,4',
+        ago: '3d ago',
+        href: './training-invite.html?preset=ready&from=notifications'
+      }
+    ];
+
+    const INVITATIONS_SENT = [
+      {
+        id: 'is1',
+        kind: 'Training',
+        pending: true,
+        statusLabel: '1 / 2 accepted',
+        title: 'Smashi Match Prep & Front-Court Pace',
+        host: { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+        guests: 1,
+        when: 'Fri, Nov 20 \u00b7 18:30 \u2013 20:00 (90 min) \u00b7 Tali Hall \u00b7 4',
+        ago: '2h ago',
+        href: './training-invite.html?role=host&from=notifications'
+      },
+      {
+        id: 'is2',
+        kind: 'Match',
+        pending: false,
+        statusLabel: 'All accepted',
+        title: 'Club Doubles Rotation',
+        host: { name: 'You', initials: 'AR', tone: 'mint', href: '#profile' },
+        guests: 0,
+        when: 'Sun, Nov 22 \u00b7 17:00 \u2013 19:00 (120 min) \u00b7 Esport \u00b7 2',
+        ago: '2d ago',
+        href: './training-invite.html?preset=ready&from=notifications'
+      }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlState = document.getElementById('ctl-state');
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const ntfLayout = document.getElementById('ntf-layout');
+    const ntfMobileTitle = document.getElementById('ntf-mobile-title');
+    const tabNotifs = document.getElementById('tab-notifications');
+    const tabInvites = document.getElementById('tab-invitations');
+    const subtabReceived = document.getElementById('subtab-received');
+    const subtabSent = document.getElementById('subtab-sent');
+    const ntfList = document.getElementById('ntf-list');
+    const invList = document.getElementById('inv-list');
+    const badgeUnread = document.getElementById('badge-unread');
+    const badgeInvites = document.getElementById('badge-invites');
+    const deskUnreadChip = document.getElementById('desk-unread-chip');
+    const deskPendingChip = document.getElementById('desk-pending-chip');
+    const btnMarkMobile = document.getElementById('btn-mark-all-mobile');
+    const btnMarkWeb = document.getElementById('btn-mark-all-web');
+    const toastEl = document.getElementById('preview-toast');
+
+    let mobileTab = params.get('tab') === 'invitations' ? 'invitations' : 'notifications';
+    let inviteSubtab = params.get('dir') === 'sent' ? 'sent' : 'received';
+    let notifications = JSON.parse(JSON.stringify(INITIAL_NOTIFICATIONS));
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+      });
+    }
+
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function renderNotifications() {
+      const isEmpty = ctlState.value === 'empty';
+      const list = isEmpty ? [] : notifications;
+      const unreadCount = list.filter((n) => n.unread).length;
+
+      badgeUnread.textContent = String(unreadCount);
+      badgeUnread.hidden = unreadCount === 0;
+      deskUnreadChip.textContent = `${unreadCount} unread`;
+      btnMarkMobile.disabled = unreadCount === 0;
+      btnMarkWeb.disabled = unreadCount === 0;
+
+      if (!list.length) {
+        ntfList.innerHTML = `
+          <div class="card empty-summary-card" style="grid-template-columns:44px minmax(0,1fr);">
+            <span class="empty-card__icon" aria-hidden="true">
+              <span class="ui-icon" data-lucide="bell-off"></span>
+            </span>
+            <div>
+              <h3 class="empty-card__title">You\u2019re all caught up</h3>
+              <p class="empty-card__desc">Coaching insights, completed trainings, and session reminders will appear here.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      ntfList.innerHTML = list.map((item) => {
+        const leading = item.avatar
+          ? `<a href="${item.avatar.href}" class="avatar ${item.avatar.tone === 'sand' ? 'avatar--sand' : ''} avatar-link" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${item.avatar.name}'s profile" data-action="Open ${item.avatar.name}'s profile">${item.avatar.initials}</a>`
+          : `<span class="ntf-card__icon ${item.tone === 'sand' ? 'ntf-card__icon--sand' : ''}" aria-hidden="true"><span class="ui-icon" data-lucide="${item.icon}"></span></span>`;
+        const attrAction = item.action ? `data-action="${item.action}"` : '';
+        return `
+          <article class="ntf-card ${item.unread ? 'is-unread' : ''}">
+            ${leading}
+            <div>
+              <div class="ntf-card__top">
+                <h3 class="ntf-card__title">
+                  <a href="${item.href}" class="card-cover-link" data-notif-id="${item.id}" ${attrAction}>${item.title}</a>
+                </h3>
+                ${item.unread ? '<span class="ntf-unread-dot" aria-label="Unread"></span>' : ''}
+              </div>
+              <p class="ntf-card__body">${item.body}</p>
+              <p class="ntf-card__time tabular">${item.time}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderInvitations() {
+      const isEmpty = ctlState.value === 'empty';
+      const receivedList = isEmpty ? [] : INVITATIONS_RECEIVED;
+      const sentList = isEmpty ? [] : INVITATIONS_SENT;
+      const pendingCount = receivedList.filter((i) => i.pending).length;
+
+      badgeInvites.textContent = String(pendingCount);
+      badgeInvites.hidden = pendingCount === 0;
+      deskPendingChip.textContent = `${pendingCount} pending`;
+
+      subtabReceived.classList.toggle('is-active', inviteSubtab === 'received');
+      subtabReceived.setAttribute('aria-selected', String(inviteSubtab === 'received'));
+      subtabSent.classList.toggle('is-active', inviteSubtab === 'sent');
+      subtabSent.setAttribute('aria-selected', String(inviteSubtab === 'sent'));
+
+      const activePool = inviteSubtab === 'sent' ? sentList : receivedList;
+      if (!activePool.length) {
+        invList.innerHTML = `
+          <div class="card empty-summary-card" style="grid-template-columns:44px minmax(0,1fr);">
+            <span class="empty-card__icon" aria-hidden="true">
+              <span class="ui-icon" data-lucide="inbox"></span>
+            </span>
+            <div>
+              <h3 class="empty-card__title">No ${inviteSubtab} invitations</h3>
+              <p class="empty-card__desc">Design a group training or accept a friend\u2019s invite to coordinate on court.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      invList.innerHTML = activePool.map((inv) => {
+        const avatarCls = inv.host.tone === 'sand' ? 'avatar avatar--sand avatar-link' : inv.host.tone === 'teal' ? 'avatar avatar--teal avatar-link' : 'avatar avatar-link';
+        const isMatch = inv.kind === 'Match';
+        const guestText = inv.guests ? ` \u00b7 +${inv.guests} guest${inv.guests > 1 ? 's' : ''}` : '';
+        return `
+          <article class="ntf-invite-card ${inv.pending ? 'is-pending' : ''}">
+            <a href="${inv.host.href}" class="${avatarCls}" style="margin-left:0;width:40px;height:40px;" aria-label="Open ${inv.host.name}'s profile" data-action="Open ${inv.host.name}'s profile">${inv.host.initials}</a>
+            <div>
+              <div class="ntf-invite-head">
+                <span class="chip ${isMatch ? 'chip--sand' : 'chip--mint'}">${inv.kind}</span>
+                <span class="ntf-invite-status ${inv.pending ? 'ntf-invite-status--sand' : ''}">${inv.statusLabel}</span>
+              </div>
+              <h3 class="ntf-invite-title">
+                <a href="${inv.href}" class="card-cover-link">${inv.title}</a>
+              </h3>
+              <p class="ntf-invite-host">Hosted by <a href="${inv.host.href}" class="user-link" data-action="Open ${inv.host.name}'s profile">${inv.host.name}</a>${guestText}</p>
+              <p class="ntf-invite-when tabular">${inv.when}</p>
+              <div class="ntf-invite-foot">
+                <span class="tabular">${inv.ago}</span>
+                <span style="color:var(--mint);font-weight:700;">Open invite &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function bindDynamicLinks() {
+      document.querySelectorAll('[data-notif-id]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const id = card.dataset.notifId;
+          const item = notifications.find((n) => n.id === id);
+          if (item && item.unread) {
+            item.unread = false;
+          }
+          if (card.dataset.action) {
+            e.preventDefault();
+            renderAll();
+            setToast(`Design preview only: ${card.dataset.action}.`);
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-action]:not([data-notif-id])').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+      ntfLayout.dataset.mobileTab = mobileTab;
+      ntfMobileTitle.textContent = mobileTab === 'invitations' ? 'Invitations' : 'Notifications';
+      tabNotifs.classList.toggle('is-active', mobileTab === 'notifications');
+      tabNotifs.setAttribute('aria-selected', String(mobileTab === 'notifications'));
+      tabInvites.classList.toggle('is-active', mobileTab === 'invitations');
+      tabInvites.setAttribute('aria-selected', String(mobileTab === 'invitations'));
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderNotifications();
+      renderInvitations();
+      applyIcons();
+      bindDynamicLinks();
+      syncPreviewHarness();
+    }
+
+    function markAllRead() {
+      notifications.forEach((n) => { n.unread = false; });
+      renderAll();
+      setToast('All notifications marked as read.');
+    }
+
+    tabNotifs.addEventListener('click', () => {
+      mobileTab = 'notifications';
+      syncPreviewHarness();
+    });
+    tabInvites.addEventListener('click', () => {
+      mobileTab = 'invitations';
+      syncPreviewHarness();
+    });
+    subtabReceived.addEventListener('click', () => {
+      inviteSubtab = 'received';
+      renderAll();
+    });
+    subtabSent.addEventListener('click', () => {
+      inviteSubtab = 'sent';
+      renderAll();
+    });
+    btnMarkMobile.addEventListener('click', markAllRead);
+    btnMarkWeb.addEventListener('click', markAllRead);
+
+    ctlViewport.addEventListener('change', () => {
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 synthetic fixtures only, no live backend calls.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 switched Surface / Role and synced Viewport.');
+    });
+    ctlState.addEventListener('change', () => {
+      notifications = JSON.parse(JSON.stringify(INITIAL_NOTIFICATIONS));
+      renderAll();
+      setToast(ctlState.value === 'empty' ? 'Showing caught-up / empty state.' : 'Showing populated unread & invites.');
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncRoleViewport(true);
+    renderAll();
+  </script>
+</body>
+</html>
