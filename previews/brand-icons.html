@@ -5,12 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
-  <title>Smashi Brand, App &amp; Web Icons — design preview</title>
+  <title>Smashi Brand, Colors, App &amp; Web Icons — design preview</title>
   <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./app-shell.css?v=40">
+  <link rel="stylesheet" href="./app-shell.css?v=41">
   <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
     .bi-page {
       min-height: 100vh;
       padding: 20px 16px 88px;
@@ -22,7 +26,7 @@
       max-width: 1180px;
       margin: 0 auto;
       display: grid;
-      gap: 24px;
+      gap: 28px;
     }
 
     .bi-topbar {
@@ -79,10 +83,37 @@
 
     .bi-sub {
       margin: 0;
-      max-width: 72ch;
+      max-width: 74ch;
       font-size: 0.90625rem;
       line-height: 1.55;
       color: var(--text-secondary);
+    }
+
+    .bi-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bi-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 233, 209, 0.34);
+      background: rgba(12, 39, 71, 0.58);
+      color: var(--off-white);
+      font-size: 0.78125rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-jump-pill:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.24);
+      color: var(--mint);
     }
 
     .bi-origin-bar {
@@ -153,12 +184,13 @@
     .bi-sec {
       display: grid;
       gap: 14px;
+      scroll-margin-top: 16px;
     }
 
     .bi-sec__head {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px 16px;
     }
@@ -174,6 +206,207 @@
       margin: 0;
       font-size: 0.8125rem;
       color: var(--text-secondary);
+    }
+
+    .bi-subsec-title {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--mint);
+      letter-spacing: 0.02em;
+    }
+
+    /* Color Palette Grid */
+    .bi-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bi-swatch-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.62);
+      overflow: hidden;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .bi-swatch-hero {
+      min-height: 112px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(247, 250, 249, 0.12);
+    }
+
+    .bi-swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bi-swatch-badge {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .bi-swatch-name {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .bi-swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .bi-swatch-body {
+      padding: 12px 14px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bi-swatch-desc {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .bi-token-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bi-token-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(6, 107, 110, 0.24);
+      color: var(--off-white);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-token-btn:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+    }
+
+    .bi-token-btn.is-copied {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-token-btn .ui-icon {
+      --icon-size: 12px;
+      color: var(--mint);
+    }
+
+    .bi-token-btn.is-copied .ui-icon {
+      color: var(--navy);
+    }
+
+    /* Semantic & Exception swatches */
+    .bi-sem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+      gap: 10px;
+    }
+
+    .bi-sem-card {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.56);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bi-sem-dot {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 11px;
+      border: 1px solid rgba(247, 250, 249, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(12, 39, 71, 0.24);
+    }
+
+    .bi-sem-info {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .bi-sem-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .bi-sem-desc {
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .bi-sem-val {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      justify-self: start;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(143, 233, 209, 0.24);
+      background: rgba(6, 107, 110, 0.24);
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-sem-val:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+      color: var(--off-white);
+    }
+
+    .bi-sem-val.is-copied {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-sem-val .ui-icon {
+      --icon-size: 11px;
+      flex: none;
     }
 
     /* Variant comparison cards */
@@ -784,15 +1017,24 @@
         <div class="bi-hero__row">
           <img class="bi-hero__mark" src="../assets/app-icon/app-icon-1024.png" alt="Smashi primary 1024px app icon">
           <div>
-            <div class="bi-kicker">Brand Assets &middot; Web + Mobile Icons</div>
-            <h1 class="bi-title">Smashi App, Web &amp; Platform Icons</h1>
+            <div class="bi-kicker">Brand Identity &middot; Color System + Web &amp; Mobile Icons</div>
+            <h1 class="bi-title">Smashi Colors, Brand &amp; App Icons</h1>
             <p class="bi-sub">
-              Generated cleanly from the owner-approved transparent mark
-              (<code>assets/brand/owner-reference/Smashi-logo.png</code>, 795&times;822 RGBA) with zero ground shadow artifacts.
-              Use the <strong>Copy</strong> button to copy the complete URL with domain, or the <strong>Open in new tab</strong> icon to view the image at its actual pixel dimensions.
+              Fixed <strong>Smashi Dark</strong> color tokens (<code>design-system/tokens/colors.json</code>) and clean Web/Mobile icon exports derived from
+              <code>assets/brand/owner-reference/Smashi-logo.png</code> (795&times;822 RGBA).
+              Click any color token or asset <strong>Copy</strong> button to copy its value or complete domain URL, or click <strong>Open in new tab</strong> to inspect any image at full pixel size.
             </p>
           </div>
         </div>
+
+        <nav class="bi-jump-nav" aria-label="Jump to section">
+          <a class="bi-jump-pill" href="#sec-palette">1. Color Palette</a>
+          <a class="bi-jump-pill" href="#sec-variants">2. Icon Conditions</a>
+          <a class="bi-jump-pill" href="#sec-sim">3. Context Simulators</a>
+          <a class="bi-jump-pill" href="#sec-web">4. Web Icons</a>
+          <a class="bi-jump-pill" href="#sec-mobile">5. Mobile Icons</a>
+          <a class="bi-jump-pill" href="#sec-ui-icons">6. Custom SVGs</a>
+        </nav>
 
         <div class="bi-origin-bar">
           <div class="bi-origin-info">
@@ -807,19 +1049,50 @@
         </div>
       </section>
 
-      <!-- 1. Condition / Background Variants Comparison -->
-      <section class="bi-sec" aria-labelledby="sec-variants">
+      <!-- 1. Brand & Semantic Color Palette -->
+      <section class="bi-sec" id="sec-palette" aria-labelledby="heading-palette">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-variants">1. Background &amp; Contrast Conditions (Click card to preview &bull; Top icons open full size or copy URL)</h2>
+          <div>
+            <h2 class="bi-sec__title" id="heading-palette">1. Fixed Smashi Dark Color Palette (<code>colors.json</code> v2.0.0)</h2>
+            <p class="bi-sec__hint">Single fixed appearance across Web &amp; Mobile &mdash; click any HEX, RGB, or CSS variable pill to copy</p>
+          </div>
+          <div class="bi-asset-actions" style="margin-top:0;min-width:250px;">
+            <button type="button" class="bi-copy-row" data-copy-path="design-system/tokens/colors.json" aria-label="Copy full URL for colors.json">
+              <code class="bi-asset-path">design-system/tokens/colors.json</code>
+              <span class="bi-copy-btn" aria-hidden="true">
+                <span class="ui-icon" data-copy-icon></span>
+                <span class="bi-copy-label">Copy</span>
+              </span>
+            </button>
+            <a class="bi-open-btn" href="../design-system/tokens/colors.json" target="_blank" rel="noopener noreferrer" aria-label="Open colors.json in new tab" title="Open design-system/tokens/colors.json in new tab">
+              <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <h3 class="bi-subsec-title">Core 6 Brand Primitives</h3>
+        <div class="bi-palette-grid" id="brand-palette-grid"></div>
+
+        <h3 class="bi-subsec-title">Semantic Surfaces, Borders &amp; CTA Gradient</h3>
+        <div class="bi-sem-grid" id="semantic-palette-grid"></div>
+
+        <h3 class="bi-subsec-title">Approved Status, Intensity &amp; Validation Exceptions</h3>
+        <div class="bi-sem-grid" id="exception-palette-grid"></div>
+      </section>
+
+      <!-- 2. Condition / Background Variants Comparison -->
+      <section class="bi-sec" id="sec-variants" aria-labelledby="heading-variants">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-variants">2. Background &amp; Contrast Conditions (Click card to preview &bull; Top icons open full size or copy URL)</h2>
           <p class="bi-sec__hint">Compare Halo Navy, Solid Navy, Deep Teal, Off White, Monochrome, and Transparent</p>
         </div>
         <div class="bi-variant-grid" id="variant-grid"></div>
       </section>
 
-      <!-- 2. Live Context Simulators -->
-      <section class="bi-sec" aria-labelledby="sec-sim">
+      <!-- 3. Live Context Simulators -->
+      <section class="bi-sec" id="sec-sim" aria-labelledby="heading-sim">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-sim">2. Real Context Simulators (Browser Tabs, iOS, Android Masks &amp; Social Share)</h2>
+          <h2 class="bi-sec__title" id="heading-sim">3. Real Context Simulators (Browser Tabs, iOS, Android Masks &amp; Social Share)</h2>
           <p class="bi-sec__hint" id="active-variant-hint">Active simulator preview: Halo Navy (Default)</p>
         </div>
 
@@ -964,28 +1237,28 @@
         </div>
       </section>
 
-      <!-- 3. Web Asset Inventory -->
-      <section class="bi-sec" aria-labelledby="sec-web">
+      <!-- 4. Web Asset Inventory -->
+      <section class="bi-sec" id="sec-web" aria-labelledby="heading-web">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-web">3. Web Package (<code>assets/app-icon/web/</code> &rarr; <code>public/</code>)</h2>
+          <h2 class="bi-sec__title" id="heading-web">4. Web Package (<code>assets/app-icon/web/</code> &rarr; <code>public/</code>)</h2>
           <p class="bi-sec__hint">Favicons, Apple Touch Icon, PWA &amp; Maskable, Windows Tile, Monochrome, Manifest</p>
         </div>
         <div class="bi-asset-grid" id="web-asset-grid"></div>
       </section>
 
-      <!-- 4. Mobile iOS + Android Inventory -->
-      <section class="bi-sec" aria-labelledby="sec-mobile">
+      <!-- 5. Mobile iOS + Android Inventory -->
+      <section class="bi-sec" id="sec-mobile" aria-labelledby="heading-mobile">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-mobile">4. Mobile Package (iOS AppIcon &amp; Android Adaptive / Mipmaps)</h2>
+          <h2 class="bi-sec__title" id="heading-mobile">5. Mobile Package (iOS AppIcon &amp; Android Adaptive / Mipmaps)</h2>
           <p class="bi-sec__hint">Expo app.json / Xcode Assets.xcassets / Android res/drawable-nodpi &amp; mipmap-*</p>
         </div>
         <div class="bi-asset-grid" id="mobile-asset-grid"></div>
       </section>
 
-      <!-- 5. Custom UI & Badminton SVG Library -->
-      <section class="bi-sec" aria-labelledby="sec-ui-icons">
+      <!-- 6. Custom UI & Badminton SVG Library -->
+      <section class="bi-sec" id="sec-ui-icons" aria-labelledby="heading-ui-icons">
         <div class="bi-sec__head">
-          <h2 class="bi-sec__title" id="sec-ui-icons">5. In-App Custom Badminton SVGs (<code>previews/icons/custom/</code>)</h2>
+          <h2 class="bi-sec__title" id="heading-ui-icons">6. In-App Custom Badminton SVGs (<code>previews/icons/custom/</code>)</h2>
           <p class="bi-sec__hint">23 custom badminton SVGs shared alongside 96 Lucide SVGs (Click icon to copy full URL, or top-left icon to open full size)</p>
         </div>
         <div class="bi-custom-grid" id="custom-svg-grid"></div>
@@ -998,9 +1271,93 @@
   <script>
     const PAGES_BASE = 'https://majidramzi.github.io/badminton-smashi-ui/';
     const RAW_BASE = 'https://raw.githubusercontent.com/majidramzi/badminton-smashi-ui/dev/';
-    const COPY_ICON_URL = 'url("./icons/lucide/copy.svg?v=40")';
-    const CHECK_ICON_URL = 'url("./icons/lucide/check.svg?v=40")';
-    const OPEN_ICON_URL = 'url("./icons/lucide/external-link.svg?v=40")';
+    const COPY_ICON_URL = 'url("./icons/lucide/copy.svg?v=41")';
+    const CHECK_ICON_URL = 'url("./icons/lucide/check.svg?v=41")';
+    const OPEN_ICON_URL = 'url("./icons/lucide/external-link.svg?v=41")';
+
+    const BRAND_COLORS = [
+      {
+        name: 'Navy',
+        role: 'Primary Canvas',
+        hex: '#0C2747',
+        rgb: 'rgb(12, 39, 71)',
+        cssVar: 'var(--navy)',
+        fg: '#F7FAF9',
+        badgeBg: 'rgba(247, 250, 249, 0.14)',
+        desc: 'Primary brand navy — deep blue foundation, fixed canvas background, and high-contrast text on Teal/Mint pills.'
+      },
+      {
+        name: 'Deep Teal',
+        role: 'Surface & Halo',
+        hex: '#066B6E',
+        rgb: 'rgb(6, 107, 110)',
+        cssVar: 'var(--deep-teal)',
+        fg: '#F7FAF9',
+        badgeBg: 'rgba(247, 250, 249, 0.16)',
+        desc: 'Deep teal accent — frosted glass card tint (`rgba(6,107,110,0.30)`) and radial backdrop halo foundation.'
+      },
+      {
+        name: 'Teal',
+        role: 'Primary Accent',
+        hex: '#14B8A6',
+        rgb: 'rgb(20, 184, 166)',
+        cssVar: 'var(--teal)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.16)',
+        desc: 'Primary interactive accent and start stop of the primary CTA gradient (`#14B8A6` → `#8FE9D1`).'
+      },
+      {
+        name: 'Mint',
+        role: 'Highlight & Focus',
+        hex: '#8FE9D1',
+        rgb: 'rgb(143, 233, 209)',
+        cssVar: 'var(--mint)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.14)',
+        desc: 'Light mint — links, active tab & card borders, 2px keyboard focus rings, and end stop of primary CTA gradient.'
+      },
+      {
+        name: 'Off White',
+        role: 'Primary Text',
+        hex: '#F7FAF9',
+        rgb: 'rgb(247, 250, 249)',
+        cssVar: 'var(--off-white)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.10)',
+        desc: 'Off white — crisp primary text, headings, and icon strokes across Navy and Deep Teal surfaces.'
+      },
+      {
+        name: 'Warm Sand',
+        role: 'Warm Callouts',
+        hex: '#F3EAD7',
+        rgb: 'rgb(243, 234, 215)',
+        cssVar: 'var(--warm-sand)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.10)',
+        desc: 'Warm sand — mobile training-creation highlights, ghost button accents, and warm callouts.'
+      }
+    ];
+
+    const SEMANTIC_TOKENS = [
+      { title: 'CTA Gradient', val: 'linear-gradient(90deg, #14B8A6, #8FE9D1)', cssVar: 'linear-gradient(90deg, var(--teal), var(--mint))', desc: 'Primary pill fill across auth & app shell', previewBg: 'linear-gradient(90deg, #14B8A6, #8FE9D1)' },
+      { title: 'Surface Card', val: 'rgba(6, 107, 110, 0.30)', cssVar: 'var(--surface-card)', desc: 'Standard frosted glass card fill', previewBg: 'linear-gradient(135deg, rgba(6, 107, 110, 0.30), rgba(6, 107, 110, 0.30)), #0C2747' },
+      { title: 'Surface Strong', val: 'rgba(6, 107, 110, 0.42)', cssVar: 'var(--surface-card-strong)', desc: 'Elevated or selected card surface', previewBg: 'linear-gradient(135deg, rgba(6, 107, 110, 0.42), rgba(6, 107, 110, 0.42)), #0C2747' },
+      { title: 'Surface Soft', val: 'rgba(12, 39, 71, 0.56)', cssVar: 'var(--surface-card-soft)', desc: 'Recessed surface & chip container', previewBg: 'linear-gradient(135deg, rgba(12, 39, 71, 0.56), rgba(12, 39, 71, 0.56)), #066B6E' },
+      { title: 'Surface Dock', val: 'rgba(12, 39, 71, 0.88)', cssVar: 'var(--surface-dock)', desc: 'Bottom dock & floating sheet backing', previewBg: 'rgba(12, 39, 71, 0.88)' },
+      { title: 'Border Mint', val: 'rgba(143, 233, 209, 0.38)', cssVar: 'var(--border-mint)', desc: 'Active / interactive highlight outline', previewBg: '#0C2747', border: '2px solid rgba(143, 233, 209, 0.72)' },
+      { title: 'Text Secondary', val: 'rgba(247, 250, 249, 0.78)', cssVar: 'var(--text-secondary)', desc: 'Secondary labels & metadata copy', previewBg: 'rgba(247, 250, 249, 0.78)' },
+      { title: 'Text Muted', val: 'rgba(247, 250, 249, 0.68)', cssVar: 'var(--text-muted)', desc: 'Captions, placeholders & timestamps', previewBg: 'rgba(247, 250, 249, 0.68)' }
+    ];
+
+    const EXCEPTION_TOKENS = [
+      { title: 'Presence Active', val: '#22C55E', desc: 'Profile & friend Active status dot', previewBg: '#22C55E' },
+      { title: 'Idle / Moderate Intensity', val: '#FB923C', desc: 'Idle dot & Moderate training border', previewBg: '#FB923C' },
+      { title: 'Moderate Label Text', val: '#FDBA74', desc: 'Idle & Moderate sub-label text', previewBg: '#FDBA74' },
+      { title: 'Hard Intensity', val: '#EF4444', desc: 'Hard intensity indicator tone', previewBg: '#EF4444' },
+      { title: 'Validation / Hard Border', val: '#F87171', desc: 'Hard selected border & error border', previewBg: '#F87171' },
+      { title: 'Validation / Hard Text', val: '#FCA5A5', desc: 'Inline error & Hard label text', previewBg: '#FCA5A5' },
+      { title: 'Too-Weak Meter', val: '#FF8080', desc: 'Password too-weak warning (Auth)', previewBg: '#FF8080' }
+    ];
 
     const VARIANTS = [
       {
@@ -1147,7 +1504,7 @@
       return ok;
     }
 
-    function showCopyToast(fullUrl) {
+    function showCopyToast(value, prefixLabel = 'Copied:') {
       const toast = document.getElementById('copy-toast');
       if (!toast) return;
       toast.innerHTML = '';
@@ -1156,9 +1513,9 @@
       icon.style.cssText = '--icon-size:16px;color:var(--mint);';
       icon.style.setProperty('--icon', CHECK_ICON_URL);
       const label = document.createElement('span');
-      label.textContent = 'Copied URL:';
+      label.textContent = prefixLabel;
       const code = document.createElement('code');
-      code.textContent = fullUrl;
+      code.textContent = value;
       toast.append(icon, label, code);
       toast.classList.add('is-visible');
       clearTimeout(toastTimer);
@@ -1183,12 +1540,71 @@
     }
 
     async function handleCopyTrigger(el) {
+      if (el.dataset.copyValue) {
+        const val = el.dataset.copyValue;
+        await copyToClipboard(val);
+        flashCopiedElement(el);
+        showCopyToast(val, 'Copied:');
+        return;
+      }
       const rel = el.dataset.copyPath;
       if (!rel) return;
       const fullUrl = resolveFullUrl(rel);
       await copyToClipboard(fullUrl);
       flashCopiedElement(el);
-      showCopyToast(fullUrl);
+      showCopyToast(fullUrl, 'Copied URL:');
+    }
+
+    function renderPalette() {
+      const brandGrid = document.getElementById('brand-palette-grid');
+      brandGrid.innerHTML = BRAND_COLORS.map((c) => `
+        <article class="bi-swatch-card">
+          <div class="bi-swatch-hero" style="background:${c.hex};color:${c.fg};">
+            <div class="bi-swatch-top">
+              <span class="bi-swatch-badge" style="background:${c.badgeBg};color:${c.fg};">${c.role}</span>
+              <span class="bi-swatch-hex">${c.hex}</span>
+            </div>
+            <div class="bi-swatch-name">${c.name}</div>
+          </div>
+          <div class="bi-swatch-body">
+            <p class="bi-swatch-desc">${c.desc}</p>
+            <div class="bi-token-pills">
+              <button type="button" class="bi-token-btn" data-copy-value="${c.hex}" title="Copy HEX ${c.hex}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.hex}</span>
+              </button>
+              <button type="button" class="bi-token-btn" data-copy-value="${c.cssVar}" title="Copy CSS variable ${c.cssVar}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.cssVar}</span>
+              </button>
+              <button type="button" class="bi-token-btn" data-copy-value="${c.rgb}" title="Copy RGB ${c.rgb}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.rgb}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const renderSemList = (id, list) => {
+        const el = document.getElementById(id);
+        el.innerHTML = list.map((s) => `
+          <article class="bi-sem-card">
+            <div class="bi-sem-dot" style="background:${s.previewBg};${s.border ? 'border:' + s.border + ';' : ''}" aria-hidden="true"></div>
+            <div class="bi-sem-info">
+              <span class="bi-sem-title">${s.title}</span>
+              <span class="bi-sem-desc">${s.desc}</span>
+              <button type="button" class="bi-sem-val" data-copy-value="${s.val}" title="Copy ${s.val}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${s.val}</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      };
+
+      renderSemList('semantic-palette-grid', SEMANTIC_TOKENS);
+      renderSemList('exception-palette-grid', EXCEPTION_TOKENS);
     }
 
     function renderVariants() {
@@ -1278,7 +1694,7 @@
       root.querySelectorAll('[data-open-icon]').forEach((el) => {
         el.style.setProperty('--icon', OPEN_ICON_URL);
       });
-      root.querySelectorAll('[data-copy-path]').forEach((el) => {
+      root.querySelectorAll('[data-copy-path], [data-copy-value]').forEach((el) => {
         if (el.dataset.copyBound === '1') return;
         el.dataset.copyBound = '1';
         el.addEventListener('click', (e) => {
@@ -1300,6 +1716,7 @@
       });
     });
 
+    renderPalette();
     renderVariants();
     renderAssetCards('web-asset-grid', WEB_ASSETS);
     renderAssetCards('mobile-asset-grid', MOBILE_ASSETS);
@@ -1308,10 +1725,10 @@
     updateOriginReadout();
 
     document.querySelectorAll('[data-lucide]').forEach((el) => {
-      el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=40")`);
+      el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=41")`);
     });
     document.querySelectorAll('[data-custom-icon]').forEach((el) => {
-      el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=40")`);
+      el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=41")`);
     });
   </script>
 </body>
