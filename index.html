@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi UI — Interactive Design Previews</title>
   <style>
     @font-face {
@@ -488,7 +490,9 @@
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/design-training.html">06 Design a Training</a>
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
-        <span class="flow-step flow-step--muted">07 View Training (Next)</span>
+        <a class="flow-step" href="./previews/view-training.html">07 View Training</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <span class="flow-step flow-step--muted">08 Training Invite (Next)</span>
       </nav>
     </section>
 
@@ -575,26 +579,39 @@
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
         </div>
       </a>
+
+      <a class="screen-card" href="./previews/view-training.html">
+        <div class="screen-card__top">
+          <span class="screen-num">07 / SESSION</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>View Training</h3>
+        <p>Training summary, AI reasoning, phase accordions, Demo &amp; Step-by-step court slots, live Drill completion, and interactive Feedback.</p>
+        <div class="screen-card__foot">
+          <span>Open View Training</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
     </section>
 
     <div class="section-head">
       <h2>Upcoming Screens Queue</h2>
-      <p>Redesigned sequentially screen by screen (next up: View Training).</p>
+      <p>Redesigned sequentially screen by screen (next up: Training Invite / Profile).</p>
     </div>
 
     <section class="roadmap-grid" aria-label="Upcoming screens">
       <article class="roadmap-card">
         <div class="screen-card__top">
-          <span class="screen-num">07</span>
+          <span class="screen-num">08</span>
           <span class="status-pill status-pill--muted">Next</span>
         </div>
-        <h3>View Training</h3>
-        <p>Session steps, drills, playback &amp; completion tracking.</p>
+        <h3>Training Invite</h3>
+        <p>Group invite acceptance status, host note &amp; Accept/Decline actions.</p>
       </article>
 
       <article class="roadmap-card">
         <div class="screen-card__top">
-          <span class="screen-num">08</span>
+          <span class="screen-num">09</span>
           <span class="status-pill status-pill--muted">Queued</span>
         </div>
         <h3>Profile &amp; Settings</h3>
@@ -603,7 +620,7 @@
 
       <article class="roadmap-card">
         <div class="screen-card__top">
-          <span class="screen-num">09</span>
+          <span class="screen-num">10</span>
           <span class="status-pill status-pill--muted">Queued</span>
         </div>
         <h3>Notifications</h3>
