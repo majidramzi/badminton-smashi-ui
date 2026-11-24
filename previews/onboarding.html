@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi — Profile Onboarding (8 Steps)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="stylesheet" href="./app-shell.css?v=42">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./signup.html">&larr; Create account</a>
+        <a class="preview-nav-link" href="./edit-profile.html">Edit Profile</a>
+        <a class="preview-nav-link" href="./home.html">Home &rarr;</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-step">Step</label>
+          <select id="ctl-step">
+            <option value="1">1 &middot; Gender</option>
+            <option value="2">2 &middot; Age group</option>
+            <option value="3">3 &middot; Playing level</option>
+            <option value="4">4 &middot; Main goals</option>
+            <option value="5">5 &middot; Usually play</option>
+            <option value="6">6 &middot; Train frequency</option>
+            <option value="7">7 &middot; Dominant hand</option>
+            <option value="8">8 &middot; Physical conditions</option>
+            <option value="9">9 &middot; Profile ready</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <main class="onb-shell" id="onb-shell">
+        <p class="surface-banner" id="surface-banner" hidden></p>
+
+        <header class="onb-header">
+          <div class="brand-lockup" aria-label="Smashi">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </div>
+          <span class="chip chip--mint" id="onb-mode-pill" style="min-height:28px;font-size:0.72rem;letter-spacing:0.06em;">PLAY &bull; CONNECT &bull; GROW</span>
+        </header>
+
+        <section id="onb-body" aria-live="polite"></section>
+      </main>
+    </div>
+  </div>
+
+  <p class="preview-toast" id="preview-toast" role="status" aria-live="polite"></p>
+
+  <script>
+    (function () {
+      const ICON_VER = '41';
+      const params = new URLSearchParams(location.search);
+      const rawName = (params.get('name') || '').trim();
+      const playerName = rawName || 'Majid';
+
+      const GENDER_OPTIONS = [
+        { value: 'Woman', label: 'Woman', icon: 'venus' },
+        { value: 'Man', label: 'Man', icon: 'mars' },
+        { value: 'Non-binary', label: 'Non-binary', icon: 'non-binary' },
+        { value: 'Prefer not to say', label: 'Prefer not to say', icon: 'eye-off' }
+      ];
+
+      const AGE_OPTIONS = [
+        { value: 'Under 13', label: 'Under 13', icon: 'leaf' },
+        { value: '13–17', label: '13–17', icon: 'sparkles' },
+        { value: '18–29', label: '18–29', icon: 'zap' },
+        { value: '30–39', label: '30–39', icon: 'target' },
+        { value: '40–49', label: '40–49', icon: 'award' },
+        { value: '50+', label: '50+', icon: 'trophy' }
+      ];
+
+      const LEVEL_OPTIONS = [
+        { value: 'Beginner', label: 'Beginner', desc: 'Still learning the basics', icon: 'leaf' },
+        { value: 'Recreational', label: 'Recreational', desc: 'Play for fun and fitness', icon: 'sun' },
+        { value: 'Intermediate', label: 'Intermediate', desc: 'Solid rallies and basics', icon: 'gauge' },
+        { value: 'Advanced', label: 'Advanced', desc: 'Strong technique and tactics', icon: 'zap' },
+        { value: 'Competitive', label: 'Competitive', desc: 'Train to win matches', icon: 'trophy' }
+      ];
+
+      const GOAL_OPTIONS = [
+        { value: 'Better technique', label: 'Better technique', icon: 'custom/focus-technique' },
+        { value: 'Improve footwork', label: 'Improve footwork', icon: 'footprints' },
+        { value: 'Increase fitness', label: 'Increase fitness', icon: 'heart-pulse' },
+        { value: 'Match strategy', label: 'Match strategy', icon: 'custom/focus-tactics' },
+        { value: 'Consistency', label: 'Consistency', icon: 'repeat' },
+        { value: 'Mental game', label: 'Mental game', icon: 'brain' },
+        { value: 'Power and speed', label: 'Power and speed', icon: 'zap' },
+        { value: 'Have more fun', label: 'Have more fun', icon: 'sparkles' }
+      ];
+
+      const PLAY_STYLE_OPTIONS = [
+        { value: 'Singles', label: 'Singles', icon: 'user' },
+        { value: 'Doubles', label: 'Doubles', icon: 'custom/players-2' },
+        { value: 'Mixed doubles', label: 'Mixed doubles', icon: 'users-round' },
+        { value: 'A bit of everything', label: 'A bit of everything', icon: 'layers' }
+      ];
+
+      const FREQUENCY_OPTIONS = [
+        { value: 'Less than once a week', label: 'Less than once a week', icon: 'calendar' },
+        { value: 'Once a week', label: 'Once a week', icon: 'calendar-days' },
+        { value: '2 times a week', label: '2 times a week', icon: 'calendar-check' },
+        { value: '3 times a week', label: '3 times a week', icon: 'layers' },
+        { value: '4+ times a week', label: '4+ times a week', icon: 'flame' }
+      ];
+
+      const HAND_OPTIONS = [
+        { value: 'Right-handed', label: 'Right-handed', icon: 'custom/hand-right' },
+        { value: 'Left-handed', label: 'Left-handed', icon: 'custom/hand-left' }
+      ];
+
+      const BODY_ZONES = {
+        'right-shoulder': {
+          id: 'right-shoulder',
+          name: 'Right Shoulder & Rotator Cuff',
+          short: 'R. Shoulder',
+          side: 'front',
+          sideLabel: 'Front View',
+          region: 'Right Side',
+          x: 27,
+          y: 23,
+          anatomy: 'Supraspinatus, infraspinatus, anterior deltoid & glenohumeral capsule.',
+          adjustment: 'Limits consecutive full-power overhead smashes and prioritizes controlled clears.'
+        },
+        'right-wrist': {
+          id: 'right-wrist',
+          name: 'Right Wrist & Hand',
+          short: 'R. Wrist',
+          side: 'front',
+          sideLabel: 'Front View',
+          region: 'Right Side',
+          x: 11,
+          y: 49,
+          anatomy: 'Extensor carpi radialis, wrist flexor retinaculum & triangular fibrocartilage.',
+          adjustment: 'Reduces high-torque flick serves and heavy backhand defensive snaps.'
+        },
+        'left-wrist': {
+          id: 'left-wrist',
+          name: 'Left Wrist & Hand',
+          short: 'L. Wrist',
+          side: 'front',
+          sideLabel: 'Front View',
+          region: 'Left Side',
+          x: 89,
+          y: 49,
+          anatomy: 'Wrist extensors, carpal ligaments & non-racket balance wrist.',
+          adjustment: 'Avoids floor-touch recovery drills and wrist-loaded warm-up holds.'
+        },
+        'right-knee': {
+          id: 'right-knee',
+          name: 'Right Knee & Patella',
+          short: 'R. Knee',
+          side: 'front',
+          sideLabel: 'Front View',
+          region: 'Right Side',
+          x: 41,
+          y: 72,
+          anatomy: 'Patellar tendon, meniscus, ACL/MCL ligaments & kneecap tracking.',
+          adjustment: 'Reduces deep low-stance lunges, steep jump landings, and sharp directional stops.'
+        },
+        'left-knee': {
+          id: 'left-knee',
+          name: 'Left Knee & Patella',
+          short: 'L. Knee',
+          side: 'front',
+          sideLabel: 'Front View',
+          region: 'Left Side',
+          x: 59,
+          y: 72,
+          anatomy: 'Patellar tendon, meniscus, ACL/MCL ligaments & kneecap tracking.',
+          adjustment: 'Reduces deep low-stance lunges, steep jump landings, and sharp directional stops.'
+        },
+        'lower-back': {
+          id: 'lower-back',
+          name: 'Lower Back (Lumbar Spine)',
+          short: 'Lower Back',
+          side: 'back',
+          sideLabel: 'Back View',
+          region: 'Center / Spine',
+          x: 50,
+          y: 43,
+          anatomy: 'Lumbar vertebrae (L1–L5), erector spinae, thoracolumbar fascia & SI joint.',
+          adjustment: 'Avoids deep spinal arch on late rear-court overheads and heavy repeated low lunges.'
+        },
+        'left-ankle': {
+          id: 'left-ankle',
+          name: 'Ankle & Achilles Tendon',
+          short: 'Ankle',
+          side: 'back',
+          sideLabel: 'Back View',
+          region: 'Lower Limb',
+          x: 57,
+          y: 89,
+          anatomy: 'Achilles tendon, lateral ankle ligaments (ATFL) & gastrocnemius insertion.',
+          adjustment: 'Moderates explosive split-step hops and deep corner recovery pushes.'
+        }
+      };
+
+      const state = {
+        step: 1,
+        gender: null,
+        ageGroup: null,
+        level: null,
+        goals: [],
+        playStyle: null,
+        frequency: null,
+        dominantHand: null,
+        healthy: false,
+        bodySide: 'front',
+        selectedZones: [],
+        inspectedZone: 'left-knee',
+        otherEnabled: false,
+        otherText: ''
+      };
+
+      const stage = document.getElementById('stage');
+      const appViewport = stage.querySelector('.app-viewport');
+      const shell = document.getElementById('onb-shell');
+      const bodyEl = document.getElementById('onb-body');
+      const bannerEl = document.getElementById('surface-banner');
+      const toastEl = document.getElementById('preview-toast');
+      const ctlViewport = document.getElementById('ctl-viewport');
+      const ctlStep = document.getElementById('ctl-step');
+      const ctlRole = document.getElementById('ctl-role');
+
+      function iconPath(name) {
+        if (name.startsWith('custom/')) {
+          return `./icons/${name}.svg?v=${ICON_VER}`;
+        }
+        return `./icons/lucide/${name}.svg?v=${ICON_VER}`;
+      }
+
+      function applyIcons() {
+        document.querySelectorAll('[data-lucide]').forEach((el) => {
+          el.style.setProperty('--icon', `url("${iconPath(el.dataset.lucide)}")`);
+        });
+      }
+
+      function setToast(msg) {
+        toastEl.textContent = msg;
+      }
+
+      function isStepValid(step) {
+        if (step === 1) return Boolean(state.gender);
+        if (step === 2) return Boolean(state.ageGroup);
+        if (step === 3) return Boolean(state.level);
+        if (step === 4) return state.goals.length > 0;
+        if (step === 5) return Boolean(state.playStyle);
+        if (step === 6) return Boolean(state.frequency);
+        if (step === 7) return Boolean(state.dominantHand);
+        if (step === 8) {
+          return state.healthy || state.selectedZones.length > 0 || (state.otherEnabled && state.otherText.trim().length > 0);
+        }
+        return true;
+      }
+
+      function renderProgressHeader(step, title, subtitle) {
+        const pct = Math.round((step / 8) * 100);
+        return `
+          <div class="onb-step-block">
+            <span class="onb-step-label">${step} of 8</span>
+            <div class="onb-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="8" aria-valuenow="${step}" aria-label="Onboarding progress">
+              <div class="onb-progress-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+          <div style="display:grid;gap:6px;">
+            <h1 class="onb-title">${title}</h1>
+            <p class="onb-sub">${subtitle}</p>
+          </div>
+        `;
+      }
+
+      function renderSingleList(options, selectedVal, dataKey) {
+        return `
+          <div class="onb-options" role="radiogroup">
+            ${options.map((opt) => {
+              const sel = selectedVal === opt.value;
+              return `
+                <button type="button" class="onb-option ${sel ? 'is-selected' : ''}" role="radio" aria-checked="${sel}" data-pick-${dataKey}="${opt.value}">
+                  <span class="onb-option__left">
+                    <span class="onb-option__icon">
+                      <span class="ui-icon" data-lucide="${opt.icon}" aria-hidden="true"></span>
+                    </span>
+                    <span class="onb-option__text">
+                      <span class="onb-option__title">${opt.label}</span>
+                      ${opt.desc ? `<span class="onb-option__desc">${opt.desc}</span>` : ''}
+                    </span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderMultiGoals() {
+        return `
+          <div class="onb-options" role="group" aria-label="Main badminton goals">
+            ${GOAL_OPTIONS.map((opt) => {
+              const sel = state.goals.includes(opt.value);
+              return `
+                <button type="button" class="onb-option ${sel ? 'is-selected' : ''}" role="checkbox" aria-checked="${sel}" data-toggle-goal="${opt.value}">
+                  <span class="onb-option__left">
+                    <span class="onb-option__icon">
+                      <span class="ui-icon" data-lucide="${opt.icon}" aria-hidden="true"></span>
+                    </span>
+                    <span class="onb-option__text">
+                      <span class="onb-option__title">${opt.label}</span>
+                    </span>
+                  </span>
+                  <span class="onb-check-box" aria-hidden="true">
+                    <span class="ui-icon" data-lucide="check"></span>
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderPhysicalStep() {
+        const genderTag = state.gender === 'Woman' ? 'Female' : state.gender === 'Man' ? 'Male' : 'Player';
+        const orientLabel = state.bodySide === 'front' ? 'Anterior' : 'Posterior';
+        const frontCount = state.selectedZones.filter((id) => BODY_ZONES[id]?.side === 'front').length;
+        const backCount = state.selectedZones.filter((id) => BODY_ZONES[id]?.side === 'back').length;
+        const sideZones = Object.values(BODY_ZONES).filter((z) => z.side === state.bodySide);
+        const inspected = BODY_ZONES[state.inspectedZone] || sideZones[0] || BODY_ZONES['left-knee'];
+        const isInspectedSel = !state.healthy && state.selectedZones.includes(inspected.id);
+
+        const selectedChips = state.selectedZones.map((id) => {
+          const z = BODY_ZONES[id];
+          if (!z) return '';
+          return `
+            <button type="button" class="ep-area-chip" data-inspect-chip="${z.id}">
+              <span>&bull; ${z.name}</span>
+              <span class="ui-icon" data-lucide="x" data-remove-chip="${z.id}" aria-label="Remove ${z.name}" style="--icon-size:13px;"></span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div style="display:grid;gap:14px;">
+            <button type="button" class="ep-healthy-toggle ${state.healthy ? 'is-active' : ''}" id="btn-healthy">
+              <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+              <span>No injuries (Healthy)</span>
+            </button>
+
+            <div class="ep-body-slot">
+              <div class="ep-body-slot__bar">
+                <div class="ep-view-toggle" role="group" aria-label="Body anatomy orientation">
+                  <button type="button" class="ep-view-btn ${state.bodySide === 'front' ? 'is-active' : ''}" data-body-side="front">
+                    <span>Front</span>
+                    ${frontCount ? `<span class="ep-view-count">${frontCount}</span>` : ''}
+                  </button>
+                  <button type="button" class="ep-view-btn ${state.bodySide === 'back' ? 'is-active' : ''}" data-body-side="back">
+                    <span>Back</span>
+                    ${backCount ? `<span class="ep-view-count">${backCount}</span>` : ''}
+                  </button>
+                </div>
+                <span class="chip chip--mint" style="min-height:28px;font-size:0.75rem;">${genderTag} &middot; ${orientLabel}</span>
+              </div>
+
+              <p class="ep-body-slot-note">Tap any joint or muscle group on the body to select &amp; inspect details</p>
+
+              <div class="ep-body-sides">
+                <span>R &middot; RIGHT</span>
+                <span>L &middot; LEFT</span>
+              </div>
+
+              <div class="onb-body-stage">
+                <img class="ep-body-figure ${state.healthy ? 'is-muted' : ''}" src="./profile-assets/body-anatomy-front.png" alt="Anatomy body map (${orientLabel} view)">
+                ${sideZones.map((z) => {
+                  const sel = !state.healthy && state.selectedZones.includes(z.id);
+                  const insp = state.inspectedZone === z.id;
+                  return `
+                    <button
+                      type="button"
+                      class="onb-hotspot ${sel ? 'is-selected' : ''} ${insp ? 'is-inspected' : ''}"
+                      style="left:${z.x}%;top:${z.y}%;"
+                      data-hotspot="${z.id}"
+                      aria-label="${z.name}${sel ? ' (selected)' : ''}"
+                      aria-pressed="${sel}"
+                    ></button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="prf-filter-pills" style="justify-content:center;" aria-label="Quick body zone selector">
+                ${Object.values(BODY_ZONES).map((z) => {
+                  const sel = !state.healthy && state.selectedZones.includes(z.id);
+                  return `
+                    <button type="button" class="prf-filter-pill ${sel ? 'is-active' : ''}" data-quick-zone="${z.id}" style="min-height:30px;padding:4px 10px;font-size:0.75rem;${sel ? 'border-color:var(--injury);color:var(--injury-text);background:rgba(251,146,60,0.16);' : ''}">
+                      ${z.short}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${!state.healthy ? `
+              <div class="ep-zone-card">
+                <div class="ep-zone-card__head">
+                  <h3 class="ep-zone-card__title">${inspected.name}</h3>
+                  <button type="button" class="ep-area-chip" id="btn-toggle-zone" style="${isInspectedSel ? 'background:var(--injury);border-color:var(--injury);color:#0C2747;' : ''}">
+                    <span class="ui-icon" data-lucide="${isInspectedSel ? 'circle-check' : 'plus'}" aria-hidden="true" style="--icon-size:13px;color:${isInspectedSel ? '#0C2747' : 'currentColor'};"></span>
+                    <span>${isInspectedSel ? 'Selected \u00b7 Remove' : 'Select area'}</span>
+                  </button>
+                </div>
+                <div class="ep-zone-tags">
+                  <span class="chip" style="min-height:24px;padding:2px 8px;font-size:0.72rem;">${inspected.sideLabel}</span>
+                  <span class="chip" style="min-height:24px;padding:2px 8px;font-size:0.72rem;">${inspected.region}</span>
+                </div>
+                <p class="ep-zone-copy"><strong>Anatomy:</strong> ${inspected.anatomy}</p>
+                <p class="ep-zone-copy"><strong>Training adjustment:</strong> ${inspected.adjustment}</p>
+              </div>
+
+              ${state.selectedZones.length ? `
+                <div>
+                  <span class="field-hint" style="display:block;margin-bottom:6px;text-align:left;">Selected areas (${state.selectedZones.length}) &mdash; click to inspect or remove:</span>
+                  <div class="ep-selected-chips">${selectedChips}</div>
+                </div>
+              ` : ''}
+
+              <label class="ep-other-check">
+                <input type="checkbox" id="chk-other" ${state.otherEnabled ? 'checked' : ''} style="accent-color:var(--mint);width:18px;height:18px;">
+                <span>Other condition</span>
+              </label>
+
+              ${state.otherEnabled ? `
+                <div>
+                  <label for="inp-other" class="field-hint" style="display:block;margin-bottom:6px;text-align:left;font-weight:700;color:var(--off-white);">Describe other condition</label>
+                  <input class="ep-other-input" id="inp-other" type="text" value="${state.otherText}" placeholder="e.g. Achilles tightness, mild elbow tendonitis">
+                </div>
+              ` : ''}
+            ` : `
+              <div class="inv-note-box">
+                Marked as healthy &mdash; Smashi will assign full-range badminton drills without injury restrictions.
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      function renderActions(step) {
+        const valid = isStepValid(step);
+        const nextLabel = step === 8 ? 'Continue' : 'Next';
+        return `
+          <div class="onb-actions">
+            ${step > 1 ? `
+              <button type="button" class="onb-btn-back" id="btn-back">
+                <span class="ui-icon" data-lucide="chevron-left" style="--icon-size:17px;" aria-hidden="true"></span>
+                <span>Back</span>
+              </button>
+            ` : ''}
+            <button type="button" class="onb-btn-next" id="btn-next" ${valid ? '' : 'disabled'}>
+              <span>${nextLabel}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderCompletion() {
+        return `
+          <div class="onb-done-card">
+            <span class="onb-done-kicker">
+              <span class="ui-icon" data-lucide="circle-check" style="--icon-size:18px;" aria-hidden="true"></span>
+              <span>Perfect</span>
+            </span>
+            <h1 class="onb-title" style="font-size:clamp(1.75rem,4.5vw,2.35rem);">Your profile is ready</h1>
+            <p class="onb-sub">Nice work, ${playerName}. Let&rsquo;s build your first training together.</p>
+            <div class="onb-done-actions">
+              <a class="btn-pill-mint" href="./design-training.html" style="min-height:46px;padding:0 22px;text-decoration:none;">Start training</a>
+              <a class="onb-done-secondary" href="./home.html">Go to home</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        ctlStep.value = String(state.step);
+        shell.classList.toggle('onb-shell--wide', state.step === 8);
+
+        let html = '';
+        if (state.step === 1) {
+          html = `
+            ${renderProgressHeader(1, 'Gender', 'This helps us personalize your training. Choose what fits you best.')}
+            ${renderSingleList(GENDER_OPTIONS, state.gender, 'gender')}
+            ${renderActions(1)}
+          `;
+        } else if (state.step === 2) {
+          html = `
+            ${renderProgressHeader(2, 'How old are you?', 'This helps us match better drills for you.')}
+            ${renderSingleList(AGE_OPTIONS, state.ageGroup, 'age')}
+            ${renderActions(2)}
+          `;
+        } else if (state.step === 3) {
+          html = `
+            ${renderProgressHeader(3, 'What is your playing level?', 'This helps us match better drills for you.')}
+            ${renderSingleList(LEVEL_OPTIONS, state.level, 'level')}
+            ${renderActions(3)}
+          `;
+        } else if (state.step === 4) {
+          html = `
+            ${renderProgressHeader(4, 'What are your main goals?', 'Pick at least one. You can select all that apply.')}
+            ${renderMultiGoals()}
+            ${renderActions(4)}
+          `;
+        } else if (state.step === 5) {
+          html = `
+            ${renderProgressHeader(5, 'How do you usually play?', 'This helps us match better drills for you.')}
+            ${renderSingleList(PLAY_STYLE_OPTIONS, state.playStyle, 'style')}
+            ${renderActions(5)}
+          `;
+        } else if (state.step === 6) {
+          html = `
+            ${renderProgressHeader(6, 'How often do you train?', 'This helps us match better drills for you.')}
+            ${renderSingleList(FREQUENCY_OPTIONS, state.frequency, 'freq')}
+            ${renderActions(6)}
+          `;
+        } else if (state.step === 7) {
+          html = `
+            ${renderProgressHeader(7, 'Dominant hand', 'This helps us match better drills for you.')}
+            ${renderSingleList(HAND_OPTIONS, state.dominantHand, 'hand')}
+            ${renderActions(7)}
+          `;
+        } else if (state.step === 8) {
+          html = `
+            ${renderProgressHeader(8, 'Any physical conditions?', 'Select None, or any areas we should be careful with.')}
+            ${renderPhysicalStep()}
+            ${renderActions(8)}
+          `;
+        } else {
+          html = renderCompletion();
+        }
+
+        bodyEl.innerHTML = `<div style="display:grid;gap:18px;">${html}</div>`;
+        applyIcons();
+        wireStepEvents();
+      }
+
+      function wireStepEvents() {
+        const bindSingle = (attr, key) => {
+          bodyEl.querySelectorAll(`[data-pick-${attr}]`).forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state[key] = btn.getAttribute(`data-pick-${attr}`);
+              render();
+            });
+          });
+        };
+        bindSingle('gender', 'gender');
+        bindSingle('age', 'ageGroup');
+        bindSingle('level', 'level');
+        bindSingle('style', 'playStyle');
+        bindSingle('freq', 'frequency');
+        bindSingle('hand', 'dominantHand');
+
+        bodyEl.querySelectorAll('[data-toggle-goal]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.toggleGoal;
+            const idx = state.goals.indexOf(val);
+            if (idx >= 0) state.goals.splice(idx, 1);
+            else state.goals.push(val);
+            render();
+          });
+        });
+
+        const healthyBtn = document.getElementById('btn-healthy');
+        if (healthyBtn) {
+          healthyBtn.addEventListener('click', () => {
+            state.healthy = !state.healthy;
+            render();
+          });
+        }
+
+        bodyEl.querySelectorAll('[data-body-side]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.bodySide = btn.dataset.bodySide;
+            const firstOnSide = Object.values(BODY_ZONES).find((z) => z.side === state.bodySide);
+            if (firstOnSide && BODY_ZONES[state.inspectedZone]?.side !== state.bodySide) {
+              state.inspectedZone = firstOnSide.id;
+            }
+            render();
+          });
+        });
+
+        bodyEl.querySelectorAll('[data-hotspot], [data-quick-zone]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.hotspot || btn.dataset.quickZone;
+            state.healthy = false;
+            state.inspectedZone = id;
+            if (BODY_ZONES[id]) state.bodySide = BODY_ZONES[id].side;
+            const idx = state.selectedZones.indexOf(id);
+            if (idx >= 0) state.selectedZones.splice(idx, 1);
+            else state.selectedZones.push(id);
+            render();
+          });
+        });
+
+        const toggleZoneBtn = document.getElementById('btn-toggle-zone');
+        if (toggleZoneBtn) {
+          toggleZoneBtn.addEventListener('click', () => {
+            state.healthy = false;
+            const id = state.inspectedZone;
+            const idx = state.selectedZones.indexOf(id);
+            if (idx >= 0) state.selectedZones.splice(idx, 1);
+            else state.selectedZones.push(id);
+            render();
+          });
+        }
+
+        bodyEl.querySelectorAll('[data-inspect-chip]').forEach((chip) => {
+          chip.addEventListener('click', (e) => {
+            const removeId = e.target.getAttribute('data-remove-chip');
+            if (removeId) {
+              state.selectedZones = state.selectedZones.filter((z) => z !== removeId);
+            } else {
+              const id = chip.dataset.inspectChip;
+              state.inspectedZone = id;
+              if (BODY_ZONES[id]) state.bodySide = BODY_ZONES[id].side;
+            }
+            render();
+          });
+        });
+
+        const chkOther = document.getElementById('chk-other');
+        if (chkOther) {
+          chkOther.addEventListener('change', () => {
+            state.otherEnabled = chkOther.checked;
+            render();
+          });
+        }
+
+        const inpOther = document.getElementById('inp-other');
+        if (inpOther) {
+          inpOther.addEventListener('input', () => {
+            state.otherText = inpOther.value;
+            const nextBtn = document.getElementById('btn-next');
+            if (nextBtn) nextBtn.disabled = !isStepValid(8);
+          });
+        }
+
+        const backBtn = document.getElementById('btn-back');
+        if (backBtn) {
+          backBtn.addEventListener('click', () => {
+            if (state.step > 1) {
+              state.step -= 1;
+              render();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+        }
+
+        const nextBtn = document.getElementById('btn-next');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            if (!isStepValid(state.step)) return;
+            state.step += 1;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (state.step === 9) setToast('Profile onboarding complete.');
+          });
+        }
+      }
+
+      function updateDesktopScale() {
+        if (ctlViewport.value === 'desktop-1280') {
+          const avail = Math.max(280, stage.clientWidth - 32);
+          const scale = Math.min(1, avail / 1280);
+          appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+          appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+        } else {
+          appViewport.style.removeProperty('--desktop-scale');
+          appViewport.style.marginBottom = '';
+        }
+      }
+
+      function syncRoleViewport(force) {
+        const isMobileRole = ctlRole.value === 'mobile';
+        const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+        if (autoOpt) autoOpt.disabled = isMobileRole;
+        if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+          ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+        }
+      }
+
+      function syncPreview() {
+        syncRoleViewport(false);
+        const vp = ctlViewport.value;
+        stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+        if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+        else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+        else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+        const role = ctlRole.value;
+        if (role === 'mobile') {
+          bannerEl.hidden = true;
+        } else if (role === 'web-player') {
+          bannerEl.hidden = false;
+          bannerEl.textContent = 'Web player: Onboarding completes right after first sign-up and feeds your Training Builder profile.';
+        } else {
+          bannerEl.hidden = false;
+          bannerEl.textContent = 'Web Admin: Player onboarding wizard is shown to new player accounts upon first login.';
+        }
+        updateDesktopScale();
+      }
+
+      ctlStep.addEventListener('change', () => {
+        const target = Number(ctlStep.value);
+        // Pre-fill demo defaults when jumping ahead in preview toolbar so Next/Continue states make sense
+        if (target > 1 && !state.gender) state.gender = 'Woman';
+        if (target > 2 && !state.ageGroup) state.ageGroup = '18–29';
+        if (target > 3 && !state.level) state.level = 'Intermediate';
+        if (target > 4 && !state.goals.length) state.goals = ['Better technique', 'Improve footwork', 'Increase fitness'];
+        if (target > 5 && !state.playStyle) state.playStyle = 'Doubles';
+        if (target > 6 && !state.frequency) state.frequency = '2 times a week';
+        if (target > 7 && !state.dominantHand) state.dominantHand = 'Right-handed';
+        if (target >= 8 && !state.healthy && !state.selectedZones.length) {
+          state.selectedZones = ['right-wrist', 'left-wrist', 'right-knee', 'left-knee'];
+          state.inspectedZone = 'left-knee';
+        }
+        state.step = target;
+        render();
+      });
+
+      ctlViewport.addEventListener('change', syncPreview);
+      ctlRole.addEventListener('change', () => {
+        syncRoleViewport(true);
+        syncPreview();
+      });
+      window.addEventListener('resize', updateDesktopScale);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(updateDesktopScale).observe(appViewport);
+      }
+
+      syncPreview();
+      render();
+    })();
+  </script>
+</body>
+</html>
