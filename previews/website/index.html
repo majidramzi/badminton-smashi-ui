@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi &mdash; Badminton Training Planner &amp; Court Companion</title>
+  <meta name="description" content="Assign coach-curated badminton training sessions in seconds, run drills live on court, invite playing partners, and track your 12-week progress on Web and Mobile.">
+  <meta property="og:title" content="Smashi — Play • Connect • Grow">
+  <meta property="og:description" content="Badminton training planner, live court runner, and group session companion across Web, iOS, and Android.">
+  <meta property="og:image" content="../../assets/app-icon/web/og-image-1200x630.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
+  <link rel="stylesheet" href="./site.css?v=4">
+</head>
+<body data-page="home">
+  <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M 980 -40 C 1090 140 1200 265 1350 355" fill="none" stroke="#14B8A6" stroke-opacity="0.18" stroke-width="2" />
+    <path d="M 840 -40 C 980 205 1130 340 1350 430" fill="none" stroke="#8FE9D1" stroke-opacity="0.11" stroke-width="1.5" />
+    <path d="M -80 730 C 260 660 540 790 920 890" fill="none" stroke="#066B6E" stroke-opacity="0.34" stroke-width="2.5" />
+  </svg>
+
+  <div id="ws-header-mount"></div>
+
+  <nav class="ws-section-dots" id="ws-section-dots" aria-label="Page sections">
+    <a class="ws-section-dot is-active" href="#hero" data-section-target="hero" aria-label="Overview" aria-current="true">
+      <span class="ws-section-dot__label">Overview</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#capabilities" data-section-target="capabilities" aria-label="Highlights">
+      <span class="ws-section-dot__label">Highlights</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#showcase" data-section-target="showcase" aria-label="Inside Smashi">
+      <span class="ws-section-dot__label">Inside Smashi</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#features" data-section-target="features" aria-label="Features">
+      <span class="ws-section-dot__label">Features</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#how-it-works" data-section-target="how-it-works" aria-label="How It Works">
+      <span class="ws-section-dot__label">How It Works</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#routines" data-section-target="routines" aria-label="Player Routines">
+      <span class="ws-section-dot__label">Player Routines</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#plans" data-section-target="plans" aria-label="Plans">
+      <span class="ws-section-dot__label">Plans</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#get-started" data-section-target="get-started" aria-label="Get Started">
+      <span class="ws-section-dot__label">Get Started</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+  </nav>
+
+  <main class="ws-main">
+    <!-- Hero -->
+    <section class="ws-hero" id="hero">
+      <div class="ws-container ws-hero-grid">
+        <div>
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>
+            <span>Badminton Planner &middot; Web &amp; Mobile</span>
+          </div>
+
+          <h1 class="ws-h1">
+            Train Smarter on Every Court.
+            <span class="ws-text-gradient">Play Connected.</span>
+          </h1>
+
+          <p class="ws-lead">
+            Build tailored solo or group badminton sessions in seconds from coach-designed drills matched to your shots, court zones, intensity, and physical guardrails — then run every drill live on court across Web, iOS, and Android.
+          </p>
+
+          <div class="ws-cta-group">
+            <button type="button" class="ws-btn-primary" data-open-download>
+              <span>Start Free on Web</span>
+              <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+            </button>
+            <a class="ws-btn-secondary" href="./features.html">
+              <span class="ui-icon" data-lucide="layers" style="--icon-size:16px;" aria-hidden="true"></span>
+              <span>Explore Features</span>
+            </a>
+          </div>
+
+          <div class="ws-store-row">
+            <button type="button" class="ws-store-badge" data-open-download>
+              <span class="ui-icon" data-lucide="smartphone" style="--icon-size:20px;color:var(--mint);" aria-hidden="true"></span>
+              <span>
+                <small>Download on the</small>
+                <strong>App Store (iOS)</strong>
+              </span>
+            </button>
+            <button type="button" class="ws-store-badge" data-open-download>
+              <span class="ui-icon" data-lucide="smartphone" style="--icon-size:20px;color:var(--mint);" aria-hidden="true"></span>
+              <span>
+                <small>Get it on</small>
+                <strong>Google Play</strong>
+              </span>
+            </button>
+          </div>
+
+          <div class="ws-hero-stats">
+            <div class="ws-hero-stat">
+              <strong class="tabular">8-Step</strong>
+              <span>Guided Training Builder</span>
+            </div>
+            <div class="ws-hero-stat">
+              <strong class="tabular">1&ndash;4 Players</strong>
+              <span>Solo &amp; Group Invites</span>
+            </div>
+            <div class="ws-hero-stat">
+              <strong class="tabular">12 Weeks</strong>
+              <span>Streak &amp; Progress Matrix</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ws-hero-stage" aria-label="Live Smashi training session preview">
+          <div class="ws-hero-halo" aria-hidden="true"></div>
+          <img class="ws-hero-shuttle" src="../home-assets/shuttlecock-hero.png" alt="3D badminton shuttlecock">
+
+          <div class="ws-device-card">
+            <div class="ws-device-top">
+              <span class="ws-pill-live">
+                <span class="ws-dot-mint" aria-hidden="true"></span>
+                <span>LIVE ON COURT &middot; 24:18</span>
+              </span>
+              <span class="ws-chip ws-chip--sand">
+                <span class="ui-icon" data-custom-icon="players-4" aria-hidden="true"></span>
+                <span>Group &middot; 4 Players</span>
+              </span>
+            </div>
+
+            <div>
+              <h2 class="ws-session-mock-title">Backhand Clear &amp; Net Kill</h2>
+              <p class="ws-p" style="font-size:0.8125rem;margin-top:4px;">Generated from Front/Back court focus &amp; shoulder-safe load</p>
+            </div>
+
+            <div class="ws-mock-meta">
+              <span class="ws-chip">
+                <span class="ui-icon" data-lucide="clock" aria-hidden="true"></span>
+                <span>45 min</span>
+              </span>
+              <span class="ws-chip ws-chip--mod">
+                <span class="ui-icon" data-lucide="flame" aria-hidden="true"></span>
+                <span>Moderate</span>
+              </span>
+              <span class="ws-chip">
+                <span class="ui-icon" data-custom-icon="court-full" aria-hidden="true"></span>
+                <span>Front + Back Court</span>
+              </span>
+            </div>
+
+            <div class="ws-drill-mini">
+              <div class="ws-drill-mini__row">
+                <span class="ws-drill-mini__left">
+                  <span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span>
+                  <span>Dynamic Footwork Warm-up</span>
+                </span>
+                <span class="tabular" style="color:var(--mint);font-weight:700;">Done &middot; 8m</span>
+              </div>
+              <div class="ws-drill-mini__row is-active">
+                <span class="ws-drill-mini__left">
+                  <span class="ui-icon" data-custom-icon="shot-net" aria-hidden="true"></span>
+                  <span>Multi-Shuttle Net &amp; Backhand</span>
+                </span>
+                <span class="tabular" style="color:var(--mint);font-weight:800;">06:42 left</span>
+              </div>
+              <div class="ws-drill-mini__row">
+                <span class="ws-drill-mini__left">
+                  <span class="ui-icon" data-lucide="leaf" aria-hidden="true"></span>
+                  <span>Cool-down &amp; Session Feedback</span>
+                </span>
+                <span class="tabular" style="color:var(--text-muted);">Up next &middot; 7m</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ws-floating-badge">
+            <span class="ws-icon-tile" style="width:36px;height:36px;border-radius:10px;">
+              <span class="ui-icon" data-lucide="trophy" style="--icon-size:18px;" aria-hidden="true"></span>
+            </span>
+            <div>
+              <strong style="display:block;color:var(--off-white);">4-Session Weekly Streak</strong>
+              <span style="color:var(--mint);font-size:0.72rem;font-weight:700;">Synced across Web &amp; Mobile</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Capability Strip -->
+    <section class="ws-sec ws-sec--tight" id="capabilities">
+      <div class="ws-container ws-strip">
+        <article class="ws-strip-card">
+          <span class="ws-icon-tile">
+            <span class="ui-icon" data-custom-icon="focus-technique" aria-hidden="true"></span>
+          </span>
+          <h3 class="ws-h3">Shot &amp; Zone Precision</h3>
+          <p class="ws-p" style="font-size:0.84375rem;">Target smash, drop, clear, net, drive, or lift across front, mid, back, or full court.</p>
+        </article>
+        <article class="ws-strip-card">
+          <span class="ws-icon-tile">
+            <span class="ui-icon" data-lucide="timer" aria-hidden="true"></span>
+          </span>
+          <h3 class="ws-h3">Live Stage Runner</h3>
+          <p class="ws-p" style="font-size:0.84375rem;">Hands-free court timer with stage demos, step-by-step diagrams, and warm-up pacing.</p>
+        </article>
+        <article class="ws-strip-card">
+          <span class="ws-icon-tile ws-icon-tile--sand">
+            <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+          </span>
+          <h3 class="ws-h3">Group Sessions &amp; Invites</h3>
+          <p class="ws-p" style="font-size:0.84375rem;">Invite 2&ndash;4 players, track Accepted/Pending status, and share drills effortlessly.</p>
+        </article>
+        <article class="ws-strip-card">
+          <span class="ws-icon-tile">
+            <span class="ui-icon" data-lucide="heart-pulse" aria-hidden="true"></span>
+          </span>
+          <h3 class="ws-h3">Injury-Aware Body Map</h3>
+          <p class="ws-p" style="font-size:0.84375rem;">Log shoulder, knee, or ankle notes so Smashi adapts training volume automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Interactive Product Showcase -->
+    <section class="ws-sec" id="showcase">
+      <div class="ws-container">
+        <div class="ws-sec-head ws-sec-head--center">
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+            <span>Inside the Smashi Platform</span>
+          </div>
+          <h2 class="ws-h2">One Seamless System from Planning to Cool-Down</h2>
+          <p class="ws-p">Explore the core workflows shared across the Smashi Web App and Mobile App.</p>
+        </div>
+
+        <div class="ws-showcase">
+          <div class="ws-tabs" role="tablist" aria-label="Smashi platform workflows">
+            <button type="button" class="ws-tab is-active" role="tab" aria-selected="true" data-sc-tab="builder">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span>1. Training Builder</span>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-sc-tab="runner">
+              <span class="ui-icon" data-lucide="play" aria-hidden="true"></span>
+              <span>2. Live Court Runner</span>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-sc-tab="invites">
+              <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+              <span>3. Group &amp; Invites</span>
+            </button>
+            <button type="button" class="ws-tab" role="tab" aria-selected="false" data-sc-tab="calendar">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>4. Calendar &amp; Streak</span>
+            </button>
+          </div>
+
+          <div class="ws-showcase-stage" id="sc-stage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features -->
+    <section class="ws-sec" id="features">
+      <div class="ws-container">
+        <div class="ws-sec-head ws-sec-head--center">
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-lucide="layers" aria-hidden="true"></span>
+            <span>Built for Badminton Players</span>
+          </div>
+          <h2 class="ws-h2">Every Detail Tuned for Real Court Sessions</h2>
+          <p class="ws-p">From multi-shuttle feeding drills to quick post-session feedback that sharpens your next workout.</p>
+        </div>
+
+        <div class="ws-bento">
+          <article class="ws-card ws-card--highlight ws-bento__wide">
+            <span class="ws-icon-tile">
+              <span class="ui-icon" data-custom-icon="multi-shuttle" aria-hidden="true"></span>
+            </span>
+            <h3 class="ws-h3">Custom Training in 8 Guided Steps + Smart Review</h3>
+            <p class="ws-p">
+              Pick solo or group size, intensity (Light / Moderate / Hard), duration (&plusmn;5 min tuning), focus areas, court zones, and shots. Preview the explanation ("Why this training?"), swap or add drills before saving straight to your calendar.
+            </p>
+            <div>
+              <a class="ws-btn-secondary" href="./features.html" style="min-height:42px;padding:0 16px;font-size:0.84375rem;">Explore All Features</a>
+            </div>
+          </article>
+
+          <article class="ws-card">
+            <span class="ws-icon-tile ws-icon-tile--sand">
+              <span class="ui-icon" data-custom-icon="court-mid" aria-hidden="true"></span>
+            </span>
+            <h3 class="ws-h3">Visual Court &amp; Demo Slots</h3>
+            <p class="ws-p">Every drill includes clean Demo media and Step-by-step court placement guides so you never guess footwork spacing.</p>
+          </article>
+
+          <article class="ws-card">
+            <span class="ws-icon-tile">
+              <span class="ui-icon" data-lucide="calendar-check" aria-hidden="true"></span>
+            </span>
+            <h3 class="ws-h3">4-Type Smart Calendar</h3>
+            <p class="ws-p">Track Scheduled Trainings, Matches, Group Sessions, and Reminders in one monthly view &mdash; or turn any court booking into a training plan.</p>
+          </article>
+
+          <article class="ws-card">
+            <span class="ws-icon-tile">
+              <span class="ui-icon" data-lucide="chart-no-axes-column" aria-hidden="true"></span>
+            </span>
+            <h3 class="ws-h3">12-Week Progress &amp; Insights</h3>
+            <p class="ws-p">See your streak dot matrix, completed drill balance, and adaptive coaching insights that evolve after each Cool-down rating.</p>
+          </article>
+
+          <article class="ws-card">
+            <span class="ws-icon-tile">
+              <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+            </span>
+            <h3 class="ws-h3">Physical Guardrails</h3>
+            <p class="ws-p">Mark sensitive joints on the interactive Front/Back Body Map inside Edit Profile so drills stay effective without overloading injuries.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works (3 Steps) -->
+    <section class="ws-sec" id="how-it-works">
+      <div class="ws-container">
+        <div class="ws-sec-head ws-sec-head--center">
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-lucide="zap" aria-hidden="true"></span>
+            <span>How It Works</span>
+          </div>
+          <h2 class="ws-h2">From Court Idea to Structured Session in Under 60 Seconds</h2>
+        </div>
+
+        <div class="ws-steps-grid">
+          <article class="ws-card">
+            <span class="ws-step-num tabular">1</span>
+            <h3 class="ws-h3">Set Goals, Players &amp; Court</h3>
+            <p class="ws-p">Choose who is playing (solo or 2&ndash;4 friends), shuttle setup, focus, court zones, intensity, and how many minutes you have on court.</p>
+          </article>
+          <article class="ws-card ws-card--highlight">
+            <span class="ws-step-num tabular">2</span>
+            <h3 class="ws-h3">Review &amp; Fine-Tune Drills</h3>
+            <p class="ws-p">Inspect the generated Warm-up, Main Drills, and Cool-down. Adjust duration by &plusmn;5 min, replace drills, or invite your group directly.</p>
+          </article>
+          <article class="ws-card">
+            <span class="ws-step-num tabular">3</span>
+            <h3 class="ws-h3">Run Live &amp; Log Progress</h3>
+            <p class="ws-p">Press Start Training at court side, follow the stage timer and demos, submit Cool-down feedback, and keep your 12-week streak growing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Player Use Cases -->
+    <section class="ws-sec" id="routines">
+      <div class="ws-container">
+        <div class="ws-sec-head ws-sec-head--center">
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+            <span>Designed Around Real Badminton Routines</span>
+          </div>
+          <h2 class="ws-h2">Whether You Train Alone, in Doubles, or Recovering</h2>
+        </div>
+
+        <div class="ws-steps-grid">
+          <article class="ws-card">
+            <span class="ws-chip">Singles Competitor</span>
+            <h3 class="ws-h3">Sharpen Footwork &amp; Consistency</h3>
+            <p class="ws-p">&ldquo;I generate a 45-minute back-court clear &amp; drop routine before league nights and follow the timer right from my phone on court.&rdquo;</p>
+          </article>
+          <article class="ws-card">
+            <span class="ws-chip ws-chip--sand">Doubles Squad (4 Players)</span>
+            <h3 class="ws-h3">Everyone Shows Up Aligned</h3>
+            <p class="ws-p">&ldquo;Instead of wasting 15 minutes deciding what to practice, I send a Smashi Training Invite and all four of us see the exact drill rotation.&rdquo;</p>
+          </article>
+          <article class="ws-card">
+            <span class="ws-chip">Knee &amp; Shoulder Safe</span>
+            <h3 class="ws-h3">Smart Return to Full Pace</h3>
+            <p class="ws-p">&ldquo;Logging mild shoulder soreness in my Physical Conditions automatically keeps heavy overhead smashing out of my weekly plan.&rdquo;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Preview -->
+    <section class="ws-sec" id="plans">
+      <div class="ws-container">
+        <div class="ws-sec-head ws-sec-head--center">
+          <div class="ws-eyebrow">
+            <span class="ui-icon" data-lucide="gem" aria-hidden="true"></span>
+            <span>Simple Transparent Plans</span>
+          </div>
+          <h2 class="ws-h2">Start Free on Web &amp; Upgrade When Your Squad Grows</h2>
+          <p class="ws-p">Try Smashi with zero credit card required. Full plan comparison and FAQ on the Pricing page.</p>
+        </div>
+
+        <div class="ws-pricing-grid" style="max-width:860px;margin:0 auto;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
+          <article class="ws-price-card">
+            <div>
+              <span class="ws-chip">Free Forever</span>
+              <h3 class="ws-h3" style="margin-top:12px;">Player Free</h3>
+              <div class="ws-price-amount">
+                <span class="ws-price-num tabular">$0</span>
+                <span class="ws-price-per">/ month</span>
+              </div>
+              <p class="ws-p" style="font-size:0.875rem;margin-bottom:16px;">Everything you need to build solo sessions and track weekly activity.</p>
+              <ul class="ws-check-list">
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>8-step training builder (solo)</span></li>
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Live session runner &amp; stage timer</span></li>
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Monthly calendar &amp; reminders</span></li>
+              </ul>
+            </div>
+            <button type="button" class="ws-btn-secondary" data-open-download style="width:100%;">Create Free Account</button>
+          </article>
+
+          <article class="ws-price-card ws-price-card--pro">
+            <div>
+              <span class="ws-pill-live"><span class="ws-dot-mint" aria-hidden="true"></span><span>MOST POPULAR</span></span>
+              <h3 class="ws-h3" style="margin-top:12px;">Smashi Pro</h3>
+              <div class="ws-price-amount">
+                <span class="ws-price-num tabular">$7</span>
+                <span class="ws-price-per">/ month billed annually</span>
+              </div>
+              <p class="ws-p" style="font-size:0.875rem;margin-bottom:16px;">Unlock group invites, unlimited drills, and adaptive learning insights.</p>
+              <ul class="ws-check-list">
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Unlimited sessions &amp; drill swaps</span></li>
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>2&ndash;4 player group invites &amp; friend feed</span></li>
+                <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>12-week insights &amp; Body Map guardrails</span></li>
+              </ul>
+            </div>
+            <a class="ws-btn-primary" href="./pricing.html" style="width:100%;">
+              <span>Compare All Plans</span>
+              <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA Banner -->
+    <section class="ws-sec ws-sec--tight" id="get-started">
+      <div class="ws-container">
+        <div class="ws-cta-banner">
+          <div style="display:grid;gap:10px;">
+            <div class="ws-kicker">PLAY &bull; CONNECT &bull; GROW</div>
+            <h2 class="ws-h2">Ready for Your Sharpest Court Session Yet?</h2>
+            <p class="ws-p">Launch Smashi on Web or scan our QR codes to install the mobile app on iOS and Android.</p>
+          </div>
+          <div class="ws-cta-group" style="margin-top:0;">
+            <button type="button" class="ws-btn-primary" data-open-download>
+              <span>Start Free on Web</span>
+              <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="ws-btn-sand" data-open-download>
+              <span class="ui-icon" data-lucide="smartphone" style="--icon-size:16px;" aria-hidden="true"></span>
+              <span>Get Mobile App (QR)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="ws-footer-mount"></div>
+
+  <script src="./site.js?v=4"></script>
+  <script>
+    (function () {
+      const SHOWCASE = {
+        builder: {
+          title: 'Design a Training in 8 Guided Steps',
+          desc: 'Configure solo or 2–4 player group sessions, intensity, duration, court focus, and specific badminton shots. Smashi assigns the right coach-built drills, lets you inspect "Why this training?" and fine-tune every exercise before saving.',
+          bullets: [
+            'Supports Solo & Multi-Shuttle setups (2–4 players)',
+            '±5 min smart duration adjustment & drill replacement',
+            'Instant Save to Calendar or Send Group Invites'
+          ],
+          ctaLabel: 'Explore Training Builder',
+          ctaHref: './features.html#modules',
+          badgeIcon: '../icons/lucide/sliders-horizontal.svg?v=41',
+          badgeLabel: 'Training Builder',
+          cardHead: 'Your Training is Ready',
+          pills: ['45 min', 'Moderate', 'Back Court'],
+          rows: [
+            ['Warm-up', 'Shadow Footwork & Mobility', '8 min'],
+            ['Main Drill 1', 'Cross-Court Backhand Clear', '15 min'],
+            ['Main Drill 2', 'Net Kill & Drive Rotation', '15 min'],
+            ['Cool-down', 'Shoulder & Hip Recovery', '7 min']
+          ]
+        },
+        runner: {
+          title: 'Live In-Court Runner & Stage Feedback',
+          desc: 'Start your session on court with a live elapsed timer, locked Cool-down rules until drills finish, Demo & Step-by-step court slots, and post-session feedback.',
+          bullets: [
+            'Live stage countdown with skip, pause & completion states',
+            'Demo video & Step-by-step court diagram slots per drill',
+            'Cool-down rating feeds directly into Learning Insights'
+          ],
+          ctaLabel: 'Explore Live Session Runner',
+          ctaHref: './features.html#modules',
+          badgeIcon: '../icons/lucide/timer.svg?v=41',
+          badgeLabel: 'Live Session Runner',
+          cardHead: 'In Progress • 18:42 Elapsed',
+          pills: ['Stage 2 of 4', '2 Players', 'Demo Ready'],
+          rows: [
+            ['Stage 1', 'Dynamic Split-Step Warm-up', 'Completed'],
+            ['Stage 2', 'Half-Court Drive Exchange', 'Running now'],
+            ['Stage 3', 'Rear-Court Smash & Follow', 'Locked'],
+            ['Stage 4', 'Cool-down & Rating', 'Unlocks next']
+          ]
+        },
+        invites: {
+          title: 'Group Training Invites & Player Presence',
+          desc: 'Invite friends by Smashi ID, view skill levels and Accepted/Pending dots, swap or manage players as Host, and join sessions with one tap.',
+          bullets: [
+            'Accept or Decline transitions straight into View Training',
+            'Host controls for player replacement & session notes',
+            'Linked directly with Inbox Notifications & Friends list'
+          ],
+          ctaLabel: 'Explore Group Invites',
+          ctaHref: './features.html#modules',
+          badgeIcon: '../icons/lucide/users-round.svg?v=41',
+          badgeLabel: 'Group Invites',
+          cardHead: 'Saturday Doubles Drill Invite',
+          pills: ['4 Players', 'Host: Sara M.', 'Court #3'],
+          rows: [
+            ['Sara M. (Host)', 'Intermediate+ • All-Court', 'Accepted'],
+            ['Majid R.', 'Advanced • Singles/Doubles', 'Accepted'],
+            ['Lina K.', 'Intermediate • Net Play', 'Accepted'],
+            ['Omar T.', 'Intermediate • Back Court', 'Pending']
+          ]
+        },
+        calendar: {
+          title: 'Smart Calendar, Events & 12-Week Streak',
+          desc: 'Keep every scheduled training, match, group session, and personal reminder in one place. Turn any calendar event directly into a custom badminton training plan.',
+          bullets: [
+            '4-type color legend: Trainings, Matches, Group, Reminders',
+            'Swipe actions on mobile & day-accurate filter chips',
+            '12-week consistency dot matrix & progress chart in Profile'
+          ],
+          ctaLabel: 'Explore Calendar & Analytics',
+          ctaHref: './features.html#modules',
+          badgeIcon: '../icons/lucide/calendar-days.svg?v=41',
+          badgeLabel: 'Training Calendar',
+          cardHead: 'November Schedule • Week 4',
+          pills: ['3 Sessions', '1 Match', '1 Reminder'],
+          rows: [
+            ['Tue 18:30', 'Net Play & Lift Speed', 'Scheduled'],
+            ['Thu 19:00', 'Doubles Match vs Club B', 'Match'],
+            ['Sat 10:00', '4-Player Multi-Shuttle', 'Group'],
+            ['Sun 09:00', 'Restring Yonex Astrox 88D', 'Reminder']
+          ]
+        }
+      };
+
+      const stage = document.getElementById('sc-stage');
+      const tabs = document.querySelectorAll('[data-sc-tab]');
+
+      function renderShowcase(key) {
+        const d = SHOWCASE[key];
+        if (!d || !stage) return;
+        stage.innerHTML = `
+          <div class="ws-showcase-copy">
+            <h3 class="ws-h2" style="font-size:clamp(1.25rem,2.4vw,1.65rem);">${d.title}</h3>
+            <p class="ws-p">${d.desc}</p>
+            <ul class="ws-check-list">
+              ${d.bullets.map((b) => `<li><span class="ui-icon" style="--icon:url('../icons/lucide/check.svg?v=41')" aria-hidden="true"></span><span>${b}</span></li>`).join('')}
+            </ul>
+            <div style="padding-top:4px;">
+              <a class="ws-btn-primary" href="${d.ctaHref}" style="min-height:44px;padding:0 18px;font-size:0.875rem;">
+                <span>${d.ctaLabel}</span>
+                <span class="ui-icon" style="--icon:url('../icons/lucide/arrow-right.svg?v=41');--icon-size:15px;" aria-hidden="true"></span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ws-showcase-frame">
+            <div class="ws-frame-bar">
+              <div class="ws-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span class="ws-frame-badge" title="${d.badgeLabel}" aria-label="${d.badgeLabel}">
+                <span class="ui-icon" style="--icon:url('${d.badgeIcon}')" aria-hidden="true"></span>
+              </span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:1rem;color:var(--off-white);">${d.cardHead}</strong>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${d.pills.map((p) => `<span class="ws-chip">${p}</span>`).join('')}
+              </div>
+            </div>
+            <div class="ws-drill-mini">
+              ${d.rows.map((r, i) => `
+                <div class="ws-drill-mini__row ${i === 1 ? 'is-active' : ''}">
+                  <div class="ws-drill-mini__left">
+                    <span style="color:var(--mint);font-size:0.75rem;">${r[0]}</span>
+                    <span>${r[1]}</span>
+                  </div>
+                  <span class="tabular" style="color:${i === 1 ? 'var(--mint)' : 'var(--text-secondary)'};font-weight:700;">${r[2]}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const on = t === btn;
+            t.classList.toggle('is-active', on);
+            t.setAttribute('aria-selected', String(on));
+          });
+          renderShowcase(btn.dataset.scTab);
+        });
+      });
+
+      renderShowcase('builder');
+
+      // Right-edge section dot indicator ScrollSpy
+      const dotLinks = Array.from(document.querySelectorAll('[data-section-target]'));
+      const sections = dotLinks
+        .map((a) => ({ id: a.dataset.sectionTarget, link: a, el: document.getElementById(a.dataset.sectionTarget) }))
+        .filter((s) => s.el);
+
+      function setActiveDot(activeId) {
+        dotLinks.forEach((link) => {
+          const on = link.dataset.sectionTarget === activeId;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      dotLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          setActiveDot(link.dataset.sectionTarget);
+        });
+      });
+
+      function updateDotOnScroll() {
+        if (!sections.length) return;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          setActiveDot(sections[sections.length - 1].id);
+          return;
+        }
+        const anchor = window.innerHeight * 0.34;
+        let current = sections[0].id;
+        for (const s of sections) {
+          const rect = s.el.getBoundingClientRect();
+          if (rect.top <= anchor) current = s.id;
+        }
+        setActiveDot(current);
+      }
+
+      window.addEventListener('scroll', updateDotOnScroll, { passive: true });
+      window.addEventListener('resize', updateDotOnScroll, { passive: true });
+      updateDotOnScroll();
+    })();
+  </script>
+</body>
+</html>
