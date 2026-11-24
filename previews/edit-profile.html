@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Edit Profile &amp; Physical Conditions — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=28">
+  <link rel="stylesheet" href="./app-shell.css?v=45">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -170,7 +170,7 @@
   </dialog>
 
   <script>
-    const ICON_VER = '28';
+    const ICON_VER = '41';
 
     const TAKEN_IDS = new Set(['alex', 'sam', 'mina', 'arash', 'maya', 'admin', 'smashi', 'kian']);
 
@@ -178,8 +178,8 @@
       gender: {
         title: 'Select gender',
         options: [
-          { label: 'Man', icon: 'mars' },
           { label: 'Woman', icon: 'venus' },
+          { label: 'Man', icon: 'mars' },
           { label: 'Non-binary', icon: 'non-binary' },
           { label: 'Prefer not to say', icon: 'eye-off' }
         ]
@@ -187,7 +187,8 @@
       ageGroup: {
         title: 'Select age group',
         options: [
-          { label: 'Under 18', icon: 'sparkles' },
+          { label: 'Under 13', icon: 'leaf' },
+          { label: '13\u201317', icon: 'sparkles' },
           { label: '18\u201329', icon: 'zap' },
           { label: '30\u201339', icon: 'target' },
           { label: '40\u201349', icon: 'award' },
@@ -204,16 +205,19 @@
       level: {
         title: 'Select playing level',
         options: [
-          { label: 'Beginner', icon: 'sparkles' },
-          { label: 'Intermediate', icon: 'gauge' },
-          { label: 'Advanced', icon: 'trophy' }
+          { label: 'Beginner', desc: 'Still learning the basics', icon: 'leaf' },
+          { label: 'Recreational', desc: 'Play for fun and fitness', icon: 'sun' },
+          { label: 'Intermediate', desc: 'Solid rallies and basics', icon: 'gauge' },
+          { label: 'Advanced', desc: 'Strong technique and tactics', icon: 'zap' },
+          { label: 'Competitive', desc: 'Train to win matches', icon: 'trophy' }
         ]
       },
       playStyle: {
         title: 'Select play style',
         options: [
           { label: 'Singles', icon: 'user' },
-          { label: 'Doubles', icon: 'users' },
+          { label: 'Doubles', icon: 'custom/players-2' },
+          { label: 'Mixed doubles', icon: 'users-round' },
           { label: 'A bit of everything', icon: 'layers' }
         ]
       },
@@ -269,12 +273,14 @@
     };
 
     const GOALS_POOL = [
-      'Improve footwork',
-      'Sharpen net play',
-      'Build smash power',
-      'Tournament consistency',
-      'Cardio & stamina',
-      'Doubles rotation'
+      { label: 'Better technique', icon: 'custom/focus-technique' },
+      { label: 'Improve footwork', icon: 'footprints' },
+      { label: 'Increase fitness', icon: 'heart-pulse' },
+      { label: 'Match strategy', icon: 'custom/focus-tactics' },
+      { label: 'Consistency', icon: 'repeat' },
+      { label: 'Mental game', icon: 'brain' },
+      { label: 'Power and speed', icon: 'zap' },
+      { label: 'Have more fun', icon: 'sparkles' }
     ];
 
     const params = new URLSearchParams(location.search);
@@ -307,7 +313,7 @@
       level: 'Advanced',
       playStyle: 'A bit of everything',
       frequency: '4+ times a week',
-      goals: ['Improve footwork', 'Sharpen net play', 'Build smash power', 'Tournament consistency'],
+      goals: ['Better technique', 'Improve footwork', 'Increase fitness'],
       healthy: false,
       bodySide: 'front',
       selectedZones: ['lower-back'],
@@ -675,10 +681,13 @@
           <p class="field-hint" style="margin:0;">Select the areas you want Smashi AI to prioritize in upcoming training plans.</p>
           <div class="ep-goals-grid">
             ${GOALS_POOL.map((g) => {
-              const sel = state.goals.includes(g);
+              const sel = state.goals.includes(g.label);
               return `
-                <button type="button" class="ep-goal-chip ${sel ? 'is-selected' : ''}" data-toggle-goal="${g}">
-                  <span>${g}</span>
+                <button type="button" class="ep-goal-chip ${sel ? 'is-selected' : ''}" data-toggle-goal="${g.label}">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span class="ui-icon" data-lucide="${g.icon}" aria-hidden="true" style="--icon-size:15px;color:${sel ? 'var(--mint)' : 'var(--text-secondary)'};"></span>
+                    <span>${g.label}</span>
+                  </span>
                   <span class="ui-icon" data-lucide="${sel ? 'circle-check' : 'plus'}" aria-hidden="true" style="--icon-size:15px;color:${sel ? 'var(--mint)' : 'var(--text-muted)'};"></span>
                 </button>
               `;
@@ -778,7 +787,10 @@
                 <span class="ep-icon-badge">
                   <span class="ui-icon" data-lucide="${opt.icon}" aria-hidden="true"></span>
                 </span>
-                <span><strong style="font-size:0.9375rem;">${opt.label}</strong></span>
+                <span>
+                  <strong style="display:block;font-size:0.9375rem;">${opt.label}</strong>
+                  ${opt.desc ? `<span style="display:block;font-size:0.75rem;color:var(--text-muted);">${opt.desc}</span>` : ''}
+                </span>
                 <span class="ui-icon" data-lucide="${active ? 'check' : 'chevron-right'}" aria-hidden="true" style="--icon-size:16px;color:${active ? 'var(--mint)' : 'var(--text-muted)'};"></span>
               </button>
             `;
