@@ -379,7 +379,7 @@
                 </span>
               </a>
               <p class="ws-p" style="font-size:0.84375rem;max-width:34ch;">
-                AI-assisted badminton training planner, live court runner, and group session companion across Web, iOS, and Android.
+                Coach-curated badminton training planner, live court runner, and group session companion across Web, iOS, and Android.
               </p>
               <div style="display:flex;flex-wrap:wrap;gap:8px;">
                 <button type="button" class="ws-store-badge" data-open-download style="min-height:38px;padding:4px 12px;">
