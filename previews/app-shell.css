@@ -8246,6 +8246,8 @@ button {
 
 /* ---------------- Onboarding Wizard (8 Steps + Completion) ---------------- */
 .onb-shell {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 600px;
   margin-inline: auto;
