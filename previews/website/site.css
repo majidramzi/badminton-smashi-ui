@@ -1573,24 +1573,35 @@ button {
 
 .ws-badminton-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 960px;
+  margin-inline: auto;
+}
+
+@media (max-width: 720px) {
+  .ws-badminton-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ws-badminton-tile {
-  padding: 14px 12px;
+  padding: 16px 12px;
   border-radius: 16px;
   border: 1px solid var(--border-card);
   background: rgba(12, 39, 71, 0.56);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
   font-size: 0.8125rem;
   font-weight: 700;
 }
 
 .ws-badminton-tile .ui-icon {
-  --icon-size: 22px;
+  --icon-size: 26px;
   color: var(--mint);
 }
 
