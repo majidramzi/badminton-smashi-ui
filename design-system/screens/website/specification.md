@@ -29,6 +29,7 @@
    - **Web App Card:** Direct links to the production Web App (`SMASHI_LINKS.webApp`, `webLogin`, `webSignup`).
    - **2 Store QR Codes (iOS & Android):** Standalone ISO/IEC 18004 SVG QR codes rendered client-side for `SMASHI_LINKS.iosStore` (Apple App Store) and `SMASHI_LINKS.androidStore` (Google Play), paired with direct store links underneath so mobile visitors can scan and install directly once published.
 3. **Home Landing Structure:**
+   - **Right-Edge Section Dot Navigation (`.ws-section-dots`):** Fixed vertical dot column on the right viewport edge (`> 960px`) linking directly to all 8 core Home sections (`#hero`, `#capabilities`, `#showcase`, `#features`, `#how-it-works`, `#routines`, `#plans`, `#get-started`) with hover section labels, smooth scroll (`scroll-margin-top: 94px`), and live scroll-spy active Mint highlight.
    - **Hero Split:** Player-focused H1, concise value prop, `Start Free on Web` (opens modal), `Explore Features` (`/features`), iOS/Android download triggers, key metrics, and floating live session mock card + shuttlecock artwork.
    - **4-Card Capability Strip** -> **Interactive 4-Tab Platform Showcase** (AI Builder, Live Runner, Group Invites, Calendar — linking to `/features#modules`) -> **Bento Features** -> **3-Step How It Works** -> **Player Use Cases** -> **Pricing Teaser** -> **Final CTA Banner**.
 4. **4-Column Shared Footer:**

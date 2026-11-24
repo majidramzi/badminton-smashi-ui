@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./site.css?v=2">
+  <link rel="stylesheet" href="./site.css?v=3">
 </head>
 <body data-page="home">
   <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -24,9 +24,44 @@
 
   <div id="ws-header-mount"></div>
 
+  <nav class="ws-section-dots" id="ws-section-dots" aria-label="Page sections">
+    <a class="ws-section-dot is-active" href="#hero" data-section-target="hero" aria-label="Overview" aria-current="true">
+      <span class="ws-section-dot__label">Overview</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#capabilities" data-section-target="capabilities" aria-label="Highlights">
+      <span class="ws-section-dot__label">Highlights</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#showcase" data-section-target="showcase" aria-label="Inside Smashi">
+      <span class="ws-section-dot__label">Inside Smashi</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#features" data-section-target="features" aria-label="Features">
+      <span class="ws-section-dot__label">Features</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#how-it-works" data-section-target="how-it-works" aria-label="How It Works">
+      <span class="ws-section-dot__label">How It Works</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#routines" data-section-target="routines" aria-label="Player Routines">
+      <span class="ws-section-dot__label">Player Routines</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#plans" data-section-target="plans" aria-label="Plans">
+      <span class="ws-section-dot__label">Plans</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+    <a class="ws-section-dot" href="#get-started" data-section-target="get-started" aria-label="Get Started">
+      <span class="ws-section-dot__label">Get Started</span>
+      <span class="ws-section-dot__bullet" aria-hidden="true"></span>
+    </a>
+  </nav>
+
   <main class="ws-main">
     <!-- Hero -->
-    <section class="ws-hero">
+    <section class="ws-hero" id="hero">
       <div class="ws-container ws-hero-grid">
         <div>
           <div class="ws-eyebrow">
@@ -162,7 +197,7 @@
     </section>
 
     <!-- Core Capability Strip -->
-    <section class="ws-sec ws-sec--tight">
+    <section class="ws-sec ws-sec--tight" id="capabilities">
       <div class="ws-container ws-strip">
         <article class="ws-strip-card">
           <span class="ws-icon-tile">
@@ -233,7 +268,7 @@
     </section>
 
     <!-- Bento Features -->
-    <section class="ws-sec">
+    <section class="ws-sec" id="features">
       <div class="ws-container">
         <div class="ws-sec-head">
           <div class="ws-eyebrow">
@@ -294,7 +329,7 @@
     </section>
 
     <!-- How It Works (3 Steps) -->
-    <section class="ws-sec">
+    <section class="ws-sec" id="how-it-works">
       <div class="ws-container">
         <div class="ws-sec-head ws-sec-head--center">
           <div class="ws-eyebrow">
@@ -325,7 +360,7 @@
     </section>
 
     <!-- Player Use Cases -->
-    <section class="ws-sec">
+    <section class="ws-sec" id="routines">
       <div class="ws-container">
         <div class="ws-sec-head">
           <div class="ws-eyebrow">
@@ -356,7 +391,7 @@
     </section>
 
     <!-- Pricing Preview -->
-    <section class="ws-sec">
+    <section class="ws-sec" id="plans">
       <div class="ws-container">
         <div class="ws-sec-head ws-sec-head--center">
           <div class="ws-eyebrow">
@@ -411,7 +446,7 @@
     </section>
 
     <!-- Final CTA Banner -->
-    <section class="ws-sec ws-sec--tight">
+    <section class="ws-sec ws-sec--tight" id="get-started">
       <div class="ws-container">
         <div class="ws-cta-banner">
           <div style="display:grid;gap:10px;">
@@ -581,6 +616,47 @@
       });
 
       renderShowcase('builder');
+
+      // Right-edge section dot indicator ScrollSpy
+      const dotLinks = Array.from(document.querySelectorAll('[data-section-target]'));
+      const sections = dotLinks
+        .map((a) => ({ id: a.dataset.sectionTarget, link: a, el: document.getElementById(a.dataset.sectionTarget) }))
+        .filter((s) => s.el);
+
+      function setActiveDot(activeId) {
+        dotLinks.forEach((link) => {
+          const on = link.dataset.sectionTarget === activeId;
+          link.classList.toggle('is-active', on);
+          if (on) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      dotLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          setActiveDot(link.dataset.sectionTarget);
+        });
+      });
+
+      function updateDotOnScroll() {
+        if (!sections.length) return;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        if (atBottom) {
+          setActiveDot(sections[sections.length - 1].id);
+          return;
+        }
+        const anchor = window.innerHeight * 0.34;
+        let current = sections[0].id;
+        for (const s of sections) {
+          const rect = s.el.getBoundingClientRect();
+          if (rect.top <= anchor) current = s.id;
+        }
+        setActiveDot(current);
+      }
+
+      window.addEventListener('scroll', updateDotOnScroll, { passive: true });
+      window.addEventListener('resize', updateDotOnScroll, { passive: true });
+      updateDotOnScroll();
     })();
   </script>
 </body>
