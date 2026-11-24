@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./site.css?v=1">
+  <link rel="stylesheet" href="./site.css?v=2">
 </head>
 <body data-page="features">
   <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -34,7 +34,7 @@
     </section>
 
     <!-- 6 Core Feature Modules -->
-    <section class="ws-sec ws-sec--tight">
+    <section class="ws-sec ws-sec--tight" id="modules">
       <div class="ws-container ws-bento">
         <article class="ws-card ws-card--highlight">
           <span class="ws-icon-tile">
@@ -42,7 +42,7 @@
           </span>
           <h2 class="ws-h3">8-Step AI Training Builder</h2>
           <p class="ws-p">Choose solo or group (2&ndash;4 players), shuttle mode, skill focus, court areas, shots, duration, and intensity. Review drills, swap exercises, or tweak length by &plusmn;5 min.</p>
-          <a class="ws-nav-link" href="../design-training.html" style="padding-left:0;color:var(--mint);">Open Builder Preview &rarr;</a>
+          <span class="ws-chip" style="justify-self:start;">Solo &amp; 2&ndash;4 Player Multi-Shuttle</span>
         </article>
 
         <article class="ws-card">
@@ -51,7 +51,7 @@
           </span>
           <h2 class="ws-h3">Live In-Court Stage Runner</h2>
           <p class="ws-p">Run Warm-up, Main Drills, and Cool-down with a live session timer, smart stage lock rules, Demo &amp; Step-by-step court slots, and post-session feedback.</p>
-          <a class="ws-nav-link" href="../view-training.html" style="padding-left:0;color:var(--mint);">Open Session Runner &rarr;</a>
+          <span class="ws-chip" style="justify-self:start;">Hands-Free Court Timer &amp; Demos</span>
         </article>
 
         <article class="ws-card">
@@ -60,7 +60,7 @@
           </span>
           <h2 class="ws-h3">Group Invites &amp; Friends</h2>
           <p class="ws-p">Send training invites to friends, track Accepted/Pending dots, swap players as Host, and inspect Friends Activity and presence status.</p>
-          <a class="ws-nav-link" href="../training-invite.html" style="padding-left:0;color:var(--mint);">Open Group Invites &rarr;</a>
+          <span class="ws-chip ws-chip--sand" style="justify-self:start;">Live Status &amp; Host Controls</span>
         </article>
 
         <article class="ws-card">
@@ -69,7 +69,7 @@
           </span>
           <h2 class="ws-h3">Unified Training Calendar</h2>
           <p class="ws-p">See AI Trainings, Matches, Group sessions, and Reminders with month navigation, quick Today reset, filter tabs, and one-tap conversion into new plans.</p>
-          <a class="ws-nav-link" href="../calendar.html" style="padding-left:0;color:var(--mint);">Open Calendar Preview &rarr;</a>
+          <span class="ws-chip" style="justify-self:start;">4-Type Legend &amp; Event Sync</span>
         </article>
 
         <article class="ws-card">
@@ -78,7 +78,7 @@
           </span>
           <h2 class="ws-h3">12-Week Progress &amp; Learning Profile</h2>
           <p class="ws-p">Monitor weekly hours, streak consistency dots, shot distribution, and grounded Smashi coaching insights that adapt as you log feedback.</p>
-          <a class="ws-nav-link" href="../profile.html" style="padding-left:0;color:var(--mint);">Open Profile &amp; Stats &rarr;</a>
+          <span class="ws-chip" style="justify-self:start;">Streak Matrix &amp; Weekly Trends</span>
         </article>
 
         <article class="ws-card">
@@ -87,7 +87,7 @@
           </span>
           <h2 class="ws-h3">Body Map &amp; Playing Preferences</h2>
           <p class="ws-p">Set dominant hand (left/right), preferred court role, training goals, and sensitive injury zones on an anatomical Front/Back Body Map.</p>
-          <a class="ws-nav-link" href="../edit-profile.html" style="padding-left:0;color:var(--mint);">Open Body Map &amp; Profile &rarr;</a>
+          <span class="ws-chip" style="justify-self:start;">Anatomical Load Guardrails</span>
         </article>
       </div>
     </section>
@@ -129,11 +129,11 @@
       <div class="ws-container">
         <div class="ws-cta-banner">
           <div>
-            <h2 class="ws-h2">Try the Full Interactive Experience Today</h2>
-            <p class="ws-p" style="margin-top:8px;">Jump straight into the browser dashboard or create your free player account.</p>
+            <h2 class="ws-h2">Start Training with Smashi Today</h2>
+            <p class="ws-p" style="margin-top:8px;">Open Smashi in your browser or scan a QR code to install on iOS and Android.</p>
           </div>
           <div class="ws-cta-group" style="margin-top:0;">
-            <a class="ws-btn-primary" href="../signup.html">Start Free on Web</a>
+            <button type="button" class="ws-btn-primary" data-open-download>Get Smashi App</button>
             <a class="ws-btn-secondary" href="./pricing.html">View Pricing</a>
           </div>
         </div>
@@ -142,6 +142,6 @@
   </main>
 
   <div id="ws-footer-mount"></div>
-  <script src="./site.js?v=1"></script>
+  <script src="./site.js?v=2"></script>
 </body>
 </html>

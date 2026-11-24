@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./site.css?v=1">
+  <link rel="stylesheet" href="./site.css?v=2">
 </head>
 <body data-page="home">
   <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -44,13 +44,13 @@
           </p>
 
           <div class="ws-cta-group">
-            <a class="ws-btn-primary" href="../signup.html">
+            <button type="button" class="ws-btn-primary" data-open-download>
               <span>Start Free on Web</span>
               <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
-            </a>
-            <a class="ws-btn-secondary" href="../home.html">
-              <span class="ui-icon" data-lucide="play" style="--icon-size:16px;" aria-hidden="true"></span>
-              <span>Try Interactive App</span>
+            </button>
+            <a class="ws-btn-secondary" href="./features.html">
+              <span class="ui-icon" data-lucide="layers" style="--icon-size:16px;" aria-hidden="true"></span>
+              <span>Explore Features</span>
             </a>
           </div>
 
@@ -383,7 +383,7 @@
                 <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Monthly calendar &amp; reminders</span></li>
               </ul>
             </div>
-            <a class="ws-btn-secondary" href="../signup.html" style="width:100%;">Create Free Account</a>
+            <button type="button" class="ws-btn-secondary" data-open-download style="width:100%;">Create Free Account</button>
           </article>
 
           <article class="ws-price-card ws-price-card--pro">
@@ -417,16 +417,16 @@
           <div style="display:grid;gap:10px;">
             <div class="ws-kicker">PLAY &bull; CONNECT &bull; GROW</div>
             <h2 class="ws-h2">Ready for Your Sharpest Court Session Yet?</h2>
-            <p class="ws-p">Launch Smashi directly on Web or preview the connected mobile app journey &mdash; no credentials required.</p>
+            <p class="ws-p">Launch Smashi on Web or scan our QR codes to install the mobile app on iOS and Android.</p>
           </div>
           <div class="ws-cta-group" style="margin-top:0;">
-            <a class="ws-btn-primary" href="../signup.html">
+            <button type="button" class="ws-btn-primary" data-open-download>
               <span>Start Free on Web</span>
               <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
-            </a>
+            </button>
             <button type="button" class="ws-btn-sand" data-open-download>
               <span class="ui-icon" data-lucide="smartphone" style="--icon-size:16px;" aria-hidden="true"></span>
-              <span>Get Mobile App</span>
+              <span>Get Mobile App (QR)</span>
             </button>
           </div>
         </div>
@@ -436,7 +436,7 @@
 
   <div id="ws-footer-mount"></div>
 
-  <script src="./site.js?v=1"></script>
+  <script src="./site.js?v=2"></script>
   <script>
     (function () {
       const SHOWCASE = {
@@ -448,9 +448,9 @@
             '±5 min smart duration adjustment & drill replacement',
             'Instant Save to Calendar or Send Group Invites'
           ],
-          ctaLabel: 'Open Design a Training Preview',
-          ctaHref: '../design-training.html',
-          tabTitle: 'smashi.app/design-training',
+          ctaLabel: 'Explore AI Training Builder',
+          ctaHref: './features.html#modules',
+          tabTitle: 'app.smashi.app/design-training',
           cardHead: 'Your Training is Ready',
           pills: ['45 min', 'Moderate', 'Back Court'],
           rows: [
@@ -468,9 +468,9 @@
             'Demo video & Step-by-step court diagram slots per drill',
             'Cool-down rating feeds directly into Learning Insights'
           ],
-          ctaLabel: 'Open View Training Preview',
-          ctaHref: '../view-training.html?state=running',
-          tabTitle: 'smashi.app/training/running',
+          ctaLabel: 'Explore Live Session Runner',
+          ctaHref: './features.html#modules',
+          tabTitle: 'app.smashi.app/training/running',
           cardHead: 'In Progress • 18:42 Elapsed',
           pills: ['Stage 2 of 4', '2 Players', 'Demo Ready'],
           rows: [
@@ -488,9 +488,9 @@
             'Host controls for player replacement & session notes',
             'Linked directly with Inbox Notifications & Friends list'
           ],
-          ctaLabel: 'Open Training Invite Preview',
-          ctaHref: '../training-invite.html',
-          tabTitle: 'smashi.app/invites/group',
+          ctaLabel: 'Explore Group Invites',
+          ctaHref: './features.html#modules',
+          tabTitle: 'app.smashi.app/invites/group',
           cardHead: 'Saturday Doubles Drill Invite',
           pills: ['4 Players', 'Host: Sara M.', 'Court #3'],
           rows: [
@@ -508,9 +508,9 @@
             'Swipe actions on mobile & day-accurate filter chips',
             '12-week consistency dot matrix & progress chart in Profile'
           ],
-          ctaLabel: 'Open Calendar Preview',
-          ctaHref: '../calendar.html',
-          tabTitle: 'smashi.app/calendar',
+          ctaLabel: 'Explore Calendar & Analytics',
+          ctaHref: './features.html#modules',
+          tabTitle: 'app.smashi.app/calendar',
           cardHead: 'November Schedule • Week 4',
           pills: ['3 Sessions', '1 Match', '1 Reminder'],
           rows: [

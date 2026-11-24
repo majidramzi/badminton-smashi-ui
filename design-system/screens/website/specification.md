@@ -22,15 +22,20 @@
 1. **Sticky Header & Navbar (`76px` min height, `max-width: 1200px`):**
    - Left: Brand logo + `Smashi` wordmark + `PLAY • CONNECT • GROW`.
    - Center (Desktop `> 960px`): `Home`, `Features`, `Pricing`, `About`, `Contact` (active pill uses Deep Teal fill + Mint border).
-   - Right (Desktop): `Log In` (`/login`) + Primary sheen pill `Start Free` (`/signup`).
-   - Mobile (`<= 960px`): Hamburger toggle opening accessible drawer with navigation links + `Log In` / `Start Free` buttons and `Escape` dismissal.
-2. **Home Landing Structure:**
-   - **Hero Split:** Player-focused H1, concise value prop, `Start Free on Web` primary CTA, `Try Interactive App` secondary CTA, iOS/Android download badges (opening App Download modal), key metrics, and floating live session mock card + shuttlecock artwork.
-   - **4-Card Capability Strip** -> **Interactive 4-Tab Platform Showcase** (AI Builder, Live Runner, Group Invites, Calendar) -> **Bento Features** -> **3-Step How It Works** -> **Player Use Cases** -> **Pricing Teaser** -> **Final CTA Banner**.
-3. **4-Column Shared Footer:**
-   - Brand column (logo, tagline, description, mobile app trigger), `Website`, `Web & Mobile App`, and `Legal & Brand` columns plus bottom copyright bar.
+   - Right (Desktop): `Log In` + Primary sheen pill `Start Free` (both open the unified Web & Mobile Access modal rather than linking to internal UI design previews).
+   - Mobile (`<= 960px`): Hamburger toggle opening accessible drawer with navigation links + `Log In` / `Start Free` triggers and `Escape` dismissal.
+2. **Unified Get Smashi Modal (`#ws-download-dialog`):**
+   - **Isolation Rule:** The public website must **not** link to internal UI prototype previews (`../home.html`, `../signup.html`, `../login.html`, `../design-training.html`, `../brand-icons.html`, etc.).
+   - **Web App Card:** Direct links to the production Web App (`SMASHI_LINKS.webApp`, `webLogin`, `webSignup`).
+   - **2 Store QR Codes (iOS & Android):** Standalone ISO/IEC 18004 SVG QR codes rendered client-side for `SMASHI_LINKS.iosStore` (Apple App Store) and `SMASHI_LINKS.androidStore` (Google Play), paired with direct store links underneath so mobile visitors can scan and install directly once published.
+3. **Home Landing Structure:**
+   - **Hero Split:** Player-focused H1, concise value prop, `Start Free on Web` (opens modal), `Explore Features` (`/features`), iOS/Android download triggers, key metrics, and floating live session mock card + shuttlecock artwork.
+   - **4-Card Capability Strip** -> **Interactive 4-Tab Platform Showcase** (AI Builder, Live Runner, Group Invites, Calendar — linking to `/features#modules`) -> **Bento Features** -> **3-Step How It Works** -> **Player Use Cases** -> **Pricing Teaser** -> **Final CTA Banner**.
+4. **4-Column Shared Footer:**
+   - Brand column (logo, tagline, description, mobile app QR trigger), `Website`, `Get Smashi` (Web + iOS/Android QR modal triggers), and `Legal & Support` columns plus bottom copyright bar.
 
 ## Implementation Notes (`badminton-web`)
 
 - Integrate as public Next.js App Router marketing routes (`(marketing)/page.tsx`, `/features`, `/pricing`, `/about`, `/contact`, `/privacy`, `/terms`) sharing a dedicated Marketing layout (`Header` + `Footer`) separate from the authenticated App shell.
+- Replace the placeholder store URLs in `SMASHI_LINKS` (`previews/website/site.js`) once the Web App domain and App Store / Google Play listings are live — QR codes update automatically.
 - Never hardcode live subscription checkout or real user sessions inside static templates; bind pricing CTAs and contact form submission to `badminton-web` backend endpoints.

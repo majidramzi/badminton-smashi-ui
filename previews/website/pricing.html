@@ -9,7 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./site.css?v=1">
+  <link rel="stylesheet" href="./site.css?v=2">
 </head>
 <body data-page="pricing">
   <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -62,7 +62,7 @@
               <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Basic 4-week activity summary</span></li>
             </ul>
           </div>
-          <a class="ws-btn-secondary" href="../signup.html" style="width:100%;">Start Free</a>
+          <button type="button" class="ws-btn-secondary" data-open-download style="width:100%;">Start Free</button>
         </article>
 
         <article class="ws-price-card ws-price-card--pro">
@@ -82,10 +82,10 @@
               <li><span class="ui-icon" data-lucide="check" aria-hidden="true"></span><span>Physical Conditions Body Map guardrails</span></li>
             </ul>
           </div>
-          <a class="ws-btn-primary" href="../signup.html" style="width:100%;">
+          <button type="button" class="ws-btn-primary" data-open-download style="width:100%;">
             <span>Start 14-Day Free Trial</span>
             <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
-          </a>
+          </button>
         </article>
 
         <article class="ws-price-card">
@@ -171,7 +171,7 @@
     </section>
 
     <!-- FAQ -->
-    <section class="ws-sec">
+    <section class="ws-sec" id="faq">
       <div class="ws-container" style="max-width:860px;">
         <div class="ws-sec-head ws-sec-head--center">
           <h2 class="ws-h2">Pricing &amp; Account FAQ</h2>
@@ -213,7 +213,7 @@
   </main>
 
   <div id="ws-footer-mount"></div>
-  <script src="./site.js?v=1"></script>
+  <script src="./site.js?v=2"></script>
   <script>
     (function () {
       const btns = document.querySelectorAll('[data-billing]');
