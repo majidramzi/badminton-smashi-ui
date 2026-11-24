@@ -246,10 +246,14 @@
       };
     });
 
-    const goHome = () => { location.href = './home.html'; };
-    form.onsubmit = (e) => { e.preventDefault(); goHome(); };
-    get('google').onclick = goHome;
-    get('apple').onclick = goHome;
+    const goOnboarding = () => {
+      const first = (get('first').value || '').trim();
+      const qs = first ? `?name=${encodeURIComponent(first)}` : '';
+      location.href = `./onboarding.html${qs}`;
+    };
+    form.onsubmit = (e) => { e.preventDefault(); goOnboarding(); };
+    get('google').onclick = goOnboarding;
+    get('apple').onclick = goOnboarding;
 
     const stage = get('stage');
     const authViewport = stage.querySelector('.auth-viewport');
