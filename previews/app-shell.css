@@ -1282,12 +1282,14 @@ button {
   .desktop-nav__link.is-active:hover::before,
   .icon-btn:not(.icon-btn--back):not(.icon-btn--close):hover::before,
   .btn-pill-mint:hover::before,
-  .btn-pill-ghost:not(.btn-pill-ghost--back):hover::before {
+  .btn-pill-ghost:not(.btn-pill-ghost--back):hover::before,
+  .onb-btn-next:not(:disabled):hover::before {
     animation: smashi-sheen 0.85s ease-out both;
   }
 
   .icon-btn--back:hover::before,
-  .btn-pill-ghost--back:hover::before {
+  .btn-pill-ghost--back:hover::before,
+  .onb-btn-back:not(:disabled):hover::before {
     animation: smashi-sheen-rtl 0.85s ease-out both;
   }
 
@@ -8434,6 +8436,7 @@ button {
 }
 
 .onb-btn-back {
+  position: relative;
   min-height: 48px;
   padding: 0 18px;
   border-radius: 14px;
@@ -8447,6 +8450,21 @@ button {
   justify-content: center;
   gap: 6px;
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.onb-btn-back::before {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -55%;
+  width: 48%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.34), transparent 72%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .onb-btn-back:hover {
@@ -8455,6 +8473,7 @@ button {
 }
 
 .onb-btn-next {
+  position: relative;
   flex: 1;
   min-height: 48px;
   padding: 0 22px;
@@ -8469,8 +8488,22 @@ button {
   justify-content: center;
   gap: 8px;
   cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
   box-shadow: 0 10px 24px rgba(20, 184, 166, 0.30);
   transition: opacity 0.16s ease, transform 0.12s ease;
+}
+
+.onb-btn-next::before {
+  content: "";
+  position: absolute;
+  inset: -45% auto -45% -55%;
+  width: 48%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.55), transparent 72%);
+  transform: skewX(-22deg);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .onb-btn-next:disabled {
@@ -8479,6 +8512,10 @@ button {
   box-shadow: none;
   background: rgba(6, 107, 110, 0.65);
   color: rgba(247, 250, 249, 0.72);
+}
+
+.onb-btn-next:disabled::before {
+  display: none;
 }
 
 /* Interactive Body Hotspots */
