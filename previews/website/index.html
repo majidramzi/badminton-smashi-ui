@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
-  <link rel="stylesheet" href="./site.css?v=3">
+  <link rel="stylesheet" href="./site.css?v=4">
 </head>
 <body data-page="home">
   <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -485,7 +485,8 @@
           ],
           ctaLabel: 'Explore Training Builder',
           ctaHref: './features.html#modules',
-          tabTitle: 'app.smashi.app/design-training',
+          badgeIcon: '../icons/lucide/sliders-horizontal.svg?v=41',
+          badgeLabel: 'Training Builder',
           cardHead: 'Your Training is Ready',
           pills: ['45 min', 'Moderate', 'Back Court'],
           rows: [
@@ -505,7 +506,8 @@
           ],
           ctaLabel: 'Explore Live Session Runner',
           ctaHref: './features.html#modules',
-          tabTitle: 'app.smashi.app/training/running',
+          badgeIcon: '../icons/lucide/timer.svg?v=41',
+          badgeLabel: 'Live Session Runner',
           cardHead: 'In Progress • 18:42 Elapsed',
           pills: ['Stage 2 of 4', '2 Players', 'Demo Ready'],
           rows: [
@@ -525,7 +527,8 @@
           ],
           ctaLabel: 'Explore Group Invites',
           ctaHref: './features.html#modules',
-          tabTitle: 'app.smashi.app/invites/group',
+          badgeIcon: '../icons/lucide/users-round.svg?v=41',
+          badgeLabel: 'Group Invites',
           cardHead: 'Saturday Doubles Drill Invite',
           pills: ['4 Players', 'Host: Sara M.', 'Court #3'],
           rows: [
@@ -545,7 +548,8 @@
           ],
           ctaLabel: 'Explore Calendar & Analytics',
           ctaHref: './features.html#modules',
-          tabTitle: 'app.smashi.app/calendar',
+          badgeIcon: '../icons/lucide/calendar-days.svg?v=41',
+          badgeLabel: 'Training Calendar',
           cardHead: 'November Schedule • Week 4',
           pills: ['3 Sessions', '1 Match', '1 Reminder'],
           rows: [
@@ -581,7 +585,9 @@
           <div class="ws-showcase-frame">
             <div class="ws-frame-bar">
               <div class="ws-frame-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-              <span>${d.tabTitle}</span>
+              <span class="ws-frame-badge" title="${d.badgeLabel}" aria-label="${d.badgeLabel}">
+                <span class="ui-icon" style="--icon:url('${d.badgeIcon}')" aria-hidden="true"></span>
+              </span>
             </div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <strong style="font-size:1rem;color:var(--off-white);">${d.cardHead}</strong>

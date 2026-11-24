@@ -983,6 +983,21 @@ button {
   background: rgba(143, 233, 209, 0.34);
 }
 
+.ws-frame-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(143, 233, 209, 0.36);
+  background: rgba(20, 184, 166, 0.16);
+  color: var(--mint);
+  display: grid;
+  place-items: center;
+}
+
+.ws-frame-badge .ui-icon {
+  --icon-size: 16px;
+}
+
 /* ---------------- Steps / How It Works ---------------- */
 .ws-steps-grid {
   display: grid;
