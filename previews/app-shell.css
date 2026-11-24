@@ -8263,11 +8263,42 @@ button {
   max-width: 640px;
 }
 
-.onb-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+.onb-brand {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.onb-brand img {
+  display: block;
+  width: 56px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 2px;
+}
+
+.onb-brand strong {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--off-white);
+}
+
+.onb-brand__tag {
+  margin: 2px 0 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  color: var(--off-white);
+}
+
+.onb-brand__tag b {
+  color: var(--mint);
 }
 
 .onb-step-block {
@@ -8324,8 +8355,7 @@ button {
   padding: 12px 14px;
   border-radius: 16px;
   border: 1px solid var(--border-card);
-  background: rgba(12, 39, 71, 0.64);
-  backdrop-filter: blur(10px);
+  background: rgba(12, 39, 71, 0.72);
   color: var(--off-white);
   display: flex;
   align-items: center;
@@ -8333,7 +8363,7 @@ button {
   gap: 12px;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .onb-option:active {
@@ -8452,7 +8482,14 @@ button {
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
   transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.onb-btn-back > * {
+  position: relative;
+  z-index: 1;
 }
 
 .onb-btn-back::before {
@@ -8463,8 +8500,9 @@ button {
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.34), transparent 72%);
   transform: skewX(-22deg);
+  opacity: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 .onb-btn-back:hover {
@@ -8490,8 +8528,15 @@ button {
   cursor: pointer;
   overflow: hidden;
   isolation: isolate;
+  contain: paint;
+  transform: translateZ(0);
   box-shadow: 0 10px 24px rgba(20, 184, 166, 0.30);
-  transition: opacity 0.16s ease, transform 0.12s ease;
+  transition: opacity 0.16s ease;
+}
+
+.onb-btn-next > * {
+  position: relative;
+  z-index: 1;
 }
 
 .onb-btn-next::before {
@@ -8502,8 +8547,9 @@ button {
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(247, 250, 249, 0.55), transparent 72%);
   transform: skewX(-22deg);
+  opacity: 0;
   pointer-events: none;
-  z-index: -1;
+  z-index: 0;
 }
 
 .onb-btn-next:disabled {
