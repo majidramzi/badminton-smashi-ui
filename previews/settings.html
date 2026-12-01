@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Settings — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=28">
+  <link rel="stylesheet" href="./app-shell.css?v=47">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -42,8 +42,9 @@
             <option value="menu" selected>Settings list</option>
             <option value="appearance">Appearance (Fixed theme)</option>
             <option value="notifications">Notifications</option>
-            <option value="privacy">Privacy</option>
+            <option value="privacy">Privacy &amp; Safety</option>
             <option value="subscription">Subscription</option>
+            <option value="support">Support, Legal &amp; Account</option>
           </select>
         </div>
       </div>
@@ -155,7 +156,7 @@
   </dialog>
 
   <script>
-    const ICON_VER = '26';
+    const ICON_VER = '41';
 
     const params = new URLSearchParams(location.search);
     const ctlViewport = document.getElementById('ctl-viewport');
@@ -171,8 +172,8 @@
     const signoutModal = document.getElementById('signout-modal');
 
     const state = {
-      activeSection: 'appearance', // appearance | notifications | privacy | subscription
-      mobileDrill: 'menu', // menu | appearance | notifications | privacy | subscription
+      activeSection: 'appearance', // appearance | notifications | privacy | subscription | support
+      mobileDrill: 'menu', // menu | appearance | notifications | privacy | subscription | support
       notifInvites: true,
       notifReminders: true,
       notifCoaching: true,
@@ -183,7 +184,7 @@
     };
 
     const secParam = params.get('section');
-    if (['appearance', 'notifications', 'privacy', 'subscription'].includes(secParam)) {
+    if (['appearance', 'notifications', 'privacy', 'subscription', 'support'].includes(secParam)) {
       state.activeSection = secParam;
       state.mobileDrill = secParam;
       ctlSection.value = secParam;
@@ -251,6 +252,17 @@
               <span>
                 <strong>Subscription</strong>
                 <span class="ep-nav-sub">Smashi Pro &middot; Active</span>
+              </span>
+              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+            </button>
+
+            <button type="button" class="ep-nav-row ${activeKey === 'support' ? 'is-active' : ''}" data-stg-item="support">
+              <span class="ep-icon-badge">
+                <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
+              </span>
+              <span>
+                <strong>Support, Legal &amp; Account</strong>
+                <span class="ep-nav-sub">Privacy, Terms, Support &amp; Delete</span>
               </span>
               <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
             </button>
@@ -340,6 +352,72 @@
                 <button type="button" class="stg-toggle ${state[r.key] ? 'is-on' : ''}" data-toggle-key="${r.key}" role="switch" aria-checked="${state[r.key]}" aria-label="${r.title}"></button>
               </div>
             `).join('')}
+
+            <div class="ep-form-list" style="margin-top:6px;">
+              <a href="./reports-blocks.html" class="ep-nav-row" style="text-decoration:none;">
+                <span class="ep-icon-badge ep-icon-badge--sand">
+                  <span class="ui-icon" data-lucide="user-x" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong>Reports &amp; blocks</strong>
+                  <span class="ep-nav-sub">Manage blocked players &amp; safety preferences</span>
+                </span>
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+              </a>
+            </div>
+          </section>
+        `;
+      }
+
+      if (section === 'support') {
+        return `
+          <section class="card ep-card" aria-label="Support, legal and account">
+            <h2 class="prf-kicker">Support, Legal &amp; Account</h2>
+            <div class="ep-form-list">
+              <a href="./support.html" class="ep-nav-row" style="text-decoration:none;">
+                <span class="ep-icon-badge ep-icon-badge--teal">
+                  <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong>Support &amp; contact options</strong>
+                  <span class="ep-nav-sub">support@smashi.fi &middot; Contact inbox</span>
+                </span>
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+              </a>
+
+              <a href="./privacy.html" class="ep-nav-row" style="text-decoration:none;">
+                <span class="ep-icon-badge">
+                  <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong>Privacy notice</strong>
+                  <span class="ep-nav-sub">Data practices, retention &amp; body map notes</span>
+                </span>
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+              </a>
+
+              <a href="./terms.html" class="ep-nav-row" style="text-decoration:none;">
+                <span class="ep-icon-badge">
+                  <span class="ui-icon" data-lucide="list-checks" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong>Terms of service</strong>
+                  <span class="ep-nav-sub">Using Smashi, safety &amp; community conduct</span>
+                </span>
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+              </a>
+
+              <a href="./delete-account.html" class="ep-nav-row" style="text-decoration:none;border-color:rgba(252,165,165,0.34);">
+                <span class="ep-icon-badge" style="background:rgba(153,27,27,0.32);border-color:rgba(252,165,165,0.44);color:#FCA5A5;">
+                  <span class="ui-icon" data-lucide="trash-2" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong style="color:#FECACA;">Delete your Smashi account</strong>
+                  <span class="ep-nav-sub">Verification, recovery receipt &amp; 25h hold</span>
+                </span>
+                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:#FCA5A5;"></span>
+              </a>
+            </div>
           </section>
         `;
       }
@@ -372,7 +450,8 @@
           appearance: 'Appearance',
           notifications: 'Notifications',
           privacy: 'Privacy',
-          subscription: 'Subscription'
+          subscription: 'Subscription',
+          support: 'Support & Legal'
         };
         mobileTitle.textContent = titleMap[state.mobileDrill] || 'Settings';
         if (state.mobileDrill === 'menu') {

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Support &amp; Contact options &mdash; Smashi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="stylesheet" href="./app-shell.css?v=47">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./settings.html">&larr; Settings</a>
+        <a class="preview-nav-link" href="./privacy.html">Privacy</a>
+        <a class="preview-nav-link" href="./terms.html">Terms</a>
+        <a class="preview-nav-link" href="./delete-account.html">Delete account</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto" selected>Responsive (auto)</option>
+            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="web-player" selected>Web</option>
+            <option value="mobile">Mobile app</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <main class="slg-shell slg-shell--narrow">
+        <p class="surface-banner" id="surface-banner" hidden></p>
+
+        <header class="slg-topbar">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+          <a href="./settings.html" class="btn-pill-ghost btn-pill-ghost--back" style="min-height:36px;padding:0 14px;font-size:0.8125rem;text-decoration:none;">
+            <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+            <span>Back to Settings</span>
+          </a>
+        </header>
+
+        <section class="slg-hero">
+          <span class="slg-eyebrow">
+            <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
+            <span>Contact &amp; Support Inbox</span>
+          </span>
+          <h1 class="slg-title">Support &amp; contact options</h1>
+          <p class="slg-meta">Route: /support &middot; Smashi Support (Espoo, Finland)</p>
+          <p class="slg-lead">
+            Reach out for training or app help, report/block follow-ups, privacy requests, or account deletion assistance. Note: contacting support alone does not delete an account &mdash; ownership must be verified via <a href="./delete-account.html" class="slg-inline-link">Delete account</a>.
+          </p>
+        </section>
+
+        <div class="slg-contact-grid">
+          <article class="slg-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="slg-step-badge">General Support</span>
+              <button type="button" class="slg-copy-btn" data-copy-email="support@smashi.fi">
+                <span class="ui-icon" data-lucide="copy" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Copy</span>
+              </button>
+            </div>
+            <h2 class="slg-card__title" style="font-size:1rem;">support@smashi.fi</h2>
+            <p class="slg-lead" style="font-size:0.84375rem;">Questions about training builder, invites, bugs, or account access.</p>
+            <a href="mailto:support@smashi.fi" class="slg-inline-link" style="font-size:0.84375rem;">Open email client &rarr;</a>
+          </article>
+
+          <article class="slg-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <span class="slg-step-badge">Privacy &amp; Account</span>
+              <button type="button" class="slg-copy-btn" data-copy-email="privacy@smashi.fi">
+                <span class="ui-icon" data-lucide="copy" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Copy</span>
+              </button>
+            </div>
+            <h2 class="slg-card__title" style="font-size:1rem;">privacy@smashi.fi</h2>
+            <p class="slg-lead" style="font-size:0.84375rem;">Privacy requests, Apple-linked accounts, and exceptional account ownership reviews.</p>
+            <a href="mailto:privacy@smashi.fi" class="slg-inline-link" style="font-size:0.84375rem;">Email privacy team &rarr;</a>
+          </article>
+        </div>
+
+        <!-- Support inbox form -->
+        <form class="slg-card slg-card--highlight" id="support-form" novalidate>
+          <span class="slg-step-badge">Support Inbox</span>
+          <h2 class="slg-card__title">Send a support request</h2>
+
+          <div class="slg-field-group">
+            <label class="slg-label" for="sup-topic">Topic</label>
+            <select class="slg-select" id="sup-topic">
+              <option value="account">Account &amp; deletion assistance</option>
+              <option value="privacy">Privacy &amp; Apple-linked account</option>
+              <option value="safety">Safety report / blocked player follow-up</option>
+              <option value="bug">Training or app issue</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="slg-contact-grid">
+            <div class="slg-field-group">
+              <label class="slg-label" for="sup-email">Your email</label>
+              <input class="slg-input" id="sup-email" type="email" value="majid@smashi.fi" placeholder="you@example.com" required>
+            </div>
+            <div class="slg-field-group">
+              <label class="slg-label" for="sup-ref">Reference / Player ID (optional)</label>
+              <input class="slg-input" id="sup-ref" type="text" placeholder="e.g. @majid or c451e4d8...">
+            </div>
+          </div>
+
+          <div class="slg-field-group">
+            <label class="slg-label" for="sup-msg">Message</label>
+            <textarea class="slg-textarea" id="sup-msg" placeholder="Describe what happened or how we can help..." required></textarea>
+          </div>
+
+          <div class="slg-status-box is-ready" id="sup-sent-box" hidden>
+            <div style="display:grid;gap:4px;">
+              <span class="slg-status-pill">
+                <span class="ui-icon" data-lucide="circle-check" style="--icon-size:15px;" aria-hidden="true"></span>
+                <span>Ticket queued (preview)</span>
+              </span>
+              <span class="slg-ref-line" id="sup-ticket-id">Ticket #SM-2026-4198 &middot; Support tickets are retained 12 months after closure.</span>
+            </div>
+          </div>
+
+          <div class="slg-row-actions">
+            <button type="submit" class="btn-pill-mint" style="min-height:44px;">
+              <span class="ui-icon" data-lucide="send" style="--icon-size:16px;" aria-hidden="true"></span>
+              <span>Send support request</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Self-service shortcuts -->
+        <section class="slg-card" aria-labelledby="sup-self-title">
+          <h2 class="slg-card__title" id="sup-self-title">Quick self-service</h2>
+          <div class="slg-retention-grid">
+            <a href="./delete-account.html" class="slg-retention-item" style="text-decoration:none;">
+              <strong>Delete account &amp; check receipt &rarr;</strong>
+              <p>Verify email ownership, copy your private receipt, or restore an existing request.</p>
+            </a>
+            <a href="./reports-blocks.html" class="slg-retention-item" style="text-decoration:none;">
+              <strong>Reports &amp; blocked players &rarr;</strong>
+              <p>Inspect or unblock players you previously blocked from their profile.</p>
+            </a>
+          </div>
+        </section>
+
+        <footer class="slg-footer" aria-label="Legal and support links">
+          <nav class="slg-footer__links">
+            <a class="slg-footer__link" href="./privacy.html">Privacy notice</a>
+            <a class="slg-footer__link" href="./terms.html">Terms of service</a>
+            <a class="slg-footer__link is-current" href="./support.html" aria-current="page">Support</a>
+            <a class="slg-footer__link" href="./delete-account.html">Delete account</a>
+          </nav>
+          <span class="slg-meta">Smashi &middot; Espoo, Finland</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <p class="preview-toast" id="preview-toast" role="status" aria-live="polite"></p>
+
+  <script src="./smashi-select.js?v=1"></script>
+  <script>
+    (function () {
+      const ICON_VER = '41';
+      const stage = document.getElementById('stage');
+      const appViewport = stage.querySelector('.app-viewport');
+      const bannerEl = document.getElementById('surface-banner');
+      const toastEl = document.getElementById('preview-toast');
+      const ctlViewport = document.getElementById('ctl-viewport');
+      const ctlRole = document.getElementById('ctl-role');
+      const form = document.getElementById('support-form');
+      const sentBox = document.getElementById('sup-sent-box');
+
+      function applyIcons() {
+        document.querySelectorAll('[data-lucide]').forEach((el) => {
+          el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+        });
+      }
+
+      function setToast(msg) {
+        toastEl.textContent = msg;
+      }
+
+      document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const email = btn.dataset.copyEmail;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(() => {});
+          }
+          const orig = btn.innerHTML;
+          btn.innerHTML = `<span class="ui-icon" data-lucide="check" style="--icon-size:14px;" aria-hidden="true"></span><span>Copied</span>`;
+          applyIcons();
+          setToast(`Copied ${email}`);
+          setTimeout(() => {
+            btn.innerHTML = orig;
+            applyIcons();
+          }, 1600);
+        });
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('sup-email').value.trim();
+        const msg = document.getElementById('sup-msg').value.trim();
+        if (!email.includes('@') || msg.length < 5) {
+          setToast('Enter a valid email and a short message before submitting.');
+          return;
+        }
+        sentBox.hidden = false;
+        setToast('Support request preview submitted.');
+      });
+
+      function syncViewport() {
+        const vp = ctlViewport.value;
+        stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+        if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+        else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+        else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+        if (ctlRole.value === 'mobile') {
+          bannerEl.hidden = false;
+          bannerEl.textContent = 'Mobile in-app browser / webview view — Support';
+        } else {
+          bannerEl.hidden = true;
+        }
+
+        if (vp === 'desktop-1280') {
+          const avail = Math.max(280, stage.clientWidth - 32);
+          const scale = Math.min(1, avail / 1280);
+          appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+          appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+        } else {
+          appViewport.style.removeProperty('--desktop-scale');
+          appViewport.style.marginBottom = '';
+        }
+      }
+
+      ctlViewport.addEventListener('change', syncViewport);
+      ctlRole.addEventListener('change', syncViewport);
+      window.addEventListener('resize', syncViewport);
+
+      applyIcons();
+      syncViewport();
+    })();
+  </script>
+</body>
+</html>
