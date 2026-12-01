@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <title>Privacy notice &mdash; Smashi</title>
   <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
-  <link rel="stylesheet" href="./app-shell.css?v=46">
+  <link rel="stylesheet" href="./app-shell.css?v=47">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -60,7 +60,7 @@
         <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
       </svg>
 
-      <main class="slg-shell">
+      <main class="slg-shell slg-shell--narrow">
         <p class="surface-banner" id="surface-banner" hidden></p>
 
         <header class="slg-topbar">
@@ -77,10 +77,10 @@
         <section class="slg-hero">
           <span class="slg-eyebrow">
             <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
-            <span>Privacy &amp; Data Protection</span>
+            <span>Privacy</span>
           </span>
           <h1 class="slg-title">Privacy notice</h1>
-          <p class="slg-meta">Document revision: 13 November 2026 &middot; Route: /privacy</p>
+          <p class="slg-meta">Document revision: 13 November 2026</p>
         </section>
 
         <div class="slg-banner-notice" role="note">
@@ -90,61 +90,34 @@
           </div>
         </div>
 
-        <div class="slg-doc-layout">
-          <aside class="slg-toc" aria-label="Privacy notice sections">
-            <span class="slg-toc__heading">Contents</span>
-            <a href="#p-collect" class="is-active">What Smashi collects</a>
-            <a href="#p-health">Training &amp; Body Map notes</a>
-            <a href="#p-discovery">Friends &amp; visibility</a>
-            <a href="#p-safety">Reports &amp; blocking</a>
-            <a href="#p-retention">Retention &amp; deletion</a>
-            <a href="#p-contact">Contact &amp; requests</a>
-          </aside>
+        <article class="slg-doc-paper" aria-label="Privacy notice document">
+          <h2>Information we collect</h2>
+          <p>
+            Smashi is operated from Espoo, Finland. We collect account details (email, first name, optional player ID, avatar), badminton onboarding preferences (gender, age group, playing level, goals, play style, frequency, dominant hand), and training logs created when you plan or complete sessions.
+          </p>
 
-          <div class="slg-doc-cards">
-            <section class="slg-doc-section" id="p-collect">
-              <h2>What Smashi collects</h2>
-              <p>
-                Smashi is operated from Espoo, Finland. We collect account details (email, first name, optional player ID, avatar), badminton onboarding preferences (gender, age group, playing level, goals, play style, frequency, dominant hand), and training logs created when you plan or complete sessions.
-              </p>
-            </section>
+          <h2>Training &amp; physical conditions</h2>
+          <p>
+            Optional physical conditions and body-zone notes entered during onboarding or profile editing are used solely to tailor drill intensity and protect sensitive areas. Smashi does not sell personal training or health notes to third parties.
+          </p>
 
-            <section class="slg-doc-section" id="p-health">
-              <h2>Training &amp; Physical Conditions (Body Map)</h2>
-              <p>
-                Optional physical conditions and body-zone notes entered during onboarding or <a href="./edit-profile.html" class="slg-inline-link">Edit Profile</a> are used solely to tailor drill intensity and protect sensitive joints. Smashi does not sell health or training preferences to advertisers or third parties.
-              </p>
-            </section>
+          <h2>Friends, discovery &amp; safety</h2>
+          <p>
+            You control who sees your progress and whether others can find you by exact email match in Privacy settings. Email search is match-only and never shows email addresses in results. Blocking a player removes friendships and pending requests; report history and private moderation notes are not shown publicly.
+          </p>
 
-            <section class="slg-doc-section" id="p-discovery">
-              <h2>Friends, discovery &amp; visibility controls</h2>
-              <p>
-                You control who sees your progress and whether others can discover you via exact email match in <a href="./settings.html?section=privacy" class="slg-inline-link">Settings &rarr; Privacy</a>. Email search is match-only: email addresses are never exposed in friend search results.
-              </p>
-            </section>
+          <h2>Retention &amp; leaving Smashi</h2>
+          <p>
+            Accepted automatic account-deletion requests enter a minimum 25-hour safety hold before removing your login, personal profile, training preferences, personal sessions, and owned files via the Storage API. A de-identified record preserves other participants&rsquo; shared training history. Support tickets are retained for 12 months after closure and closed safety reports for 24 months unless legal obligations require otherwise.
+          </p>
 
-            <section class="slg-doc-section" id="p-safety">
-              <h2>Safety reports &amp; blocked players</h2>
-              <p>
-                Reports submitted on a player profile are reviewed by authorized moderators; report history and private moderation notes are never shown publicly. Blocking immediately removes friendships and pending requests and updates search visibility. Manage blocked players on <a href="./reports-blocks.html" class="slg-inline-link">Reports &amp; blocks</a>.
-              </p>
-            </section>
-
-            <section class="slg-doc-section" id="p-retention">
-              <h2>Data retention &amp; leaving the service</h2>
-              <p>
-                Accepted automatic deletion requests enter a minimum <strong>25-hour safety hold</strong> before removing your login, profile, training preferences, personal sessions, and owned files via the Storage API. A de-identified player record preserves other participants&rsquo; shared training history. Closed support tickets are retained for 12 months and closed safety reports for 24 months unless legal obligations require otherwise. Start or check a request on <a href="./delete-account.html" class="slg-inline-link">Delete account</a>.
-              </p>
-            </section>
-
-            <section class="slg-doc-section" id="p-contact">
-              <h2>Contact &amp; privacy requests</h2>
-              <p>General support: <a href="mailto:support@smashi.fi" class="slg-inline-link">support@smashi.fi</a></p>
-              <p>Privacy, Apple-linked accounts &amp; exceptional ownership cases: <a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a></p>
-              <p><a href="./support.html" class="slg-inline-link">Contact options and support inbox &rarr;</a></p>
-            </section>
-          </div>
-        </div>
+          <h2>Contact</h2>
+          <p>
+            Support: <a href="mailto:support@smashi.fi" class="slg-inline-link">support@smashi.fi</a><br>
+            Privacy and account requests: <a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a><br>
+            <a href="./support.html" class="slg-inline-link">Contact options and support inbox</a>
+          </p>
+        </article>
 
         <footer class="slg-footer" aria-label="Legal and support links">
           <nav class="slg-footer__links">
@@ -167,17 +140,9 @@
       const bannerEl = document.getElementById('surface-banner');
       const ctlViewport = document.getElementById('ctl-viewport');
       const ctlRole = document.getElementById('ctl-role');
-      const tocLinks = document.querySelectorAll('.slg-toc a');
 
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
-      });
-
-      tocLinks.forEach((a) => {
-        a.addEventListener('click', () => {
-          tocLinks.forEach((l) => l.classList.remove('is-active'));
-          a.classList.add('is-active');
-        });
       });
 
       function syncViewport() {
