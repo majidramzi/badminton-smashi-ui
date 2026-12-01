@@ -18,10 +18,11 @@ Status: owner-approved interactive preview ([preview](../../../previews/settings
 | --- | --- | --- |
 | **Appearance** | `palette` badge, `Smashi Dark (Fixed)` label, and lock pill explaining the fixed 6-color Smashi dark system. | Read-only informational panel. |
 | **Notifications** | `bell` badge + interactive switches (`Training invitations`, `Session reminders`, `AI coaching insights`, `Friends activity`). | Includes `Open inbox ->` shortcut to [`Notifications & Invitations`](../../../previews/notifications.html). |
-| **Privacy** | `shield` badge + interactive switches (`Profile visible to friends`, `Find me by email (match-only)`, `Include court time in shared stats`). | Mirrors the match-only email privacy contract shown in `Find friends`. |
+| **Privacy** | `shield` badge + interactive switches (`Profile visible to friends`, `Find me by email (match-only)`, `Include court time in shared stats`) + `Reports & blocks` navigation row. | Mirrors the match-only email privacy contract and routes to [`Reports & blocks`](../../../previews/reports-blocks.html). |
 | **Subscription** | `gem` badge + `Smashi Pro · Active` summary card and native store management note. | Presentational status view only. |
+| **Support, Legal & Account** | `message-square` badge linking to [`Support`](../../../previews/support.html), [`Privacy notice`](../../../previews/privacy.html), [`Terms of service`](../../../previews/terms.html), and [`Delete your Smashi account`](../../../previews/delete-account.html). | Direct access to all account safety, support, legal, and deletion flows. |
 | **Sign out** | `log-out` Warm Sand badge and confirmation modal (`Sign out of Smashi?`). | Confirming navigates to [`Login`](../../../previews/login.html). |
 
 ## Icon mapping
 
-- **Lucide (`previews/icons/lucide/`):** `home`, `calendar`, `user`, `shield`, `arrow-left`, `chevron-left`, `chevron-right`, `pencil`, `palette`, `lock`, `bell`, `gem`, `award`, `log-out`, `x`
+- **Lucide (`previews/icons/lucide/`):** `home`, `calendar`, `user`, `shield`, `shield-check`, `arrow-left`, `chevron-left`, `chevron-right`, `pencil`, `palette`, `lock`, `bell`, `gem`, `award`, `log-out`, `message-square`, `list-checks`, `trash-2`, `user-x`, `x`

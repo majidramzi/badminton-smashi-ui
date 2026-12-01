@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Profile — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=28">
+  <link rel="stylesheet" href="./app-shell.css?v=47">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -41,8 +41,9 @@
           <label for="ctl-profile-mode">Profile view</label>
           <select id="ctl-profile-mode">
             <option value="own" selected>Own profile (Majid)</option>
-            <option value="friend-alex">Friend profile (Alex)</option>
+            <option value="friend-alex">Friend profile (Alex &middot; Safety)</option>
             <option value="friends-modal">Friends &amp; Find friends</option>
+            <option value="find-blocked">Find friends (Blocked demo)</option>
           </select>
         </div>
         <div class="preview-group">
@@ -177,8 +178,66 @@
     </div>
   </dialog>
 
+  <!-- Report Player Dialog -->
+  <dialog class="smashi-dialog" id="report-modal" aria-labelledby="report-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="report-modal-title">Report player</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-report-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <form class="smashi-dialog__body" id="report-form" novalidate>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.84375rem;">
+        Reports are reviewed by authorized moderators. Report history and moderation notes remain private.
+      </p>
+      <div class="slg-field-group">
+        <span class="slg-label">Quick reasons</span>
+        <div class="rb-reason-chips" id="report-reason-chips">
+          <button type="button" class="rb-reason-chip" data-reason-pick="Harassment">Harassment</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Unsportsmanlike conduct">Unsportsmanlike conduct</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Spam or fake profile">Spam or fake profile</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Inappropriate content">Inappropriate content</button>
+        </div>
+      </div>
+      <div class="slg-field-group">
+        <label class="slg-label" for="inp-report-reason">Reason</label>
+        <input class="slg-input" id="inp-report-reason" type="text" placeholder="Enter reason for reporting" required>
+      </div>
+      <div class="slg-field-group">
+        <label class="slg-label" for="inp-report-details">Details (optional)</label>
+        <textarea class="slg-textarea" id="inp-report-details" placeholder="Add context from court sessions or invites..."></textarea>
+      </div>
+      <div class="inv-actions-row">
+        <button type="button" class="btn-pill-ghost" id="cancel-report-modal">Cancel</button>
+        <button type="submit" class="btn-pill-mint" id="btn-submit-report" disabled>Submit report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Block Player Confirmation Dialog (replaces browser confirm) -->
+  <dialog class="smashi-dialog" id="block-modal" aria-labelledby="block-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="block-modal-title">Block player?</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-block-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <p id="block-modal-copy" style="margin:0;color:var(--text-secondary);font-size:0.90625rem;line-height:1.5;">
+        Blocking removes your friendship and pending requests. Unblocking will not restore them. Shared training records are not deleted.
+      </p>
+      <div class="inv-actions-row">
+        <button type="button" class="btn-pill-ghost" id="cancel-block-modal">Cancel</button>
+        <button type="button" class="btn-pill-danger" id="confirm-block-modal">
+          <span class="ui-icon" data-lucide="user-x" style="--icon-size:15px;" aria-hidden="true"></span>
+          <span>Block player</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <script>
-    const ICON_VER = '26';
+    const ICON_VER = '41';
 
     const PLAYER_DIR = {
       own: {
@@ -312,7 +371,8 @@
       tara: { id: 'tara', handle: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', presence: 'idle', activitiesCount: 12, level: 'Beginner', streakWeeks: 2, friendsCount: 3, courtTime: '19h 45m', activeDays: 5, isOwn: false, isFriend: false },
       nima: { id: 'nima', handle: 'nima', name: 'Nima', initials: 'NM', tone: 'teal', presence: 'active', activitiesCount: 18, level: 'Intermediate', streakWeeks: 3, friendsCount: 4, courtTime: '29h 15m', activeDays: 6, isOwn: false, isFriend: false },
       liam: { id: 'liam', handle: 'liam', name: 'Liam', initials: 'LM', tone: 'sand', presence: 'active', activitiesCount: 36, level: 'Advanced', streakWeeks: 8, friendsCount: 9, courtTime: '79h 05m', activeDays: 13, isOwn: false, isFriend: false },
-      sara: { id: 'sara', handle: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', presence: 'idle', activitiesCount: 9, level: 'Beginner', streakWeeks: 1, friendsCount: 2, courtTime: '14h 30m', activeDays: 4, isOwn: false, isFriend: false }
+      sara: { id: 'sara', handle: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', presence: 'idle', activitiesCount: 9, level: 'Beginner', streakWeeks: 1, friendsCount: 2, courtTime: '14h 30m', activeDays: 4, isOwn: false, isFriend: false },
+      majiddd: { id: 'majiddd', handle: 'majiddd', name: 'Majiddd', initials: 'MJ', tone: 'sand', presence: 'idle', activitiesCount: 11, level: 'Beginner', streakWeeks: 0, friendsCount: 3, courtTime: '16h 10m', activeDays: 2, isOwn: false, isFriend: false }
     };
 
     const PROGRESS_SERIES = {
@@ -405,7 +465,9 @@
       { id: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', level: 'Beginner', emailMatch: 'sara@smashi.test', sent: false },
       { id: 'liam', name: 'Liam', initials: 'LM', tone: 'teal', level: 'Advanced', emailMatch: 'liam@smashi.test', sent: false },
       { id: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', level: 'Intermediate', emailMatch: 'tara@smashi.test', sent: false },
-      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'sand', level: 'Intermediate', emailMatch: 'nima@smashi.test', sent: false }
+      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'sand', level: 'Intermediate', emailMatch: 'nima@smashi.test', sent: false },
+      { id: 'majiddd', name: 'Majiddd', initials: 'MJ', tone: 'sand', level: 'Beginner', emailMatch: 'majiddd@smashi.test', sent: false },
+      { id: 'alex', name: 'Alex', initials: 'AL', tone: 'sand', level: 'Advanced', emailMatch: 'alex@smashi.test', sent: false }
     ];
 
     const NOV_2026_DOTS = [
@@ -439,6 +501,14 @@
     const friendsModalContent = document.getElementById('friends-modal-content');
     const ftabFriends = document.getElementById('ftab-friends');
     const ftabFind = document.getElementById('ftab-find');
+    const reportModal = document.getElementById('report-modal');
+    const reportForm = document.getElementById('report-form');
+    const inpReportReason = document.getElementById('inp-report-reason');
+    const inpReportDetails = document.getElementById('inp-report-details');
+    const btnSubmitReport = document.getElementById('btn-submit-report');
+    const blockModal = document.getElementById('block-modal');
+    const blockModalTitle = document.getElementById('block-modal-title');
+    const blockModalCopy = document.getElementById('block-modal-copy');
 
     const state = {
       activeUserKey: PLAYER_DIR[userParam] ? userParam : 'own',
@@ -449,6 +519,7 @@
       learningFilter: 'all',
       selectedWeekIdx: 10,
       friendsList: ['alex', 'sam', 'mina'],
+      blockedUsers: ['majiddd'],
       friendModalTab: 'friends',
       friendListSearch: '',
       findQuery: '',
@@ -533,6 +604,7 @@
       const p = currentProfile();
       const hideShuttle = ctlShuttle.value === 'hide';
       const isFriend = state.friendsList.includes(p.id);
+      const isBlocked = state.blockedUsers.includes(p.id);
 
       const actionButtons = p.isOwn
         ? `
@@ -547,18 +619,27 @@
             </button>
           </div>
         `
-        : `
-          <div class="prf-cta-row">
-            <a href="./design-training.html?from=profile" class="btn-pill-mint">
-              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
-              <span>Invite to train</span>
-            </a>
-            <button type="button" class="btn-pill-ghost" id="btn-toggle-friend">
-              <span class="ui-icon" data-lucide="${isFriend ? 'user-check' : 'user-plus'}" aria-hidden="true"></span>
-              <span>${isFriend ? 'Friends \u2713' : 'Add friend'}</span>
-            </button>
-          </div>
-        `;
+        : isBlocked
+          ? `
+            <div class="prf-cta-row">
+              <span class="rb-blocked-pill" style="justify-content:center;">You blocked this player</span>
+              <button type="button" class="btn-pill-ghost" id="btn-unblock-profile">
+                <span>Unblock</span>
+              </button>
+            </div>
+          `
+          : `
+            <div class="prf-cta-row">
+              <a href="./design-training.html?from=profile" class="btn-pill-mint">
+                <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+                <span>Invite to train</span>
+              </a>
+              <button type="button" class="btn-pill-ghost" id="btn-toggle-friend">
+                <span class="ui-icon" data-lucide="${isFriend ? 'user-check' : 'user-plus'}" aria-hidden="true"></span>
+                <span>${isFriend ? 'Friends \u2713' : 'Add friend'}</span>
+              </button>
+            </div>
+          `;
 
       const streakDotsHtml = NOV_2026_DOTS.map((kind) => {
         if (kind === 'empty') return `<span class="prf-day-dot prf-day-dot--empty" aria-hidden="true"></span>`;
@@ -637,6 +718,25 @@
 
           ${actionButtons}
         </section>
+
+        ${!p.isOwn ? `
+          <section class="card rb-safety-card" aria-labelledby="rb-safety-heading">
+            <h3 class="prf-kicker" id="rb-safety-heading">Report or block</h3>
+            <div class="rb-safety-actions">
+              <button type="button" class="btn-pill-ghost" id="btn-open-report" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                <span class="ui-icon" data-lucide="flag" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Report player</span>
+              </button>
+              ${!isBlocked ? `
+                <button type="button" class="btn-pill-danger" id="btn-open-block" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                  <span class="ui-icon" data-lucide="user-x" style="--icon-size:14px;" aria-hidden="true"></span>
+                  <span>Block player</span>
+                </button>
+              ` : ''}
+              <a href="./reports-blocks.html" class="link-action" style="min-height:36px;font-size:0.8125rem;">Manage blocked players</a>
+            </div>
+          </section>
+        ` : ''}
 
         <section class="card prf-streak-card" aria-labelledby="prf-streak-heading">
           <div class="prf-streak-head">
@@ -963,6 +1063,20 @@
               ? `<div class="prf-friend-list">
                   ${matches.map((d) => {
                     const avCls = d.tone === 'sand' ? 'avatar avatar--sand' : d.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+                    const isBlk = state.blockedUsers.includes(d.id);
+                    const isFr = state.friendsList.includes(d.id);
+                    let trailingControl = '';
+                    if (isBlk) {
+                      trailingControl = `<span class="rb-blocked-pill">You blocked this player</span>`;
+                    } else if (isFr) {
+                      trailingControl = `<a href="./profile.html?user=${d.id}" data-jump-user="${d.id}" class="link-action" style="min-height:34px;font-size:0.8125rem;">Friends</a>`;
+                    } else {
+                      trailingControl = `
+                        <button type="button" class="${d.sent ? 'btn-pill-ghost' : 'btn-pill-mint'}" data-add-discover="${d.id}" style="min-height:34px;padding:4px 12px;font-size:0.78125rem;">
+                          <span>${d.sent ? 'Sent' : 'Add friend'}</span>
+                        </button>
+                      `;
+                    }
                     return `
                       <div class="prf-friend-row">
                         <span class="${avCls}">${d.initials}</span>
@@ -970,9 +1084,7 @@
                           <strong style="display:block;font-size:0.9375rem;">${d.name}</strong>
                           <span style="font-size:0.8125rem;color:var(--text-muted);">${d.level}</span>
                         </span>
-                        <button type="button" class="${d.sent ? 'btn-pill-ghost' : 'btn-pill-mint'}" data-add-discover="${d.id}" style="min-height:34px;padding:4px 12px;font-size:0.78125rem;">
-                          <span>${d.sent ? 'Sent' : 'Add friend'}</span>
-                        </button>
+                        ${trailingControl}
                       </div>
                     `;
                   }).join('')}
@@ -1155,6 +1267,39 @@
           setToast(`Design preview only: ${el.dataset.action}.`);
         });
       });
+
+      const btnOpenReport = document.getElementById('btn-open-report');
+      if (btnOpenReport) {
+        btnOpenReport.addEventListener('click', () => {
+          const p = currentProfile();
+          document.getElementById('report-modal-title').textContent = `Report ${p.name}`;
+          inpReportReason.value = '';
+          inpReportDetails.value = '';
+          btnSubmitReport.disabled = true;
+          document.querySelectorAll('[data-reason-pick]').forEach((c) => c.classList.remove('is-active'));
+          if (reportModal && reportModal.showModal) reportModal.showModal();
+        });
+      }
+
+      const btnOpenBlock = document.getElementById('btn-open-block');
+      if (btnOpenBlock) {
+        btnOpenBlock.addEventListener('click', () => {
+          const p = currentProfile();
+          blockModalTitle.textContent = `Block ${p.name}?`;
+          blockModalCopy.textContent = 'Blocking removes your friendship and pending requests. Unblocking will not restore them. Shared training records are not deleted.';
+          if (blockModal && blockModal.showModal) blockModal.showModal();
+        });
+      }
+
+      const btnUnblockProfile = document.getElementById('btn-unblock-profile');
+      if (btnUnblockProfile) {
+        btnUnblockProfile.addEventListener('click', () => {
+          const p = currentProfile();
+          state.blockedUsers = state.blockedUsers.filter((id) => id !== p.id);
+          renderAll();
+          setToast(`Unblocked ${p.name}. You can send a new friend request afterwards.`);
+        });
+      }
     }
 
     function syncRoleViewport(force) {
@@ -1189,7 +1334,10 @@
       const showDock = currentProfile().isOwn;
       bottomDock.hidden = !showDock;
       desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
-      friendsModal.classList.toggle('smashi-dialog--mobile', vp === 'mobile-390' || vp === 'mobile-320' || ctlRole.value === 'mobile');
+      const isMob = vp === 'mobile-390' || vp === 'mobile-320' || ctlRole.value === 'mobile';
+      friendsModal.classList.toggle('smashi-dialog--mobile', isMob);
+      reportModal.classList.toggle('smashi-dialog--mobile', isMob);
+      blockModal.classList.toggle('smashi-dialog--mobile', isMob);
       updateDesktopScale();
     }
 
@@ -1225,6 +1373,43 @@
       syncPreviewHarness();
       setToast('Preview updated \u2014 switched Surface / Role.');
     });
+    document.getElementById('close-report-modal').addEventListener('click', () => reportModal.close());
+    document.getElementById('cancel-report-modal').addEventListener('click', () => reportModal.close());
+    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) reportModal.close(); });
+
+    document.querySelectorAll('[data-reason-pick]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('[data-reason-pick]').forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        inpReportReason.value = chip.dataset.reasonPick;
+        btnSubmitReport.disabled = false;
+      });
+    });
+
+    inpReportReason.addEventListener('input', () => {
+      btnSubmitReport.disabled = !inpReportReason.value.trim();
+    });
+
+    reportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!inpReportReason.value.trim()) return;
+      const p = currentProfile();
+      reportModal.close();
+      setToast(`Report submitted for ${p.name} (preview — moderation notes remain private).`);
+    });
+
+    document.getElementById('close-block-modal').addEventListener('click', () => blockModal.close());
+    document.getElementById('cancel-block-modal').addEventListener('click', () => blockModal.close());
+    blockModal.addEventListener('click', (e) => { if (e.target === blockModal) blockModal.close(); });
+    document.getElementById('confirm-block-modal').addEventListener('click', () => {
+      const p = currentProfile();
+      if (!state.blockedUsers.includes(p.id)) state.blockedUsers.push(p.id);
+      state.friendsList = state.friendsList.filter((id) => id !== p.id);
+      blockModal.close();
+      renderAll();
+      setToast(`Blocked ${p.name}. Friendship and pending requests removed.`);
+    });
+
     ctlProfileMode.addEventListener('change', () => {
       if (ctlProfileMode.value === 'own') {
         state.activeUserKey = 'own';
@@ -1232,6 +1417,11 @@
       } else if (ctlProfileMode.value === 'friend-alex') {
         state.activeUserKey = 'alex';
         renderAll();
+      } else if (ctlProfileMode.value === 'find-blocked') {
+        state.activeUserKey = 'own';
+        state.findQuery = 'majid';
+        renderAll();
+        openFriendsModal('find');
       } else {
         state.activeUserKey = 'own';
         renderAll();
