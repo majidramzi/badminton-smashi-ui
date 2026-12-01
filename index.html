@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi UI — Interactive Design Previews</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/app-icon/web/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/app-icon/web/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/app-icon/web/apple-touch-icon.png">
   <style>
     @font-face {
       font-family: Montserrat;
@@ -472,6 +477,14 @@
           <span class="ui-icon" style="--icon:url('./previews/icons/lucide/home.svg')" aria-hidden="true"></span>
           <span>Open Home Dashboard</span>
         </a>
+        <a class="btn-secondary" href="./previews/website/index.html">
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/sparkles.svg')" aria-hidden="true"></span>
+          <span>Public Website</span>
+        </a>
+        <a class="btn-secondary" href="./previews/brand-icons.html">
+          <span class="ui-icon" style="--icon:url('./previews/icons/lucide/palette.svg')" aria-hidden="true"></span>
+          <span>Brand Colors &amp; Icons</span>
+        </a>
       </div>
 
       <nav class="flow-bar" aria-label="Connected prototype journey">
@@ -480,7 +493,11 @@
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/login.html">02 Login</a>
         <span class="flow-arrow" aria-hidden="true">&harr;</span>
+        <a class="flow-step" href="./previews/forgot-password.html">02b Reset Password</a>
+        <span class="flow-arrow" aria-hidden="true">&harr;</span>
         <a class="flow-step" href="./previews/signup.html">03 Sign Up</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/onboarding.html">03b Onboarding</a>
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/home.html">04 Home</a>
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
@@ -488,7 +505,31 @@
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
         <a class="flow-step" href="./previews/design-training.html">06 Design a Training</a>
         <span class="flow-arrow" aria-hidden="true">&rarr;</span>
-        <span class="flow-step flow-step--muted">07 View Training (Next)</span>
+        <a class="flow-step" href="./previews/view-training.html">07 View Training</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/training-invite.html">08 Training Invite</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/notifications.html">09 Notifications</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/profile.html">10 Profile</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/edit-profile.html">11 Edit Profile</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/settings.html">12 Settings</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/reports-blocks.html">13 Reports &amp; Blocks</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/support.html">14 Support</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/privacy.html">15 Privacy</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/terms.html">16 Terms</a>
+        <span class="flow-arrow" aria-hidden="true">&rarr;</span>
+        <a class="flow-step" href="./previews/delete-account.html">17 Delete Account</a>
+        <span class="flow-arrow" aria-hidden="true">&middot;</span>
+        <a class="flow-step" href="./previews/brand-icons.html">Colors &amp; Icons</a>
+        <span class="flow-arrow" aria-hidden="true">&middot;</span>
+        <a class="flow-step" href="./previews/website/index.html">Website</a>
       </nav>
     </section>
 
@@ -517,23 +558,49 @@
           <span class="status-pill status-pill--mint">Approved Baseline</span>
         </div>
         <h3>Login</h3>
-        <p>Click <strong>Log In</strong>, <strong>Continue with Apple</strong>, or <strong>Continue with Google</strong> without credentials to enter Home, or switch to Sign Up.</p>
+        <p>Click <strong>Log In</strong>, <strong>Continue with Apple</strong>, or <strong>Continue with Google</strong> without credentials to enter Home, or switch to Sign Up / Forgot Password.</p>
         <div class="screen-card__foot">
           <span>Open Login</span>
           <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
         </div>
       </a>
 
+      <a class="screen-card" href="./previews/forgot-password.html">
+        <div class="screen-card__top">
+          <span class="screen-num">02B / RECOVERY</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Forgot &amp; Reset Password</h3>
+        <p>3-step recovery flow: account email, 8-digit reset code input grid with resend/change email, and new password strength check back to Login.</p>
+        <div class="screen-card__foot">
+          <span>Open Forgot Password</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
       <a class="screen-card" href="./previews/signup.html">
         <div class="screen-card__top">
-          <span class="screen-num">03 / ONBOARDING</span>
+          <span class="screen-num">03 / AUTH SIGNUP</span>
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Create Account &amp; Terms</h3>
-        <p>Live password strength meter, checklist, and scrollable Terms modal. Submitting, choosing Apple/Google, or skipping continues to Home.</p>
+        <p>Live password strength meter, checklist, and scrollable Terms modal. Submitting or choosing Apple/Google continues straight into Onboarding.</p>
         <div class="screen-card__foot">
           <span>Open Sign Up</span>
           <span class="ui-icon" style="--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/onboarding.html">
+        <div class="screen-card__top">
+          <span class="screen-num">03B / ONBOARDING</span>
+          <span class="status-pill status-pill--mint">New 8-Step Flow</span>
+        </div>
+        <h3>Profile Onboarding</h3>
+        <p>8 required steps after sign-up (Gender, Age, Level, Goals, Play style, Frequency, Dominant hand, Body Map physical conditions) + Profile ready screen.</p>
+        <div class="screen-card__foot">
+          <span>Open Onboarding</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
         </div>
       </a>
 
@@ -543,7 +610,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Home Dashboard</h3>
-        <p>Responsive Mobile &amp; Desktop (1280px) views, Web Admin toggle, expanded Recent Sessions &amp; Friends Activity drawers, and clickable player profiles.</p>
+        <p>Responsive Mobile &amp; Desktop (1280px) views, live In Progress activity card, Web Admin toggle, expanded Recent Sessions &amp; Friends Activity drawers linked to View Training, and clickable player profiles.</p>
         <div class="screen-card__foot">
           <span>Open Home Dashboard</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -556,7 +623,7 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Calendar</h3>
-        <p>Monthly training schedule with 4-type legend, day selection, wrapping filter chips, curved Reminder accent, swipe actions, and Add event modal.</p>
+        <p>Monthly training schedule with 4-type legend, day selection, filter chips, curved Reminder accent, swipe actions, Add event modal, and non-training event detail modal (Edit/Delete/Design training).</p>
         <div class="screen-card__foot">
           <span>Open Calendar</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
@@ -569,45 +636,196 @@
           <span class="status-pill status-pill--mint">Approved</span>
         </div>
         <h3>Design a Training</h3>
-        <p>8-step guided training builder (date &amp; time, duration, court, friends/guests, shuttle mode, custom stroke &amp; zone focus, intensity, review) plus Building state.</p>
+        <p>8-step guided builder, Building animation, Your training is ready (&plusmn;5 min &amp; Why this training?), Review drills (Demo/Step-by-step slots, Replace/Add/Remove), and Save to calendar.</p>
         <div class="screen-card__foot">
           <span>Open Design a Training</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/view-training.html">
+        <div class="screen-card__top">
+          <span class="screen-num">07 / SESSION</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>View Training</h3>
+        <p>Training summary, Start training &rarr; live In Progress stage timer, stage lock rules, stage details with Demo &amp; Step-by-step court slots, Cool-down feedback flow, and completion sidebar.</p>
+        <div class="screen-card__foot">
+          <span>Open View Training</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/training-invite.html">
+        <div class="screen-card__top">
+          <span class="screen-num">08 / INVITE</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Training Invite</h3>
+        <p>Group invite card, host message, Smashi player status/skill rows, Accept/Decline transitions, and Host player swap/remove actions.</p>
+        <div class="screen-card__foot">
+          <span>Open Training Invite</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/notifications.html">
+        <div class="screen-card__top">
+          <span class="screen-num">09 / INBOX</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Notifications &amp; Invitations</h3>
+        <p>Coaching insights, completed trainings, Received/Sent invitation tabs, Mark all as read, and 2-column Desktop view.</p>
+        <div class="screen-card__foot">
+          <span>Open Notifications</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/profile.html">
+        <div class="screen-card__top">
+          <span class="screen-num">10 / PROFILE</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Profile &amp; Friends</h3>
+        <p>Progress 12-week chart, Streak dot matrix, Activities, Learning insights, Active/Idle presence dots, Friends &amp; Find friends, and friend views.</p>
+        <div class="screen-card__foot">
+          <span>Open Profile</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/edit-profile.html">
+        <div class="screen-card__top">
+          <span class="screen-num">11 / EDIT PROFILE</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Edit Profile &amp; Body Map</h3>
+        <p>Personal info, live ID availability check, unified picker sheets, avatar selector, Playing Preferences, Goals, and Physical Conditions body slot.</p>
+        <div class="screen-card__foot">
+          <span>Open Edit Profile</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/settings.html">
+        <div class="screen-card__top">
+          <span class="screen-num">12 / SETTINGS</span>
+          <span class="status-pill status-pill--mint">Approved</span>
+        </div>
+        <h3>Settings</h3>
+        <p>Fixed Smashi Dark notice, notification &amp; privacy switches, Subscription status, Reports &amp; blocks, Support/Legal links, Sign out modal, and 2-column Desktop split.</p>
+        <div class="screen-card__foot">
+          <span>Open Settings</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/reports-blocks.html">
+        <div class="screen-card__top">
+          <span class="screen-num">13 / SAFETY</span>
+          <span class="status-pill status-pill--mint">New (/profile/reports-blocks)</span>
+        </div>
+        <h3>Reports &amp; Blocks</h3>
+        <p>Blocked players list with policy notice, Reload blocked players, live Unblock controls, and clean empty state linked from Settings and Friend Profiles.</p>
+        <div class="screen-card__foot">
+          <span>Open Reports &amp; Blocks</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/support.html">
+        <div class="screen-card__top">
+          <span class="screen-num">14 / SUPPORT</span>
+          <span class="status-pill status-pill--mint">New (/support)</span>
+        </div>
+        <h3>Support &amp; Contact Options</h3>
+        <p>Copyable support@smashi.fi &amp; privacy@smashi.fi cards, interactive support ticket form, self-service links, and shared 4-link footer.</p>
+        <div class="screen-card__foot">
+          <span>Open Support</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/privacy.html">
+        <div class="screen-card__top">
+          <span class="screen-num">15 / PRIVACY</span>
+          <span class="status-pill status-pill--mint">New (/privacy)</span>
+        </div>
+        <h3>Privacy Notice</h3>
+        <p>Pre-release legal notice, sticky Contents TOC, Body Map health-note clarity, match-only email discovery, 25h hold summary, and shared footer.</p>
+        <div class="screen-card__foot">
+          <span>Open Privacy Notice</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/terms.html">
+        <div class="screen-card__top">
+          <span class="screen-num">16 / TERMS</span>
+          <span class="status-pill status-pill--mint">New (/terms)</span>
+        </div>
+        <h3>Terms of Service</h3>
+        <p>Pre-release notice, sticky Contents TOC, Using Smashi, Training safety, Content &amp; conduct (Report/Block rules), and account deletion links.</p>
+        <div class="screen-card__foot">
+          <span>Open Terms of Service</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/delete-account.html">
+        <div class="screen-card__top">
+          <span class="screen-num">17 / DELETE ACCOUNT</span>
+          <span class="status-pill status-pill--mint">New (/delete-account)</span>
+        </div>
+        <h3>Delete Your Smashi Account</h3>
+        <p>Permanent warning banner, private recovery receipt copy/restore drawer, verification code &amp; sign-in prep, 25h safety hold confirmation, and data retention grid.</p>
+        <div class="screen-card__foot">
+          <span>Open Delete Account</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/brand-icons.html">
+        <div class="screen-card__top">
+          <span class="screen-num">ASSETS / COLORS &amp; ICONS</span>
+          <span class="status-pill status-pill--mint">Clean Export</span>
+        </div>
+        <h3>Brand Colors, Web &amp; App Icons</h3>
+        <p>Fixed Smashi Dark color palette (HEX/RGB/CSS copy), 7 icon conditions, Web favicons, iOS/Android launcher masks, OG share card &amp; all SVG/PNG assets.</p>
+        <div class="screen-card__foot">
+          <span>Open Colors &amp; Icons Hub</span>
+          <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
+        </div>
+      </a>
+
+      <a class="screen-card" href="./previews/website/index.html">
+        <div class="screen-card__top">
+          <span class="screen-num">WEB / MARKETING SITE</span>
+          <span class="status-pill status-pill--mint">6-Page Proposal</span>
+        </div>
+        <h3>Smashi Public Website</h3>
+        <p>Full multi-page marketing site: Sticky Header &amp; Navbar, Hero Showcase with 3D shuttlecock, Features, Pricing (Monthly/Annual), About, Contact form, Legal &amp; 4-column Footer.</p>
+        <div class="screen-card__foot">
+          <span>Open Smashi Website</span>
           <span class="ui-icon" style="--icon-size:16px;--icon:url('./previews/icons/lucide/arrow-right.svg')" aria-hidden="true"></span>
         </div>
       </a>
     </section>
 
     <div class="section-head">
-      <h2>Upcoming Screens Queue</h2>
-      <p>Redesigned sequentially screen by screen (next up: View Training).</p>
+      <h2>Design Sequence Complete</h2>
+      <p>All 13 Smashi player &amp; mobile/web screens are interactive and cross-linked.</p>
     </div>
 
-    <section class="roadmap-grid" aria-label="Upcoming screens">
+    <section class="roadmap-grid" aria-label="Optional future surfaces">
       <article class="roadmap-card">
         <div class="screen-card__top">
-          <span class="screen-num">07</span>
-          <span class="status-pill status-pill--muted">Next</span>
+          <span class="screen-num">OPTIONAL</span>
+          <span class="status-pill status-pill--muted">If requested</span>
         </div>
-        <h3>View Training</h3>
-        <p>Session steps, drills, playback &amp; completion tracking.</p>
-      </article>
-
-      <article class="roadmap-card">
-        <div class="screen-card__top">
-          <span class="screen-num">08</span>
-          <span class="status-pill status-pill--muted">Queued</span>
-        </div>
-        <h3>Profile &amp; Settings</h3>
-        <p>Stats, learning insights, friends &amp; edit profile flows.</p>
-      </article>
-
-      <article class="roadmap-card">
-        <div class="screen-card__top">
-          <span class="screen-num">09</span>
-          <span class="status-pill status-pill--muted">Queued</span>
-        </div>
-        <h3>Notifications</h3>
-        <p>Training invites, group updates &amp; reminder inbox.</p>
+        <h3>Web Admin Console</h3>
+        <p>Dedicated admin views linked from the Web Admin top-bar pill across screens.</p>
       </article>
     </section>
 

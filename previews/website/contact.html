@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Contact &amp; Support &mdash; Smashi</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/app-icon/web/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../../assets/app-icon/web/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/app-icon/web/apple-touch-icon.png">
+  <link rel="stylesheet" href="./site.css?v=2">
+</head>
+<body data-page="contact">
+  <svg class="ws-bg-arcs" viewBox="0 0 1280 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M 980 -40 C 1090 140 1200 265 1350 355" fill="none" stroke="#14B8A6" stroke-opacity="0.18" stroke-width="2" />
+    <path d="M -80 730 C 260 660 540 790 920 890" fill="none" stroke="#066B6E" stroke-opacity="0.34" stroke-width="2.5" />
+  </svg>
+
+  <div id="ws-header-mount"></div>
+
+  <main class="ws-main">
+    <section class="ws-hero" style="padding-bottom:28px;">
+      <div class="ws-container">
+        <div class="ws-eyebrow">
+          <span class="ui-icon" data-lucide="mail" aria-hidden="true"></span>
+          <span>Contact &amp; Support</span>
+        </div>
+        <h1 class="ws-h1 ws-h1--inner">Questions, Feedback, or Club Setups? Reach Out.</h1>
+        <p class="ws-lead">
+          Send a note about training plans, account recovery, or Squad Pack memberships. (Interactive preview form &mdash; no network submission.)
+        </p>
+      </div>
+    </section>
+
+    <section class="ws-sec ws-sec--tight">
+      <div class="ws-container ws-split-2">
+        <div style="display:grid;gap:16px;">
+          <article class="ws-card">
+            <span class="ws-icon-tile">
+              <span class="ui-icon" data-lucide="mail" aria-hidden="true"></span>
+            </span>
+            <h2 class="ws-h3">Player &amp; Squad Support</h2>
+            <p class="ws-p">Support Email: <strong style="color:var(--mint);">support@smashi.app</strong></p>
+            <p class="ws-p" style="font-size:0.84375rem;">Typical response within 24 hours on weekdays.</p>
+          </article>
+
+          <article class="ws-card">
+            <h2 class="ws-h3">Quick Self-Service Links</h2>
+            <ul class="ws-check-list">
+              <li><span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span><button type="button" data-open-download style="padding:0;border:0;background:transparent;color:var(--mint);font-weight:700;font-size:inherit;cursor:pointer;">Get Smashi on Web, iOS &amp; Android &rarr;</button></li>
+              <li><span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span><a href="./pricing.html" style="color:var(--mint);text-decoration:none;font-weight:700;">Compare Player Free vs Smashi Pro &rarr;</a></li>
+              <li><span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span><a href="./legal.html#privacy" style="color:var(--mint);text-decoration:none;font-weight:700;">Privacy Policy &amp; Terms &rarr;</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <form class="ws-card ws-card--highlight" id="ws-contact-form" novalidate>
+          <h2 class="ws-h3">Send a Message</h2>
+
+          <div class="ws-field">
+            <label for="c-name">Full Name</label>
+            <input class="ws-input" id="c-name" name="name" type="text" placeholder="Alex Morgan" required>
+          </div>
+
+          <div class="ws-field">
+            <label for="c-email">Email Address</label>
+            <input class="ws-input" id="c-email" name="email" type="email" placeholder="alex@example.com" required>
+          </div>
+
+          <div class="ws-field">
+            <label for="c-topic">Topic</label>
+            <select class="ws-select" id="c-topic" name="topic">
+              <option value="general">General Question</option>
+              <option value="feedback">App &amp; Drill Feedback</option>
+              <option value="squad">Squad Pack / Club Setup</option>
+              <option value="billing">Subscription &amp; Billing</option>
+            </select>
+          </div>
+
+          <div class="ws-field">
+            <label for="c-msg">Message</label>
+            <textarea class="ws-textarea" id="c-msg" name="message" placeholder="Tell us about your badminton training setup or question..." required></textarea>
+          </div>
+
+          <div id="ws-contact-status" hidden></div>
+
+          <button type="submit" class="ws-btn-primary" style="width:100%;">
+            <span>Send Message</span>
+            <span class="ui-icon" data-lucide="send" style="--icon-size:16px;" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="ws-footer-mount"></div>
+  <script src="./site.js?v=4"></script>
+  <script>
+    (function () {
+      const form = document.getElementById('ws-contact-form');
+      const status = document.getElementById('ws-contact-status');
+      if (!form || !status) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const msg = form.message.value.trim();
+
+        status.hidden = false;
+        if (!name || !email.includes('@') || msg.length < 8) {
+          status.className = 'ws-form-msg ws-form-msg--err';
+          status.textContent = 'Please enter your name, a valid email address, and a short message (at least 8 characters).';
+          return;
+        }
+        status.className = 'ws-form-msg ws-form-msg--ok';
+        status.textContent = `Preview confirmed: message from ${name} (${email}) is ready for submission in production.`;
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

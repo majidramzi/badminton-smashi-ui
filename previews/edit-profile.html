@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Edit Profile &amp; Physical Conditions — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=45">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./profile.html">&larr; Profile</a>
+        <a class="preview-nav-link" href="./settings.html">Settings</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-ep-panel">Active sub-view</label>
+          <select id="ctl-ep-panel">
+            <option value="overview" selected>Edit Profile (Overview)</option>
+            <option value="physical">Physical Conditions (Body map)</option>
+            <option value="preferences">Playing Preferences</option>
+            <option value="goals">Goals</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-id-check">ID check demo</label>
+          <select id="ctl-id-check">
+            <option value="majid" selected>Available (@majid)</option>
+            <option value="alex">Duplicate (@alex &mdash; error)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell ep-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="./profile.html" class="desktop-nav__link is-active">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./profile.html" class="link-action">View profile</a>
+          </div>
+        </header>
+
+        <!-- Mobile Topbar -->
+        <header class="vt-topbar" aria-label="Edit profile header">
+          <button type="button" class="icon-btn icon-btn--back" id="ep-back-mobile" aria-label="Back">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <h1 class="vt-page-title" id="ep-mobile-title">Edit Profile</h1>
+          <a href="./settings.html" class="icon-btn" aria-label="Settings">
+            <span class="ui-icon" data-lucide="settings" aria-hidden="true"></span>
+          </a>
+        </header>
+
+        <!-- Desktop Header -->
+        <div class="vt-web-header">
+          <div class="vt-web-header__left">
+            <a href="./profile.html" class="btn-pill-ghost btn-pill-ghost--back" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Back to profile</span>
+            </a>
+            <div>
+              <h1 class="vt-web-header__title">Edit Profile &amp; Body Profile</h1>
+              <p class="vt-web-header__sub">Update personal details, live ID check, preferences, goals, and physical conditions.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-pill-mint" id="ep-save-top">
+            <span class="ui-icon" data-lucide="check" aria-hidden="true"></span>
+            <span>Save changes</span>
+          </button>
+        </div>
+
+        <div class="ep-layout">
+          <div class="ep-main" id="ep-main-col"></div>
+          <aside class="ep-side" id="ep-side-col" aria-label="Training & body profile details"></aside>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Interactive Edit Profile preview — try typing “alex” in ID to test duplicate error, or tap any selector.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Change Photo Modal -->
+  <dialog class="smashi-dialog" id="photo-modal" aria-labelledby="photo-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="photo-modal-title">Profile avatar style</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-photo-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body" id="photo-modal-body"></div>
+  </dialog>
+
+  <!-- Unified Smashi Sheet Picker Modal (used for Gender, Age group, Dominant hand, Playing level, Play style, Training frequency) -->
+  <dialog class="smashi-dialog" id="picker-modal" aria-labelledby="picker-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="picker-modal-title">Select option</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-picker-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body" id="picker-modal-body"></div>
+  </dialog>
+
+  <script>
+    const ICON_VER = '41';
+
+    const TAKEN_IDS = new Set(['alex', 'sam', 'mina', 'arash', 'maya', 'admin', 'smashi', 'kian']);
+
+    const PICKER_CONFIGS = {
+      gender: {
+        title: 'Select gender',
+        options: [
+          { label: 'Woman', icon: 'venus' },
+          { label: 'Man', icon: 'mars' },
+          { label: 'Non-binary', icon: 'non-binary' },
+          { label: 'Prefer not to say', icon: 'eye-off' }
+        ]
+      },
+      ageGroup: {
+        title: 'Select age group',
+        options: [
+          { label: 'Under 13', icon: 'leaf' },
+          { label: '13\u201317', icon: 'sparkles' },
+          { label: '18\u201329', icon: 'zap' },
+          { label: '30\u201339', icon: 'target' },
+          { label: '40\u201349', icon: 'award' },
+          { label: '50+', icon: 'trophy' }
+        ]
+      },
+      dominantHand: {
+        title: 'Select dominant hand',
+        options: [
+          { label: 'Right-handed', icon: 'custom/hand-right' },
+          { label: 'Left-handed', icon: 'custom/hand-left' }
+        ]
+      },
+      level: {
+        title: 'Select playing level',
+        options: [
+          { label: 'Beginner', desc: 'Still learning the basics', icon: 'leaf' },
+          { label: 'Recreational', desc: 'Play for fun and fitness', icon: 'sun' },
+          { label: 'Intermediate', desc: 'Solid rallies and basics', icon: 'gauge' },
+          { label: 'Advanced', desc: 'Strong technique and tactics', icon: 'zap' },
+          { label: 'Competitive', desc: 'Train to win matches', icon: 'trophy' }
+        ]
+      },
+      playStyle: {
+        title: 'Select play style',
+        options: [
+          { label: 'Singles', icon: 'user' },
+          { label: 'Doubles', icon: 'custom/players-2' },
+          { label: 'Mixed doubles', icon: 'users-round' },
+          { label: 'A bit of everything', icon: 'layers' }
+        ]
+      },
+      frequency: {
+        title: 'Select training frequency',
+        options: [
+          { label: 'Less than once a week', icon: 'calendar' },
+          { label: 'Once a week', icon: 'calendar-days' },
+          { label: '2 times a week', icon: 'calendar-check' },
+          { label: '3 times a week', icon: 'layers' },
+          { label: '4+ times a week', icon: 'flame' }
+        ]
+      }
+    };
+
+    const BODY_ZONES = {
+      'lower-back': {
+        id: 'lower-back',
+        name: 'Lower Back (Lumbar Spine)',
+        side: 'back',
+        sideLabel: 'Back View',
+        region: 'Center / Spine',
+        anatomy: 'Lumbar vertebrae (L1\u2013L5), erector spinae, thoracolumbar fascia & SI joint.',
+        adjustment: 'Avoids deep spinal arch on late rear-court overheads and heavy repeated low lunges.'
+      },
+      'shoulder': {
+        id: 'shoulder',
+        name: 'Dominant Shoulder (Rotator Cuff)',
+        side: 'front',
+        sideLabel: 'Front View',
+        region: 'Right / Upper Extremity',
+        anatomy: 'Supraspinatus, infraspinatus, anterior deltoid & glenohumeral capsule.',
+        adjustment: 'Limits high-volume consecutive full smashes and emphasizes controlled overhead clears.'
+      },
+      'knee': {
+        id: 'knee',
+        name: 'Patellar Tendon (Knee)',
+        side: 'front',
+        sideLabel: 'Front View',
+        region: 'Right / Lower Extremity',
+        anatomy: 'Patellar tendon, quadriceps insertion & medial/lateral menisci.',
+        adjustment: 'Reduces explosive split-step depth and replaces long deep net lunges with split recovery.'
+      },
+      'wrist': {
+        id: 'wrist',
+        name: 'Wrist & Forearm Extensors',
+        side: 'front',
+        sideLabel: 'Front View',
+        region: 'Right / Forearm',
+        anatomy: 'Extensor carpi radialis, wrist flexor retinaculum & triangular fibrocartilage.',
+        adjustment: 'Replaces high-torque defensive flick drives with smooth finger-power net holds.'
+      }
+    };
+
+    const GOALS_POOL = [
+      { label: 'Better technique', icon: 'custom/focus-technique' },
+      { label: 'Improve footwork', icon: 'footprints' },
+      { label: 'Increase fitness', icon: 'heart-pulse' },
+      { label: 'Match strategy', icon: 'custom/focus-tactics' },
+      { label: 'Consistency', icon: 'repeat' },
+      { label: 'Mental game', icon: 'brain' },
+      { label: 'Power and speed', icon: 'zap' },
+      { label: 'Have more fun', icon: 'sparkles' }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlPanel = document.getElementById('ctl-ep-panel');
+    const ctlIdCheck = document.getElementById('ctl-id-check');
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mobileTitle = document.getElementById('ep-mobile-title');
+    const mainCol = document.getElementById('ep-main-col');
+    const sideCol = document.getElementById('ep-side-col');
+    const toastEl = document.getElementById('preview-toast');
+    const photoModal = document.getElementById('photo-modal');
+    const photoModalBody = document.getElementById('photo-modal-body');
+    const pickerModal = document.getElementById('picker-modal');
+    const pickerModalTitle = document.getElementById('picker-modal-title');
+    const pickerModalBody = document.getElementById('picker-modal-body');
+
+    const state = {
+      avatarMode: 'mint',
+      firstName: 'Majid',
+      playerId: 'majid',
+      idStatus: 'ok', // checking | ok | error
+      idMessage: '@majid is available',
+      gender: 'Man',
+      ageGroup: '40\u201349',
+      dominantHand: 'Right-handed',
+      level: 'Advanced',
+      playStyle: 'A bit of everything',
+      frequency: '4+ times a week',
+      goals: ['Better technique', 'Improve footwork', 'Increase fitness'],
+      healthy: false,
+      bodySide: 'front',
+      selectedZones: ['lower-back'],
+      inspectedZone: 'lower-back',
+      otherConditionEnabled: true,
+      otherConditionText: 'Disk',
+      activeMobilePanel: 'overview',
+      activeDesktopSide: 'physical'
+    };
+
+    let idCheckTimer = null;
+
+    const initialSection = params.get('section');
+    if (['physical', 'preferences', 'goals'].includes(initialSection)) {
+      state.activeMobilePanel = initialSection;
+      state.activeDesktopSide = initialSection;
+      ctlPanel.value = initialSection;
+    }
+
+    function isMobileSurface() {
+      const vp = ctlViewport.value;
+      if (vp === 'mobile-390' || vp === 'mobile-320') return true;
+      if (vp === 'desktop-1280') return false;
+      return ctlRole.value === 'mobile' || window.innerWidth < 840;
+    }
+
+    function iconPath(name) {
+      if (name.startsWith('custom/')) {
+        return `./icons/${name}.svg?v=${ICON_VER}`;
+      }
+      return `./icons/lucide/${name}.svg?v=${ICON_VER}`;
+    }
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("${iconPath(el.dataset.lucide)}")`);
+      });
+    }
+
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function initialsOf() {
+      const fn = (state.firstName || 'M').trim();
+      return fn.slice(0, 2).toUpperCase() || 'MJ';
+    }
+
+    function avatarHtml(sizePx) {
+      const cls = state.avatarMode === 'sand' ? 'prf-avatar prf-avatar--sand'
+        : state.avatarMode === 'teal' ? 'prf-avatar prf-avatar--teal' : 'prf-avatar';
+      const style = `style="width:${sizePx}px;height:${sizePx}px;font-size:${Math.round(sizePx * 0.34)}px;"`;
+      if (state.avatarMode === 'photo') {
+        return `<span class="${cls}" ${style}><img src="./profile-assets/sample-avatar.png" alt="${state.firstName}"></span>`;
+      }
+      return `<span class="${cls}" ${style}>${initialsOf()}</span>`;
+    }
+
+    function evaluatePlayerId(raw) {
+      const clean = raw.trim().toLowerCase();
+      if (!clean) {
+        return { status: 'error', message: 'ID is required.' };
+      }
+      if (!/^[a-z0-9_]{3,20}$/.test(clean)) {
+        return { status: 'error', message: 'Use 3\u201320 lowercase letters, numbers, or _.' };
+      }
+      if (TAKEN_IDS.has(clean)) {
+        return { status: 'error', message: `@${clean} is already taken \u2014 choose another ID.` };
+      }
+      return { status: 'ok', message: `@${clean} is available` };
+    }
+
+    function updateIdStatusDom() {
+      const inp = document.getElementById('inp-player-id');
+      const statusEl = document.getElementById('ep-id-status');
+      const saveTop = document.getElementById('ep-save-top');
+      const saveOverview = document.getElementById('btn-save-overview');
+      const isBlocked = state.idStatus !== 'ok';
+
+      if (inp) {
+        inp.classList.toggle('is-error', state.idStatus === 'error');
+        inp.setAttribute('aria-invalid', String(state.idStatus === 'error'));
+      }
+      if (statusEl) {
+        const iconName = state.idStatus === 'checking'
+          ? 'loader-2'
+          : state.idStatus === 'ok'
+            ? 'circle-check'
+            : 'circle-alert';
+        statusEl.className = `ep-id-status ep-id-status--${state.idStatus}`;
+        statusEl.innerHTML = `
+          <span class="ui-icon" data-lucide="${iconName}" aria-hidden="true"></span>
+          <span>${state.idMessage}</span>
+        `;
+        statusEl.querySelectorAll('[data-lucide]').forEach((el) => {
+          el.style.setProperty('--icon', `url("${iconPath(el.dataset.lucide)}")`);
+        });
+      }
+      if (saveTop) saveTop.disabled = isBlocked;
+      if (saveOverview) saveOverview.disabled = isBlocked;
+    }
+
+    function countBodyAreas() {
+      if (state.healthy) return 0;
+      return state.selectedZones.length + (state.otherConditionEnabled && state.otherConditionText.trim() ? 1 : 0);
+    }
+
+    function renderOverviewCard() {
+      const areaCount = countBodyAreas();
+      const bodyLabel = state.healthy ? 'No injuries (Healthy)' : `${areaCount} area${areaCount === 1 ? '' : 's'}`;
+      const activeSub = isMobileSurface() ? state.activeMobilePanel : state.activeDesktopSide;
+      const idIcon = state.idStatus === 'checking' ? 'loader-2' : state.idStatus === 'ok' ? 'circle-check' : 'circle-alert';
+
+      return `
+        <section class="card ep-card" aria-label="Personal details">
+          <div class="ep-photo-row">
+            ${avatarHtml(64)}
+            <div>
+              <strong style="display:block;font-size:1.125rem;">${state.firstName || 'Player'}</strong>
+              <span style="display:block;font-size:0.8125rem;color:var(--text-muted);margin-bottom:8px;">majidramzi@live.com</span>
+              <button type="button" class="btn-pill-ghost" id="btn-change-photo" style="min-height:32px;padding:4px 12px;font-size:0.78125rem;">
+                <span class="ui-icon" data-lucide="camera" aria-hidden="true"></span>
+                <span>Change photo</span>
+              </button>
+            </div>
+          </div>
+
+          <h2 class="ep-section-label">PERSONAL INFORMATION</h2>
+          <div class="ep-form-list">
+            <div class="ep-field-row">
+              <label for="inp-first-name">First name</label>
+              <input class="ep-input" id="inp-first-name" type="text" value="${state.firstName}">
+            </div>
+
+            <div class="ep-field-block">
+              <div class="ep-field-block__top">
+                <label for="inp-player-id">ID</label>
+                <input class="ep-input ${state.idStatus === 'error' ? 'is-error' : ''}" id="inp-player-id" type="text" value="${state.playerId}" placeholder="your_id" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ep-id-status ep-id-hint">
+              </div>
+              <div class="ep-id-status ep-id-status--${state.idStatus}" id="ep-id-status" role="status" aria-live="polite">
+                <span class="ui-icon" data-lucide="${idIcon}" aria-hidden="true"></span>
+                <span>${state.idMessage}</span>
+              </div>
+              <span class="field-hint" id="ep-id-hint" style="margin:0;text-align:left;font-size:0.70rem;">Live check while typing (taken examples: alex, sam, mina)</span>
+            </div>
+
+            <button type="button" class="ep-picker-trigger" data-open-picker="gender">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Gender</span>
+                <span class="ep-picker-trigger__val">${state.gender}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="ep-picker-trigger" data-open-picker="ageGroup">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Age group</span>
+                <span class="ep-picker-trigger__val">${state.ageGroup}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="ep-picker-trigger" data-open-picker="dominantHand">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Dominant hand</span>
+                <span class="ep-picker-trigger__val">${state.dominantHand}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <h2 class="ep-section-label">TRAINING &amp; BODY PROFILE</h2>
+          <div class="ep-form-list">
+            <button type="button" class="ep-nav-row ${activeSub === 'preferences' ? 'is-active' : ''}" data-open-sub="preferences">
+              <span class="ep-icon-badge ep-icon-badge--teal">
+                <span class="ui-icon" data-lucide="sliders-horizontal" aria-hidden="true"></span>
+              </span>
+              <span>
+                <strong>Playing Preferences</strong>
+                <span class="ep-nav-sub">${state.level} &middot; ${state.frequency}</span>
+              </span>
+              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+            </button>
+
+            <button type="button" class="ep-nav-row ${activeSub === 'goals' ? 'is-active' : ''}" data-open-sub="goals">
+              <span class="ep-icon-badge ep-icon-badge--sand">
+                <span class="ui-icon" data-lucide="flag" aria-hidden="true"></span>
+              </span>
+              <span>
+                <strong>Goals</strong>
+                <span class="ep-nav-sub">${state.goals.length} selected</span>
+              </span>
+              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+            </button>
+
+            <button type="button" class="ep-nav-row ${activeSub === 'physical' ? 'is-active' : ''}" data-open-sub="physical">
+              <span class="ep-icon-badge">
+                <span class="ui-icon" data-lucide="heart-pulse" aria-hidden="true"></span>
+              </span>
+              <span>
+                <strong>Physical Conditions</strong>
+                <span class="ep-nav-sub">${bodyLabel}</span>
+              </span>
+              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+            </button>
+          </div>
+
+          <div class="inv-actions-row">
+            <a href="./profile.html" class="btn-pill-ghost" style="text-decoration:none;min-height:46px;">Back to profile</a>
+            <button type="button" class="btn-pill-mint" id="btn-save-overview" ${state.idStatus !== 'ok' ? 'disabled' : ''} style="min-height:46px;">Save</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPhysicalPanel() {
+      const genderTag = state.gender === 'Woman' ? 'Female' : state.gender === 'Man' ? 'Male' : 'Player';
+      const orientLabel = state.bodySide === 'front' ? 'Anterior' : 'Posterior';
+      const frontCount = state.selectedZones.filter((id) => BODY_ZONES[id]?.side === 'front').length;
+      const backCount = state.selectedZones.filter((id) => BODY_ZONES[id]?.side === 'back').length;
+      const inspected = BODY_ZONES[state.inspectedZone] || BODY_ZONES['lower-back'];
+      const isInspectedSelected = !state.healthy && state.selectedZones.includes(inspected.id);
+
+      const selectedChipsHtml = state.selectedZones.map((id) => {
+        const z = BODY_ZONES[id];
+        if (!z) return '';
+        return `
+          <button type="button" class="ep-area-chip" data-remove-zone="${z.id}">
+            <span>&bull; ${z.name}</span>
+            <span class="ui-icon" data-lucide="x" aria-hidden="true" style="--icon-size:13px;"></span>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <section class="card ep-card" aria-label="Physical conditions">
+          <button type="button" class="ep-healthy-toggle ${state.healthy ? 'is-active' : ''}" id="btn-toggle-healthy">
+            <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+            <span>No injuries (Healthy)</span>
+          </button>
+
+          <div class="ep-body-slot">
+            <div class="ep-body-slot__bar">
+              <div class="ep-view-toggle" role="group" aria-label="Body anatomy orientation">
+                <button type="button" class="ep-view-btn ${state.bodySide === 'front' ? 'is-active' : ''}" data-body-side="front">
+                  <span>Front</span>
+                  ${frontCount ? `<span class="ep-view-count">${frontCount}</span>` : ''}
+                </button>
+                <button type="button" class="ep-view-btn ${state.bodySide === 'back' ? 'is-active' : ''}" data-body-side="back">
+                  <span>Back</span>
+                  ${backCount ? `<span class="ep-view-count">${backCount}</span>` : ''}
+                </button>
+              </div>
+              <span class="chip chip--mint" style="min-height:28px;font-size:0.75rem;">${genderTag} &middot; ${orientLabel}</span>
+            </div>
+
+            <p class="ep-body-slot-note">Tap any joint or muscle group on the body to select &amp; inspect details</p>
+
+            <div class="ep-body-sides">
+              <span>R &middot; RIGHT</span>
+              <span>L &middot; LEFT</span>
+            </div>
+
+            <div class="ep-body-figure-wrap">
+              <img class="ep-body-figure ${state.healthy ? 'is-muted' : ''}" src="./profile-assets/body-anatomy-front.png" alt="Anatomy body map slot (${orientLabel} view)">
+            </div>
+            <p class="ep-body-slot-note">Anatomy image placeholder slot &mdash; host app/web injects interactive SVG body engine</p>
+
+            <div class="prf-filter-pills" style="justify-content:center;" aria-label="Preview sample zone inspector">
+              ${Object.values(BODY_ZONES).map((z) => {
+                const active = state.inspectedZone === z.id;
+                return `<button type="button" class="prf-filter-pill ${active ? 'is-active' : ''}" data-inspect-zone="${z.id}" style="min-height:30px;padding:4px 10px;font-size:0.75rem;">${z.name.split(' (')[0]}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          ${!state.healthy ? `
+            <div class="ep-zone-card">
+              <div class="ep-zone-card__head">
+                <h3 class="ep-zone-card__title">${inspected.name}</h3>
+                <button type="button" class="ep-area-chip" id="btn-toggle-inspected">
+                  <span class="ui-icon" data-lucide="${isInspectedSelected ? 'circle-check' : 'plus'}" aria-hidden="true" style="--icon-size:13px;"></span>
+                  <span>${isInspectedSelected ? 'Selected \u00b7 Remove' : 'Select area'}</span>
+                </button>
+              </div>
+              <div class="ep-zone-tags">
+                <span class="chip" style="min-height:24px;padding:2px 8px;font-size:0.72rem;">${inspected.sideLabel}</span>
+                <span class="chip" style="min-height:24px;padding:2px 8px;font-size:0.72rem;">${inspected.region}</span>
+              </div>
+              <p class="ep-zone-copy"><strong>Anatomy:</strong> ${inspected.anatomy}</p>
+              <p class="ep-zone-copy"><strong>Training adjustment:</strong> ${inspected.adjustment}</p>
+            </div>
+
+            ${state.selectedZones.length ? `
+              <div>
+                <span class="field-hint" style="display:block;margin-bottom:6px;">Selected areas (${state.selectedZones.length}) &mdash; tap to remove:</span>
+                <div class="ep-selected-chips">${selectedChipsHtml}</div>
+              </div>
+            ` : ''}
+
+            <label class="ep-other-check">
+              <input type="checkbox" id="chk-other-cond" ${state.otherConditionEnabled ? 'checked' : ''} style="accent-color:var(--mint);width:18px;height:18px;">
+              <span>Other condition</span>
+            </label>
+
+            ${state.otherConditionEnabled ? `
+              <div>
+                <label for="inp-other-cond" class="field-hint" style="display:block;margin-bottom:6px;font-weight:700;color:var(--off-white);">Describe other condition</label>
+                <input class="ep-other-input" id="inp-other-cond" type="text" value="${state.otherConditionText}" placeholder="e.g. Disk, tendonitis, ankle sprain">
+              </div>
+            ` : ''}
+          ` : `
+            <div class="inv-note-box">
+              Marked as healthy &mdash; Smashi will generate full-range badminton drills without injury restrictions.
+            </div>
+          `}
+
+          <button type="button" class="btn-pill-mint" id="btn-save-physical" style="width:100%;min-height:46px;justify-content:center;">Save physical conditions</button>
+        </section>
+      `;
+    }
+
+    function renderPreferencesPanel() {
+      return `
+        <section class="card ep-card" aria-label="Playing preferences">
+          <h2 class="ep-section-label">PLAYING PREFERENCES</h2>
+          <div class="ep-form-list">
+            <button type="button" class="ep-picker-trigger" data-open-picker="level">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Playing level</span>
+                <span class="ep-picker-trigger__val">${state.level}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="ep-picker-trigger" data-open-picker="playStyle">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Play style</span>
+                <span class="ep-picker-trigger__val">${state.playStyle}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="ep-picker-trigger" data-open-picker="frequency">
+              <span class="ep-picker-trigger__main">
+                <span class="ep-picker-trigger__label">Training frequency</span>
+                <span class="ep-picker-trigger__val">${state.frequency}</span>
+              </span>
+              <span class="ui-icon ep-picker-trigger__chev" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="inv-note-box">
+            Smashi calibrates weekly load targets and recovery drills based on your playing level, style, and weekly court sessions.
+          </div>
+          <button type="button" class="btn-pill-mint" id="btn-save-prefs" style="width:100%;min-height:46px;justify-content:center;">Save preferences</button>
+        </section>
+      `;
+    }
+
+    function renderGoalsPanel() {
+      return `
+        <section class="card ep-card" aria-label="Training goals">
+          <div class="prf-streak-head">
+            <h2 class="ep-section-label" style="margin:0;">TRAINING GOALS</h2>
+            <span class="chip chip--mint tabular">${state.goals.length} selected</span>
+          </div>
+          <p class="field-hint" style="margin:0;">Select the areas you want Smashi AI to prioritize in upcoming training plans.</p>
+          <div class="ep-goals-grid">
+            ${GOALS_POOL.map((g) => {
+              const sel = state.goals.includes(g.label);
+              return `
+                <button type="button" class="ep-goal-chip ${sel ? 'is-selected' : ''}" data-toggle-goal="${g.label}">
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span class="ui-icon" data-lucide="${g.icon}" aria-hidden="true" style="--icon-size:15px;color:${sel ? 'var(--mint)' : 'var(--text-secondary)'};"></span>
+                    <span>${g.label}</span>
+                  </span>
+                  <span class="ui-icon" data-lucide="${sel ? 'circle-check' : 'plus'}" aria-hidden="true" style="--icon-size:15px;color:${sel ? 'var(--mint)' : 'var(--text-muted)'};"></span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <button type="button" class="btn-pill-mint" id="btn-save-goals" style="width:100%;min-height:46px;justify-content:center;">Save goals</button>
+        </section>
+      `;
+    }
+
+    function renderLayout() {
+      const mobile = isMobileSurface();
+      if (mobile) {
+        const titleMap = {
+          overview: 'Edit Profile',
+          physical: 'Physical Conditions',
+          preferences: 'Playing Preferences',
+          goals: 'Goals'
+        };
+        mobileTitle.textContent = titleMap[state.activeMobilePanel] || 'Edit Profile';
+        if (state.activeMobilePanel === 'overview') {
+          mainCol.innerHTML = renderOverviewCard();
+          sideCol.innerHTML = '';
+          sideCol.hidden = true;
+        } else {
+          mainCol.innerHTML = '';
+          sideCol.hidden = false;
+          if (state.activeMobilePanel === 'physical') sideCol.innerHTML = renderPhysicalPanel();
+          else if (state.activeMobilePanel === 'preferences') sideCol.innerHTML = renderPreferencesPanel();
+          else sideCol.innerHTML = renderGoalsPanel();
+        }
+      } else {
+        mobileTitle.textContent = 'Edit Profile';
+        mainCol.innerHTML = renderOverviewCard();
+        sideCol.hidden = false;
+        const sideTabs = `
+          <div class="ep-side-tabs" role="tablist" aria-label="Body and training sections">
+            <button type="button" class="ep-side-tab ${state.activeDesktopSide === 'physical' ? 'is-active' : ''}" data-desktop-side="physical">Physical Conditions</button>
+            <button type="button" class="ep-side-tab ${state.activeDesktopSide === 'preferences' ? 'is-active' : ''}" data-desktop-side="preferences">Preferences</button>
+            <button type="button" class="ep-side-tab ${state.activeDesktopSide === 'goals' ? 'is-active' : ''}" data-desktop-side="goals">Goals</button>
+          </div>
+        `;
+        const bodyHtml = state.activeDesktopSide === 'physical'
+          ? renderPhysicalPanel()
+          : state.activeDesktopSide === 'preferences'
+            ? renderPreferencesPanel()
+            : renderGoalsPanel();
+        sideCol.innerHTML = `${sideTabs}${bodyHtml}`;
+      }
+    }
+
+    function openPhotoModal() {
+      const modes = [
+        { key: 'mint', label: 'Smashi Mint Initials', sub: 'Default clean avatar' },
+        { key: 'teal', label: 'Smashi Teal Initials', sub: 'Deep court contrast' },
+        { key: 'sand', label: 'Warm Sand Initials', sub: 'Warm accent avatar' },
+        { key: 'photo', label: 'Use sample photo', sub: 'Optional portrait photo preview' }
+      ];
+      photoModalBody.innerHTML = `
+        <div class="inv-friend-pick-list">
+          ${modes.map((m) => `
+            <button type="button" class="inv-friend-pick" data-pick-avatar="${m.key}">
+              <span class="ep-icon-badge ${m.key === 'sand' ? 'ep-icon-badge--sand' : ''}">
+                <span class="ui-icon" data-lucide="${m.key === 'photo' ? 'camera' : 'user'}" aria-hidden="true"></span>
+              </span>
+              <span>
+                <strong style="display:block;font-size:0.90625rem;">${m.label}</strong>
+                <span style="font-size:0.78125rem;color:var(--text-muted);">${m.sub}</span>
+              </span>
+              <span class="chip ${state.avatarMode === m.key ? 'chip--mint' : ''}">${state.avatarMode === m.key ? 'Active' : 'Use'}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+      applyIcons();
+      photoModalBody.querySelectorAll('[data-pick-avatar]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.avatarMode = btn.dataset.pickAvatar;
+          photoModal.close();
+          renderAll();
+          setToast('Avatar updated in preview.');
+        });
+      });
+      if (photoModal.showModal) photoModal.showModal();
+    }
+
+    function openSheetPicker(fieldKey) {
+      const cfg = PICKER_CONFIGS[fieldKey];
+      if (!cfg) return;
+      pickerModalTitle.textContent = cfg.title;
+      pickerModalBody.innerHTML = `
+        <div class="inv-friend-pick-list">
+          ${cfg.options.map((opt) => {
+            const active = state[fieldKey] === opt.label;
+            return `
+              <button type="button" class="inv-friend-pick" data-pick-val="${opt.label}" style="${active ? 'border-color:var(--mint);background:rgba(20,184,166,0.22);' : ''}">
+                <span class="ep-icon-badge">
+                  <span class="ui-icon" data-lucide="${opt.icon}" aria-hidden="true"></span>
+                </span>
+                <span>
+                  <strong style="display:block;font-size:0.9375rem;">${opt.label}</strong>
+                  ${opt.desc ? `<span style="display:block;font-size:0.75rem;color:var(--text-muted);">${opt.desc}</span>` : ''}
+                </span>
+                <span class="ui-icon" data-lucide="${active ? 'check' : 'chevron-right'}" aria-hidden="true" style="--icon-size:16px;color:${active ? 'var(--mint)' : 'var(--text-muted)'};"></span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      `;
+      applyIcons();
+      pickerModalBody.querySelectorAll('[data-pick-val]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state[fieldKey] = btn.dataset.pickVal;
+          pickerModal.close();
+          renderAll();
+          setToast(`Updated ${cfg.title.replace(/^Select\s+/i, '')} to "${state[fieldKey]}".`);
+        });
+      });
+      if (pickerModal.showModal) pickerModal.showModal();
+    }
+
+    function bindEvents() {
+      const fnEl = document.getElementById('inp-first-name');
+      if (fnEl) {
+        fnEl.addEventListener('input', (e) => {
+          state.firstName = e.target.value;
+        });
+      }
+
+      const idEl = document.getElementById('inp-player-id');
+      if (idEl) {
+        idEl.addEventListener('input', (e) => {
+          state.playerId = e.target.value.toLowerCase();
+          if (e.target.value !== state.playerId) e.target.value = state.playerId;
+          clearTimeout(idCheckTimer);
+          state.idStatus = 'checking';
+          state.idMessage = 'Checking ID availability...';
+          updateIdStatusDom();
+          idCheckTimer = setTimeout(() => {
+            const res = evaluatePlayerId(state.playerId);
+            state.idStatus = res.status;
+            state.idMessage = res.message;
+            updateIdStatusDom();
+          }, 180);
+        });
+      }
+
+      const btnPhoto = document.getElementById('btn-change-photo');
+      if (btnPhoto) btnPhoto.addEventListener('click', openPhotoModal);
+
+      document.querySelectorAll('[data-open-picker]').forEach((btn) => {
+        btn.addEventListener('click', () => openSheetPicker(btn.dataset.openPicker));
+      });
+
+      document.querySelectorAll('[data-open-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const sub = btn.dataset.openSub;
+          state.activeMobilePanel = sub;
+          state.activeDesktopSide = sub;
+          ctlPanel.value = sub;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-desktop-side]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeDesktopSide = btn.dataset.desktopSide;
+          state.activeMobilePanel = btn.dataset.desktopSide;
+          ctlPanel.value = btn.dataset.desktopSide;
+          renderAll();
+        });
+      });
+
+      const btnHealthy = document.getElementById('btn-toggle-healthy');
+      if (btnHealthy) {
+        btnHealthy.addEventListener('click', () => {
+          state.healthy = !state.healthy;
+          renderAll();
+          setToast(state.healthy ? 'Marked as healthy (no injuries).' : 'Physical condition tracking enabled.');
+        });
+      }
+
+      document.querySelectorAll('[data-body-side]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.bodySide = btn.dataset.bodySide;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('[data-inspect-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.inspectZone;
+          state.inspectedZone = id;
+          if (BODY_ZONES[id]) state.bodySide = BODY_ZONES[id].side;
+          renderAll();
+        });
+      });
+
+      const btnToggleInsp = document.getElementById('btn-toggle-inspected');
+      if (btnToggleInsp) {
+        btnToggleInsp.addEventListener('click', () => {
+          const id = state.inspectedZone;
+          const idx = state.selectedZones.indexOf(id);
+          if (idx >= 0) state.selectedZones.splice(idx, 1);
+          else state.selectedZones.push(id);
+          renderAll();
+        });
+      }
+
+      document.querySelectorAll('[data-remove-zone]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedZones = state.selectedZones.filter((z) => z !== btn.dataset.removeZone);
+          renderAll();
+        });
+      });
+
+      const chkOther = document.getElementById('chk-other-cond');
+      if (chkOther) {
+        chkOther.addEventListener('change', (e) => {
+          state.otherConditionEnabled = e.target.checked;
+          renderAll();
+        });
+      }
+
+      const inpOther = document.getElementById('inp-other-cond');
+      if (inpOther) {
+        inpOther.addEventListener('input', (e) => {
+          state.otherConditionText = e.target.value;
+        });
+      }
+
+      document.querySelectorAll('[data-toggle-goal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const g = btn.dataset.toggleGoal;
+          const idx = state.goals.indexOf(g);
+          if (idx >= 0) state.goals.splice(idx, 1);
+          else state.goals.push(g);
+          renderAll();
+        });
+      });
+
+      ['ep-save-top', 'btn-save-overview'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) {
+          b.addEventListener('click', () => {
+            if (state.idStatus !== 'ok') {
+              setToast('Choose an available ID before saving.');
+              return;
+            }
+            setToast(`Profile saved (@${state.playerId}) in design preview.`);
+          });
+        }
+      });
+
+      ['btn-save-physical', 'btn-save-prefs', 'btn-save-goals'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) {
+          b.addEventListener('click', () => {
+            if (isMobileSurface() && state.activeMobilePanel !== 'overview') {
+              state.activeMobilePanel = 'overview';
+              ctlPanel.value = 'overview';
+              renderAll();
+            }
+            setToast('Changes saved in design preview.');
+          });
+        }
+      });
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+      const compactDialog = isMobileSurface();
+      photoModal.classList.toggle('smashi-dialog--mobile', compactDialog);
+      pickerModal.classList.toggle('smashi-dialog--mobile', compactDialog);
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderLayout();
+      applyIcons();
+      bindEvents();
+      updateIdStatusDom();
+      syncPreviewHarness();
+    }
+
+    document.getElementById('ep-back-mobile').addEventListener('click', () => {
+      if (isMobileSurface() && state.activeMobilePanel !== 'overview') {
+        state.activeMobilePanel = 'overview';
+        ctlPanel.value = 'overview';
+        renderAll();
+      } else {
+        location.href = './profile.html';
+      }
+    });
+
+    document.getElementById('close-photo-modal').addEventListener('click', () => photoModal.close());
+    photoModal.addEventListener('click', (e) => { if (e.target === photoModal) photoModal.close(); });
+    document.getElementById('close-picker-modal').addEventListener('click', () => pickerModal.close());
+    pickerModal.addEventListener('click', (e) => { if (e.target === pickerModal) pickerModal.close(); });
+
+    ctlViewport.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated \u2014 synthetic fixtures only.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      renderAll();
+      setToast('Preview updated \u2014 switched Surface / Role.');
+    });
+    ctlPanel.addEventListener('change', () => {
+      state.activeMobilePanel = ctlPanel.value;
+      if (ctlPanel.value !== 'overview') state.activeDesktopSide = ctlPanel.value;
+      renderAll();
+    });
+    ctlIdCheck.addEventListener('change', () => {
+      state.playerId = ctlIdCheck.value;
+      const res = evaluatePlayerId(state.playerId);
+      state.idStatus = res.status;
+      state.idMessage = res.message;
+      renderAll();
+      setToast(res.status === 'error' ? 'Duplicate ID state active — Save disabled.' : 'Available ID state active.');
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncRoleViewport(true);
+    renderAll();
+  </script>
+</body>
+</html>

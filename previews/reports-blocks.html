@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Reports &amp; blocks &mdash; design preview</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="stylesheet" href="./app-shell.css?v=46">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./settings.html?section=privacy">&larr; Settings</a>
+        <a class="preview-nav-link" href="./profile.html?user=sam">Friend Profile</a>
+        <a class="preview-nav-link" href="./support.html">Support</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-rb-state">Blocked list</label>
+          <select id="ctl-rb-state">
+            <option value="populated" selected>With blocked players</option>
+            <option value="empty">Empty state</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="./profile.html" class="desktop-nav__link is-active">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <a href="./settings.html?section=privacy" class="link-action">Settings</a>
+          </div>
+        </header>
+
+        <!-- Mobile Topbar -->
+        <header class="vt-topbar" aria-label="Reports and blocks header">
+          <a href="./settings.html?section=privacy" class="icon-btn icon-btn--back" aria-label="Back to Settings">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </a>
+          <h1 class="vt-page-title">Reports &amp; blocks</h1>
+          <a href="./profile.html" class="icon-btn" aria-label="Profile">
+            <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+          </a>
+        </header>
+
+        <!-- Desktop Header -->
+        <div class="vt-web-header">
+          <div class="vt-web-header__left">
+            <a href="./settings.html?section=privacy" class="btn-pill-ghost btn-pill-ghost--back" style="text-decoration:none;">
+              <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+              <span>Settings</span>
+            </a>
+            <div>
+              <h1 class="vt-web-header__title">Reports &amp; blocks</h1>
+              <p class="vt-web-header__sub">Route: /profile/reports-blocks &middot; Manage players you have blocked.</p>
+            </div>
+          </div>
+          <button type="button" class="btn-pill-ghost" id="btn-reload-top">
+            <span class="ui-icon" data-lucide="refresh-cw" aria-hidden="true"></span>
+            <span>Reload blocked players</span>
+          </button>
+        </div>
+
+        <div class="slg-shell" style="padding:14px 0 24px;max-width:760px;">
+          <div class="slg-banner-notice" role="note">
+            <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+            <div style="display:grid;gap:4px;">
+              <strong>Unblocking does not restore a friendship or pending requests.</strong>
+              <span style="color:var(--text-secondary);">You can send a new friend request afterwards. Report a player from their profile &mdash; report history and private moderation notes are not shown here.</span>
+            </div>
+          </div>
+
+          <section class="slg-card" aria-labelledby="rb-list-heading">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">
+              <div>
+                <h2 class="slg-card__title" id="rb-list-heading">Blocked players (<span id="rb-count">1</span>)</h2>
+                <p class="slg-meta">Blocked players cannot view your active status or send invites.</p>
+              </div>
+              <button type="button" class="btn-pill-ghost" id="btn-reload-inline" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                <span class="ui-icon" data-lucide="refresh-cw" style="--icon-size:15px;" aria-hidden="true"></span>
+                <span>Reload blocked players</span>
+              </button>
+            </div>
+
+            <div id="rb-list-wrap"></div>
+          </section>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Interactive Reports &amp; blocks preview — tap Unblock or Reload blocked players.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ICON_VER = '41';
+      const INITIAL_BLOCKED = [
+        { id: 'majiddd', name: 'Majiddd', initials: 'MJ', tone: 'sand', note: 'You blocked this player' },
+        { id: 'tariq', name: 'Tariq', initials: 'TQ', tone: 'teal', note: 'You blocked this player' }
+      ];
+
+      let blocked = INITIAL_BLOCKED.map((b) => ({ ...b }));
+
+      const stage = document.getElementById('stage');
+      const appViewport = stage.querySelector('.app-viewport');
+      const desktopAdminLink = document.getElementById('desktop-admin-link');
+      const ctlViewport = document.getElementById('ctl-viewport');
+      const ctlRole = document.getElementById('ctl-role');
+      const ctlState = document.getElementById('ctl-rb-state');
+      const countEl = document.getElementById('rb-count');
+      const listWrap = document.getElementById('rb-list-wrap');
+      const toastEl = document.getElementById('preview-toast');
+
+      function applyIcons() {
+        document.querySelectorAll('[data-lucide]').forEach((el) => {
+          el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+        });
+      }
+
+      function setToast(msg) {
+        toastEl.textContent = msg;
+      }
+
+      function renderList() {
+        countEl.textContent = String(blocked.length);
+        if (!blocked.length) {
+          listWrap.innerHTML = `
+            <div class="ntf-empty-card">
+              <span class="ntf-empty-icon" aria-hidden="true">
+                <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+              </span>
+              <h3 class="ntf-empty-title">No blocked players</h3>
+              <p class="ntf-empty-copy">Players you block from their profile appear here. You can unblock them anytime.</p>
+              <a href="./profile.html" class="btn-pill-ghost" style="min-height:40px;text-decoration:none;margin-top:4px;">Back to Profile</a>
+            </div>
+          `;
+        } else {
+          listWrap.innerHTML = `
+            <div class="rb-list">
+              ${blocked.map((p) => {
+                const avCls = p.tone === 'sand' ? 'avatar avatar--sand' : p.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+                return `
+                  <div class="rb-row">
+                    <div class="rb-row__who">
+                      <span class="${avCls}">${p.initials}</span>
+                      <div style="display:grid;gap:2px;">
+                        <strong style="font-size:0.9375rem;color:var(--off-white);">${p.name}</strong>
+                        <span style="font-size:0.78125rem;color:var(--text-muted);">${p.note}</span>
+                      </div>
+                    </div>
+                    <button type="button" class="btn-pill-ghost" data-unblock="${p.id}" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                      <span>Unblock</span>
+                    </button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+        applyIcons();
+        listWrap.querySelectorAll('[data-unblock]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = blocked.find((b) => b.id === btn.dataset.unblock);
+            blocked = blocked.filter((b) => b.id !== btn.dataset.unblock);
+            if (!blocked.length) ctlState.value = 'empty';
+            renderList();
+            if (target) setToast(`Unblocked ${target.name}. Unblocking does not restore previous friendships.`);
+          });
+        });
+      }
+
+      function reloadBlocked() {
+        blocked = INITIAL_BLOCKED.map((b) => ({ ...b }));
+        ctlState.value = 'populated';
+        renderList();
+        setToast('Reloaded blocked players list (preview).');
+      }
+
+      document.getElementById('btn-reload-top').addEventListener('click', reloadBlocked);
+      document.getElementById('btn-reload-inline').addEventListener('click', reloadBlocked);
+
+      ctlState.addEventListener('change', () => {
+        if (ctlState.value === 'empty') {
+          blocked = [];
+        } else {
+          blocked = INITIAL_BLOCKED.map((b) => ({ ...b }));
+        }
+        renderList();
+      });
+
+      function syncRoleViewport(force) {
+        const isMobileRole = ctlRole.value === 'mobile';
+        const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+        if (autoOpt) autoOpt.disabled = isMobileRole;
+        if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+          ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+        }
+      }
+
+      function syncPreviewHarness() {
+        syncRoleViewport(false);
+        const vp = ctlViewport.value;
+        stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+        if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+        else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+        else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+        desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+
+        if (vp === 'desktop-1280') {
+          const avail = Math.max(280, stage.clientWidth - 32);
+          const scale = Math.min(1, avail / 1280);
+          appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+          appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+        } else {
+          appViewport.style.removeProperty('--desktop-scale');
+          appViewport.style.marginBottom = '';
+        }
+      }
+
+      ctlViewport.addEventListener('change', syncPreviewHarness);
+      ctlRole.addEventListener('change', () => {
+        syncRoleViewport(true);
+        syncPreviewHarness();
+      });
+      window.addEventListener('resize', syncPreviewHarness);
+
+      syncRoleViewport(true);
+      renderList();
+      syncPreviewHarness();
+    })();
+  </script>
+</body>
+</html>

@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Design a Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=20">
+  <link rel="stylesheet" href="./app-shell.css?v=37">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -40,6 +40,8 @@
             <option value="7">7 &middot; Intensity</option>
             <option value="8">8 &middot; Review</option>
             <option value="9">9 &middot; Building...</option>
+            <option value="10">10 &middot; Your training is ready</option>
+            <option value="11">11 &middot; Review drills</option>
           </select>
         </div>
         <div class="preview-group">
@@ -96,7 +98,7 @@
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Calendar</span>
             </a>
-            <a href="#profile" class="desktop-nav__link" data-action="Profile tab (upcoming in sequence)">
+            <a href="./profile.html" class="desktop-nav__link">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
               <span>Profile</span>
             </a>
@@ -128,7 +130,15 @@
           </a>
         </div>
 
-        <div class="wiz-layout">
+        <header class="wiz-post-header" id="wiz-post-header" hidden>
+          <button type="button" class="icon-btn icon-btn--back" id="btn-post-back" aria-label="Back">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <h1 class="wiz-post-header__title" id="post-header-title">Your training is ready</h1>
+          <span aria-hidden="true"></span>
+        </header>
+
+        <div class="wiz-layout" id="wiz-layout">
           <main class="wiz-main" id="wiz-main">
             <section class="wiz-prompt-row" id="wiz-prompt-row" aria-live="polite">
               <span class="wiz-shuttle-medallion" aria-hidden="true">
@@ -166,6 +176,28 @@
       </div>
     </div>
   </div>
+
+  <dialog class="smashi-dialog" id="wiz-drill-dialog" aria-labelledby="wiz-drill-dialog-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="wiz-drill-dialog-title">Add drill</h2>
+      <button type="button" class="icon-btn" id="wiz-drill-dialog-close" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="smashi-dialog__sub" id="wiz-drill-dialog-sub">Pick a drill from the Smashi library.</p>
+    <div class="wiz-picker-list" id="wiz-drill-picker-list"></div>
+  </dialog>
+
+  <dialog class="smashi-dialog smashi-dialog--wide" id="wiz-expand-dialog" aria-labelledby="wiz-expand-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="wiz-expand-title">Drill visual</h2>
+      <button type="button" class="icon-btn" id="wiz-expand-close" aria-label="Close expanded view">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="smashi-dialog__sub" id="wiz-expand-sub"></p>
+    <div id="wiz-expand-body"></div>
+  </dialog>
 
   <script>
     const MONTH_NAMES = [
@@ -248,7 +280,9 @@
       6: ['What would you like to focus on?', 'Select Technique strokes, Tactics court zones, or Match preparation.'],
       7: ['How intense should this session be?', 'Smashi adapts pace and work-to-rest ratios to your recent load.'],
       8: ['Check this setup, then generate your plan', 'Tap Edit on any row to adjust before building your session.'],
-      9: ['Building your training...', 'Shaping warm-up, work, and cool-down for you...']
+      9: ['Building your training...', 'Shaping warm-up, work, and cool-down for you...'],
+      10: ['Your training is ready', 'Review AI rationale, session duration, and stage breakdown.'],
+      11: ['Review drills', 'Inspect videos, adjust minutes, swap, add, or remove drills before saving.']
     };
 
     const STEP_TITLES = [
@@ -256,11 +290,267 @@
       'Shuttle', 'Focus', 'Intensity', 'Review'
     ];
 
-    const urlDate = new URLSearchParams(location.search).get('date');
+    const DRILL_LIBRARY = [
+      {
+        id: 'clear-net',
+        title: 'Clear net',
+        bannerTitle: 'CLEAR NET',
+        defaultMin: 10,
+        icon: 'chart-column',
+        lines: [
+          'Player 1 feeds a high shuttle.',
+          'Player 2 performs a straight clear.',
+          'Player 2 moves forward to play a cross-court net shot.',
+          'Player 3 transfers the shuttle to Player 2 for the final net kill.',
+          'Player 2 recovers and repeats.',
+          'The same sequence is performed on both court sides.'
+        ],
+        steps: [
+          'Player 1 positions in rear half-court to feed high straight shuttle.',
+          'Player 2 clears deep from back court with clean hip rotation.',
+          'Player 2 pushes forward into front net corner for tight cross-court spin.',
+          'Player 3 intercepts and feeds straight return for Player 2 net kill.',
+          'Reset base footwork and repeat cleanly across both flanks.'
+        ]
+      },
+      {
+        id: 'net-rotation',
+        title: 'Three-Player Net Rotation',
+        bannerTitle: 'THREE-PLAYER NET ROTATION',
+        defaultMin: 15,
+        icon: 'heart-pulse',
+        lines: [
+          'Improve coordination between front-court and rear-court players.',
+          'Player A plays a cross drop; front player answers with a straight net shot; Player A then plays a cross net shot and the front player lifts high to continue the sequence.'
+        ],
+        steps: [
+          'Player A executes crisp cross-court drop from rear corner.',
+          'Front player glides in and responds with tight straight net shot.',
+          'Player A arrives early at the net and plays cross-court net reply.',
+          'Front player lifts deep to rear corner to keep 3-player rotation flowing.'
+        ]
+      },
+      {
+        id: 'drop-lift-clear',
+        title: 'Drop Lift Clear',
+        bannerTitle: 'DROP LIFT CLEAR',
+        defaultMin: 20,
+        icon: 'heart-pulse',
+        lines: [
+          'Rear player 1 feeds a high shuttle.',
+          'Working player 2 plays a low drop shot.',
+          'Front player 3 returns with a net clear.',
+          'Working player 2 lifts.',
+          'Rear player 1 plays a clear.',
+          'Rally continues.'
+        ],
+        steps: [
+          'Rear player 1 initiates rally with a deep high feed.',
+          'Working player 2 disguises steep drop shot tight over the tape.',
+          'Front player 3 replies softly from the net crease.',
+          'Working player 2 lunges forward to lift deep and reset rear base.'
+        ]
+      },
+      {
+        id: 'cross-net-attack',
+        title: 'Cross-Net Drop Attack',
+        bannerTitle: 'CROSS-NET DROP ATTACK',
+        defaultMin: 15,
+        icon: 'chart-column',
+        lines: [
+          'Feeder plays deep corner lift to back court.',
+          'Active player executes deceptive cross drop from high contact point.',
+          'Follow-in cleanly to cover straight net return with rapid net kill.'
+        ],
+        steps: [
+          'Split-step cleanly before rear-corner jump recovery.',
+          'Disguise cross drop with late wrist pronation.',
+          'Explode forward toward the net tape to finish weak replies.'
+        ]
+      },
+      {
+        id: 'fast-drive-block',
+        title: 'Fast Drive & Block',
+        bannerTitle: 'FAST DRIVE & BLOCK',
+        defaultMin: 15,
+        icon: 'heart-pulse',
+        lines: [
+          'Players exchange flat mid-court drives at 80% pace.',
+          'Active player absorbs pace with soft front-court block.',
+          'Immediate forward split-step to press loose net return.'
+        ],
+        steps: [
+          'Hold compact racket head in front of chest for rapid drive exchanges.',
+          'Loosen grip slightly on the contact frame to drop a soft block.',
+          'Close the net immediately after blocking.'
+        ]
+      },
+      {
+        id: 'serve-third-ball',
+        title: 'Serve & Third-Ball Attack',
+        bannerTitle: 'SERVE & THIRD-BALL ATTACK',
+        defaultMin: 15,
+        icon: 'chart-column',
+        lines: [
+          'Server varies tight low backhand serve and subtle flick.',
+          'Partner anticipates short return for aggressive third-ball push.',
+          'Rotate serving side every 6 rallies.'
+        ],
+        steps: [
+          'Set balanced front-foot stance with calm backhand serve contact.',
+          'Keep racket raised to intercept flat third-ball replies.',
+          'Follow downward push straight to the mid-court.'
+        ]
+      },
+      {
+        id: 'backhand-recovery',
+        title: 'Backhand Clear Recovery',
+        bannerTitle: 'BACKHAND CLEAR RECOVERY',
+        defaultMin: 15,
+        icon: 'heart-pulse',
+        lines: [
+          'High feed targets deep backhand rear corner.',
+          'Execute straight or cross backhand clear using thumb grip rotation.',
+          'Recover cleanly to central base before next feed.'
+        ],
+        steps: [
+          'Pivot lead hip early while shifting to thumb bevel.',
+          'Snap forearm cleanly through shuttle without dropping elbow.',
+          'Chasse back to base before the feeder strikes.'
+        ]
+      },
+      {
+        id: 'six-corner-shadow',
+        title: '6-Corner Shadow Footwork',
+        bannerTitle: '6-CORNER SHADOW FOOTWORK',
+        defaultMin: 10,
+        icon: 'heart-pulse',
+        lines: [
+          'Split-step from base into randomized 6-corner shadow targets.',
+          'Keep low center of gravity with clean racket lunge finish.',
+          'Work 20s at match tempo followed by 20s active recovery.'
+        ],
+        steps: [
+          'Start with soft rhythmic split-step over the center T.',
+          'Extend lunge heel-first in front corners with upright torso.',
+          'Recover smoothly back through center after every corner shadow.'
+        ]
+      }
+    ];
+
+    const searchParams = new URLSearchParams(location.search);
+    const urlDate = searchParams.get('date');
+    const urlStep = Number(searchParams.get('step'));
     const validUrlDate = urlDate && /^\d{4}-\d{2}-\d{2}$/.test(urlDate) ? urlDate : '2026-11-20';
 
+    const COURT_DEMO_STEPS = [
+      { n: 1, who: 'P1', zone: 'A8', zoneName: 'Mid center', p1: [30, 50], p2: [76, 30], text: 'Feeder (P1) enters at A8 (Mid center).' },
+      { n: 2, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], text: 'Receiver (P2) enters at B5 (Back right).' },
+      { n: 3, who: 'P1', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], shuttle: [[30, 50], [86, 72]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B5 (Back right).' },
+      { n: 4, who: 'P2', zone: 'A2', zoneName: 'Front left', p1: [26, 46], p2: [86, 72], shuttle: [[86, 72], [41, 27]], text: 'Receiver (P2) at B5 (Back right) plays shot to A2 (Front left).' },
+      { n: 5, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [26, 46], p2: [69, 50], text: 'Receiver (P2) moves from B5 (Back right) to B8 (Mid center).' },
+      { n: 6, who: 'P1', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 28]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B6 (Back left).' },
+      { n: 7, who: 'P2', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [86, 28], text: 'Receiver (P2) moves from B8 (Mid center) to B6 (Back left).' },
+      { n: 8, who: 'P2', zone: 'A1', zoneName: 'Front right', p1: [28, 54], p2: [86, 28], shuttle: [[86, 28], [41, 73]], text: 'Receiver (P2) at B6 (Back left) plays shot to A1 (Front right).' },
+      { n: 9, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [28, 54], p2: [69, 50], text: 'Receiver (P2) moves from B6 (Back left) to B8 (Mid center).' },
+      { n: 10, who: 'P1', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 72]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B5 (Back right).' },
+      { n: 11, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [86, 72], text: 'Receiver (P2) moves from B8 (Mid center) to B5 (Back right).' },
+      { n: 12, who: 'P2', zone: 'A1', zoneName: 'Front right', p1: [28, 54], p2: [86, 72], shuttle: [[86, 72], [41, 73]], text: 'Receiver (P2) at B5 (Back right) plays shot to A1 (Front right).' },
+      { n: 13, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [28, 54], p2: [69, 50], text: 'Receiver (P2) moves from B5 (Back right) to B8 (Mid center).' },
+      { n: 14, who: 'P1', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [69, 50], shuttle: [[30, 50], [86, 28]], text: 'Feeder (P1) at A8 (Mid center) plays shot to B6 (Back left).' },
+      { n: 15, who: 'P2', zone: 'B6', zoneName: 'Back left', p1: [30, 50], p2: [86, 28], text: 'Receiver (P2) moves from B8 (Mid center) to B6 (Back left).' },
+      { n: 16, who: 'P2', zone: 'A2', zoneName: 'Front left', p1: [26, 46], p2: [86, 28], shuttle: [[86, 28], [41, 27]], text: 'Receiver (P2) at B6 (Back left) plays shot to A2 (Front left).' },
+      { n: 17, who: 'P2', zone: 'B8', zoneName: 'Mid center', p1: [26, 46], p2: [69, 50], text: 'Receiver (P2) moves from B6 (Back left) to B8 (Mid center).' },
+      { n: 18, who: 'P2', zone: 'B5', zoneName: 'Back right', p1: [30, 50], p2: [84, 70], text: 'Receiver (P2) moves from B8 (Mid center) to B5 (Back right).' },
+      { n: 19, who: 'Loop', zone: 'A8', zoneName: 'Repeat cycle', p1: [30, 50], p2: [86, 72], text: 'Loop: after the last step, repeat the sequence from step 1.' }
+    ];
+
+    function courtSvgMarkup(step, compact) {
+      const s = step || COURT_DEMO_STEPS[0];
+      const [p1x, p1y] = s.p1;
+      const [p2x, p2y] = s.p2;
+      const lineMarkup = s.shuttle
+        ? `<line x1="${s.shuttle[0][0] * 3.2}" y1="${s.shuttle[0][1] * 1.8}" x2="${s.shuttle[1][0] * 3.2}" y2="${s.shuttle[1][1] * 1.8}" stroke="#F3EAD7" stroke-width="2" stroke-dasharray="5 4" opacity="0.9" />
+           <circle cx="${s.shuttle[1][0] * 3.2}" cy="${s.shuttle[1][1] * 1.8}" r="4.2" fill="#F3EAD7" />`
+        : '';
+      return `
+        <svg class="vt-slot-bg-svg" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <rect x="20" y="16" width="280" height="148" rx="4" fill="rgba(6, 107, 110, 0.34)" stroke="rgba(247, 250, 249, 0.56)" stroke-width="1.6" />
+          <line x1="20" y1="30" x2="300" y2="30" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="20" y1="150" x2="300" y2="150" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="40" y1="16" x2="40" y2="164" stroke="rgba(247, 250, 249, 0.32)" stroke-width="1" />
+          <line x1="280" y1="16" x2="280" y2="164" stroke="rgba(247, 250, 249, 0.32)" stroke-width="1" />
+          <line x1="120" y1="16" x2="120" y2="164" stroke="rgba(247, 250, 249, 0.42)" stroke-width="1.1" />
+          <line x1="200" y1="16" x2="200" y2="164" stroke="rgba(247, 250, 249, 0.42)" stroke-width="1.1" />
+          <line x1="20" y1="90" x2="120" y2="90" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="200" y1="90" x2="300" y2="90" stroke="rgba(247, 250, 249, 0.34)" stroke-width="1" />
+          <line x1="160" y1="12" x2="160" y2="168" stroke="#8FE9D1" stroke-width="2" stroke-dasharray="4 3" />
+          ${compact ? '' : lineMarkup}
+        </svg>
+        ${compact ? '' : `
+          <span class="vt-court-marker vt-court-marker--p1" style="left:${p1x}%;top:${p1y}%;">P1</span>
+          <span class="vt-court-marker vt-court-marker--p2" style="left:${p2x}%;top:${p2y}%;">P2</span>
+        `}
+      `;
+    }
+
+    function makeDrillInstance(template, minOverride) {
+      return {
+        uid: `${template.id}-${Math.random().toString(36).slice(2, 7)}`,
+        id: template.id,
+        title: template.title,
+        bannerTitle: template.bannerTitle,
+        min: minOverride ?? template.defaultMin,
+        icon: template.icon,
+        lines: [...template.lines],
+        steps: [...template.steps],
+        open: false,
+        tab: 'demo',
+        demoPlaying: false,
+        demoProgress: 24,
+        courtPlaying: false,
+        courtStep: 0,
+        courtTotal: COURT_DEMO_STEPS.length,
+        courtMuted: false,
+        courtLoop: true,
+        scriptExpanded: false
+      };
+    }
+
+    function createPresetPlan() {
+      return {
+        whyOpen: false,
+        phaseOpen: { warmup: true, drills: true, freematch: true, cooldown: true },
+        playersCount: 3,
+        shuttleLabel: 'Single & Multi Shuttle',
+        intensityKey: 'hard',
+        intensityLabel: 'Hard Intensity',
+        focusHeader: 'TECHNIQUE',
+        coachSummary: "Today's plan focuses heavily on drop technique, clears, and rear-to-front court transitions. Since we prioritized high-quality drops and clears for your 3-player setup, smashes will be saved for your next dedicated session.",
+        whyReasons: [
+          'Balances cooperative clear-to-net linking with 3-player active transition rotation.',
+          'Pairs Single & Multi Shuttle feeding so technical touch stays crisp even at Hard intensity.',
+          'Schedules 25 min of Free match after drills so new patterns lock under point pressure.'
+        ],
+        warmupMin: 10,
+        warmupTitle: 'Warm-up \u00b7 movement & activation',
+        warmupDesc: 'Light footwork, dynamic mobility, and a few easy hits so your body is ready.',
+        drills: [
+          makeDrillInstance(DRILL_LIBRARY[0], 10),
+          makeDrillInstance(DRILL_LIBRARY[1], 15),
+          makeDrillInstance(DRILL_LIBRARY[2], 20)
+        ],
+        freematchMin: 25,
+        freematchTitle: 'Free match \u00b7 open play & review',
+        freematchDesc: "Play a free match, practice game situations, or revisit today's drills at your own pace.",
+        cooldownMin: 10,
+        cooldownTitle: 'Cool-down \u00b7 stretch & recover',
+        cooldownDesc: 'Easy movement and short stretches so you finish fresh for the next session.'
+      };
+    }
+
     const state = {
-      step: 1,
+      step: urlStep >= 1 && urlStep <= 11 ? urlStep : 1,
       viewYear: Number(validUrlDate.slice(0, 4)),
       viewMonth: Number(validUrlDate.slice(5, 7)) - 1,
       dayIso: validUrlDate,
@@ -279,7 +569,9 @@
       techniques: ['smash', 'drop'],
       tacticsZone: 'front',
       intensity: 'light',
-      buildProgress: 74
+      buildProgress: 74,
+      wizardCustomized: false,
+      plan: createPresetPlan()
     };
 
     const stage = document.getElementById('stage');
@@ -291,7 +583,11 @@
     const desktopAdminLink = document.getElementById('desktop-admin-link');
     const surfaceBanner = document.getElementById('surface-banner');
 
+    const wizLayout = document.getElementById('wiz-layout');
     const wizTopbar = document.getElementById('wiz-topbar');
+    const wizPostHeader = document.getElementById('wiz-post-header');
+    const postHeaderTitle = document.getElementById('post-header-title');
+    const btnPostBack = document.getElementById('btn-post-back');
     const stepKicker = document.getElementById('step-kicker');
     const wizProgressBar = document.getElementById('wiz-progress-bar');
     const wizProgressFill = document.getElementById('wiz-progress-fill');
@@ -307,14 +603,128 @@
     const sidebarSteps = document.getElementById('sidebar-steps');
     const toast = document.getElementById('preview-toast');
 
+    const drillDialog = document.getElementById('wiz-drill-dialog');
+    const drillDialogTitle = document.getElementById('wiz-drill-dialog-title');
+    const drillDialogSub = document.getElementById('wiz-drill-dialog-sub');
+    const drillPickerList = document.getElementById('wiz-drill-picker-list');
+    const expandDialog = document.getElementById('wiz-expand-dialog');
+    const expandTitle = document.getElementById('wiz-expand-title');
+    const expandSub = document.getElementById('wiz-expand-sub');
+    const expandBody = document.getElementById('wiz-expand-body');
+
     let buildTimer = null;
+    let activeMediaTimer = null;
+
+    function isMobileDialogSurface() {
+      return ctlRole.value === 'mobile'
+        || ctlViewport.value === 'mobile-390'
+        || ctlViewport.value === 'mobile-320'
+        || (ctlViewport.value === 'auto' && window.matchMedia('(max-width: 839px)').matches);
+    }
+
+    function openAppDialog(dlg) {
+      if (!dlg) return;
+      const host = isMobileDialogSurface() ? appViewport : document.body;
+      if (dlg.parentElement !== host) host.appendChild(dlg);
+      if (dlg.open) dlg.close();
+      dlg.showModal();
+    }
+
+    function stopMediaTimer() {
+      if (activeMediaTimer) {
+        clearInterval(activeMediaTimer);
+        activeMediaTimer = null;
+      }
+      state.plan.drills.forEach((d) => {
+        d.demoPlaying = false;
+        d.courtPlaying = false;
+      });
+    }
+
+    function totalPlanMinutes() {
+      const drillSum = state.plan.drills.reduce((sum, d) => sum + d.min, 0);
+      return state.plan.warmupMin + drillSum + state.plan.freematchMin + state.plan.cooldownMin;
+    }
+
+    function syncPlanFromWizard() {
+      const players = state.othersCount + 1;
+      const shuttleText = state.shuttles.length === 2
+        ? 'Single & Multi Shuttle'
+        : state.shuttles[0] === 'multi'
+          ? 'Multi Shuttle'
+          : 'Single Shuttle';
+      const intensityCap = state.intensity.charAt(0).toUpperCase() + state.intensity.slice(1);
+      const focusHdr = state.focusMode === 'tactics'
+        ? 'TACTICS'
+        : state.focusMode === 'match'
+          ? 'MATCH PREP'
+          : 'TECHNIQUE';
+
+      const dur = state.duration;
+      const warm = dur >= 60 ? 10 : 5;
+      const cool = dur >= 60 ? 10 : 5;
+      const free = dur === 30 ? 5 : dur === 60 ? 15 : dur === 90 ? 25 : 30;
+      const workTotal = Math.max(15, dur - warm - cool - free);
+
+      let drillTemplateList;
+      if (dur <= 30) {
+        drillTemplateList = [
+          makeDrillInstance(DRILL_LIBRARY[0], Math.max(5, Math.floor(workTotal / 2))),
+          makeDrillInstance(DRILL_LIBRARY[1], Math.max(5, workTotal - Math.floor(workTotal / 2)))
+        ];
+      } else if (dur === 60) {
+        drillTemplateList = [
+          makeDrillInstance(DRILL_LIBRARY[0], 10),
+          makeDrillInstance(DRILL_LIBRARY[1], 10),
+          makeDrillInstance(DRILL_LIBRARY[2], Math.max(5, workTotal - 20))
+        ];
+      } else if (dur === 90) {
+        drillTemplateList = [
+          makeDrillInstance(DRILL_LIBRARY[0], 10),
+          makeDrillInstance(DRILL_LIBRARY[1], 15),
+          makeDrillInstance(DRILL_LIBRARY[2], 20)
+        ];
+      } else {
+        drillTemplateList = [
+          makeDrillInstance(DRILL_LIBRARY[0], 15),
+          makeDrillInstance(DRILL_LIBRARY[1], 20),
+          makeDrillInstance(DRILL_LIBRARY[2], 20),
+          makeDrillInstance(DRILL_LIBRARY[3], Math.max(10, workTotal - 55))
+        ];
+      }
+
+      const focusPhrase = state.focusMode === 'tactics'
+        ? `${TACTICS_ZONES.find((z) => z.id === state.tacticsZone)?.label || 'Front court'} tactical transitions`
+        : state.focusMode === 'match'
+          ? 'match-tempo point construction and pressure recovery'
+          : `${state.techniques.map((id) => TECHNIQUE_SHOTS.find((x) => x.id === id)?.label || id).join(', ').toLowerCase()} execution`;
+
+      state.plan = {
+        ...createPresetPlan(),
+        playersCount: players,
+        shuttleLabel: shuttleText,
+        intensityKey: state.intensity,
+        intensityLabel: `${intensityCap} Intensity`,
+        focusHeader: focusHdr,
+        coachSummary: `Today's ${dur}-minute plan centers on ${focusPhrase} tailored for your ${players === 1 ? 'solo' : `${players}-player`} ${shuttleText.toLowerCase()} session at ${intensityCap.toLowerCase()} intensity.`,
+        whyReasons: [
+          `Paces your ${dur}-minute block across Warm-up (${warm}m), focused ${focusHdr.toLowerCase()} drills, Free match (${free}m), and Cool-down (${cool}m).`,
+          `Adapts feeding rhythm to ${shuttleText} for ${players === 1 ? '1 player' : `${players} players on court`}.`,
+          `Calibrates rest ratios and intensity curves to match ${intensityCap} Intensity load.`
+        ],
+        warmupMin: warm,
+        drills: drillTemplateList,
+        freematchMin: free,
+        cooldownMin: cool
+      };
+    }
 
     function setToast(msg) {
       toast.textContent = msg;
     }
 
     function applyIcons() {
-      const v = '20';
+      const v = '34';
       document.querySelectorAll('[data-lucide]').forEach((el) => {
         el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${v}")`);
       });
@@ -400,17 +810,25 @@
       }
     }
 
-    function goToStep(nextStep) {
+    function goToStep(nextStep, opts) {
       if (buildTimer) {
         clearInterval(buildTimer);
         buildTimer = null;
       }
-      state.step = Math.max(1, Math.min(9, nextStep));
+      stopMediaTimer();
+      const target = Math.max(1, Math.min(11, nextStep));
+      if (opts && opts.fromWizard) {
+        state.wizardCustomized = true;
+        syncPlanFromWizard();
+      } else if (target === 9 && state.wizardCustomized) {
+        syncPlanFromWizard();
+      }
+      state.step = target;
       ctlStep.value = String(state.step);
       if (state.step === 9) {
         state.buildProgress = 28;
         buildTimer = setInterval(() => {
-          state.buildProgress = Math.min(100, state.buildProgress + 16);
+          state.buildProgress = Math.min(100, state.buildProgress + 18);
           const fill = document.getElementById('wiz-build-fill');
           const status = document.getElementById('wiz-build-status');
           if (fill) fill.style.width = `${state.buildProgress}%`;
@@ -418,10 +836,13 @@
             clearInterval(buildTimer);
             buildTimer = null;
             if (status) {
-              status.textContent = 'Plan ready! View Training screen is queued next in the roadmap.';
+              status.textContent = 'Plan ready! Opening Your training is ready...';
             }
+            setTimeout(() => {
+              if (state.step === 9) goToStep(10);
+            }, 380);
           }
-        }, 550);
+        }, 420);
       }
       renderAll();
     }
@@ -1252,7 +1673,11 @@
               <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
               <span>Back to Review</span>
             </button>
-            <a href="./calendar.html" class="btn-pill-mint" style="text-decoration:none;">
+            <button type="button" class="btn-pill-mint" id="btn-building-ready">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span>Your training is ready</span>
+            </button>
+            <a href="./calendar.html" class="btn-pill-ghost" style="text-decoration:none;">
               <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
               <span>Open Calendar</span>
             </a>
@@ -1260,6 +1685,548 @@
         </section>
       `;
       document.getElementById('btn-back-review').addEventListener('click', () => goToStep(8));
+      document.getElementById('btn-building-ready').addEventListener('click', () => goToStep(10));
+    }
+
+    function renderStep10() {
+      const p = state.plan;
+      const hideShuttle = ctlShuttle.value === 'hide';
+      const totalMin = totalPlanMinutes();
+      const intensityIconTone = p.intensityKey === 'hard'
+        ? 'wiz-metric-icon--hard'
+        : p.intensityKey === 'moderate'
+          ? 'wiz-metric-icon--moderate'
+          : 'wiz-metric-icon--sand';
+      const playersLabel = `${p.playersCount} Player${p.playersCount === 1 ? '' : 's'}`;
+
+      const structureRows = [
+        { key: 'warmup', title: 'Warm-up', min: p.warmupMin, icon: 'flame', tone: 'wiz-structure-icon--warmup', editable: true },
+        ...p.drills.map((d, idx) => ({
+          key: d.uid,
+          title: d.title,
+          min: d.min,
+          icon: idx === 0 ? 'chart-column' : 'heart-pulse',
+          tone: 'wiz-structure-icon--drill',
+          editable: false
+        })),
+        { key: 'freematch', title: 'Free match', min: p.freematchMin, icon: 'trophy', tone: 'wiz-structure-icon--match', editable: true },
+        { key: 'cooldown', title: 'Cool-down', min: p.cooldownMin, icon: 'leaf', tone: 'wiz-structure-icon--cool', editable: true }
+      ];
+
+      stepStage.innerHTML = `
+        <section class="wiz-ready-hero ${hideShuttle ? 'no-shuttle' : ''}" aria-label="AI coach training summary">
+          <div class="wiz-ready-shuttle" aria-hidden="true">
+            <img src="./home-assets/shuttlecock-hero.png" alt="">
+          </div>
+          <div class="wiz-ready-coach-card">
+            <p class="wiz-ready-coach-text">${escapeHtml(p.coachSummary)}</p>
+            <p class="wiz-ready-coach-next">Next: review drills (swap, &plusmn;5 min, add/remove), then save.</p>
+            <button type="button" class="wiz-ready-why-toggle" id="btn-ready-why" aria-expanded="${p.whyOpen}">
+              <span>Why this training?</span>
+              <span class="ui-icon" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+            ${p.whyOpen ? `
+              <div class="wiz-ready-why-panel">
+                <p class="vt-why-subhead" style="margin:0;">I designed this training this way because:</p>
+                <ul class="vt-why-list">
+                  ${p.whyReasons.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+          </div>
+        </section>
+
+        <section class="wiz-metric-grid" aria-label="Session parameters">
+          <div class="wiz-metric-card">
+            <span class="wiz-metric-icon" aria-hidden="true">
+              <span class="ui-icon" data-lucide="clock"></span>
+            </span>
+            <p class="wiz-metric-label tabular">${totalMin} min</p>
+          </div>
+          <div class="wiz-metric-card">
+            <span class="wiz-metric-icon wiz-metric-icon--teal" aria-hidden="true">
+              <span class="ui-icon" data-lucide="users"></span>
+            </span>
+            <p class="wiz-metric-label tabular">${playersLabel}</p>
+          </div>
+          <div class="wiz-metric-card">
+            <span class="wiz-metric-icon" aria-hidden="true">
+              <span class="ui-icon" data-custom-icon="shuttlecock"></span>
+            </span>
+            <p class="wiz-metric-label">${p.shuttleLabel}</p>
+          </div>
+          <div class="wiz-metric-card">
+            <span class="wiz-metric-icon ${intensityIconTone}" aria-hidden="true">
+              <span class="ui-icon" data-lucide="gauge"></span>
+            </span>
+            <p class="wiz-metric-label">${p.intensityLabel}</p>
+          </div>
+        </section>
+
+        <h2 class="wiz-structure-head">Session Structure</h2>
+        <div class="wiz-structure-list" role="list">
+          ${structureRows.map((row) => `
+            <div class="wiz-structure-row" role="listitem">
+              <span class="wiz-structure-icon ${row.tone}" aria-hidden="true">
+                <span class="ui-icon" data-lucide="${row.icon}"></span>
+              </span>
+              <span class="wiz-structure-name">${escapeHtml(row.title)}</span>
+              ${row.editable ? `
+                <div class="wiz-min-stepper">
+                  <button type="button" class="wiz-min-btn tabular" data-phase-adj="${row.key}:-5" ${row.min <= 5 ? 'disabled' : ''} aria-label="Decrease ${row.title} by 5 minutes">-5</button>
+                  <span class="wiz-min-val tabular">${row.min} min</span>
+                  <button type="button" class="wiz-min-btn tabular" data-phase-adj="${row.key}:5" aria-label="Increase ${row.title} by 5 minutes">+5</button>
+                </div>
+              ` : `
+                <span class="wiz-min-val tabular">${row.min} min</span>
+              `}
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="wiz-post-cta-wrap">
+          <button type="button" class="btn-pill-mint wiz-post-cta-full" id="btn-go-review-drills">
+            <span>Review drills</span>
+            <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+          </button>
+        </div>
+      `;
+
+      document.getElementById('btn-ready-why').addEventListener('click', () => {
+        p.whyOpen = !p.whyOpen;
+        renderAll();
+      });
+
+      stepStage.querySelectorAll('[data-phase-adj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [key, deltaStr] = btn.dataset.phaseAdj.split(':');
+          const delta = Number(deltaStr);
+          if (key === 'warmup') p.warmupMin = Math.max(5, p.warmupMin + delta);
+          else if (key === 'freematch') p.freematchMin = Math.max(5, p.freematchMin + delta);
+          else if (key === 'cooldown') p.cooldownMin = Math.max(5, p.cooldownMin + delta);
+          renderAll();
+        });
+      });
+
+      document.getElementById('btn-go-review-drills').addEventListener('click', () => goToStep(11));
+    }
+
+    function renderDrillSlotHtml(drill) {
+      const step = COURT_DEMO_STEPS[drill.courtStep] || COURT_DEMO_STEPS[0];
+      const p1Loc = step.who === 'P1' ? `${step.zone} (${step.zoneName})` : 'A8 (Mid center)';
+      const p2Loc = step.who === 'P2' ? `${step.zone} (${step.zoneName})` : 'B5 (Back right)';
+
+      if (drill.tab === 'demo') {
+        return `
+          <div class="vt-media-slot" aria-label="Demo video slot for ${escapeHtml(drill.title)}">
+            ${courtSvgMarkup(step, true)}
+            <span class="vt-slot-kicker">Demo video slot &middot; app / web media</span>
+            <button type="button" class="vt-slot-expand-btn" data-wiz-expand="${drill.uid}:demo" aria-label="Expand demo video slot">
+              <span class="ui-icon" data-lucide="maximize-2" aria-hidden="true"></span>
+            </button>
+            <div class="vt-demo-center">
+              <p class="vt-demo-overlay-title">${escapeHtml(drill.bannerTitle)}</p>
+              <button type="button" class="vt-demo-play-btn" data-wiz-demo-play="${drill.uid}" aria-label="${drill.demoPlaying ? 'Pause' : 'Play'} demo preview">
+                <span class="ui-icon" data-lucide="${drill.demoPlaying ? 'pause' : 'play'}" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="vt-demo-status-bar">
+              <span class="tabular">${drill.demoPlaying ? 'Playing slot preview' : 'Video slot ready'}</span>
+              <span class="vt-demo-bar-track" aria-hidden="true"><span class="vt-demo-bar-fill" style="width:${drill.demoPlaying ? `${drill.demoProgress}%` : '12%'};"></span></span>
+              <span class="tabular">${drill.demoPlaying ? '0:19 / 0:45' : '0:45'}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="vt-court-slot" aria-label="Interactive step-by-step court player slot for ${escapeHtml(drill.title)}">
+          ${courtSvgMarkup(step, false)}
+          <span class="vt-slot-kicker">Court player slot &middot; app / web renderer</span>
+          <button type="button" class="vt-slot-expand-btn" data-wiz-expand="${drill.uid}:step" aria-label="Expand court player slot">
+            <span class="ui-icon" data-lucide="maximize-2" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="vt-court-badges">
+          <span class="vt-court-badge tabular"><span class="vt-dot vt-dot--sand" aria-hidden="true"></span>P1 &middot; Feeder ${p1Loc}</span>
+          <span class="vt-court-badge tabular"><span class="vt-dot vt-dot--mint" aria-hidden="true"></span>P2 &middot; Receiver ${p2Loc}</span>
+        </div>
+        <div class="vt-player-panel">
+          <div class="vt-player-panel__top">
+            <span class="tabular">Step ${step.n} / ${COURT_DEMO_STEPS.length}</span>
+            <span class="vt-loop-tag">
+              <span class="ui-icon" data-lucide="repeat" aria-hidden="true"></span>
+              <span>${drill.courtLoop ? 'loop on' : 'loop off'}</span>
+            </span>
+          </div>
+          <div class="vt-player-btns">
+            <button type="button" class="vt-ctrl-btn" data-wiz-court-mute="${drill.uid}" aria-label="${drill.courtMuted ? 'Unmute step audio' : 'Mute step audio'}">
+              <span class="ui-icon" data-lucide="${drill.courtMuted ? 'volume-x' : 'volume-2'}" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="vt-ctrl-btn is-primary" data-wiz-court-play="${drill.uid}">
+              <span class="ui-icon" data-lucide="${drill.courtPlaying ? 'pause' : 'play'}" aria-hidden="true"></span>
+              <span>${drill.courtPlaying ? 'Pause' : 'Play all'}</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-wiz-court-replay="${drill.uid}">
+              <span class="ui-icon" data-lucide="rotate-ccw" aria-hidden="true"></span>
+              <span>Replay step</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-wiz-court-prev="${drill.uid}" ${drill.courtStep === 0 ? 'disabled' : ''}>
+              <span class="ui-icon" data-lucide="skip-back" aria-hidden="true"></span>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="vt-ctrl-btn" data-wiz-court-next="${drill.uid}">
+              <span>Next</span>
+              <span class="ui-icon" data-lucide="skip-forward" aria-hidden="true"></span>
+            </button>
+          </div>
+          <input type="range" class="vt-step-range" min="0" max="${COURT_DEMO_STEPS.length - 1}" value="${drill.courtStep}" data-wiz-court-slider="${drill.uid}" aria-label="Step timeline for ${escapeHtml(drill.title)}">
+          <p class="vt-step-caption">${step.text}</p>
+        </div>
+        <div>
+          <div class="vt-script-head">
+            <span class="vt-script-label">Court demo script</span>
+            <button type="button" class="link-action" data-wiz-script-toggle="${drill.uid}" style="min-height:28px;font-size:0.75rem;">
+              ${drill.scriptExpanded ? 'Compact scroll' : 'Show all 19 steps'}
+            </button>
+          </div>
+          <div class="vt-script-list ${drill.scriptExpanded ? 'is-expanded' : ''}" style="margin-top:8px;">
+            ${COURT_DEMO_STEPS.map((st, idx) => `
+              <button type="button" class="vt-script-step ${idx === drill.courtStep ? 'is-active' : ''}" data-wiz-pick-step="${drill.uid}:${idx}">
+                <strong class="tabular">Step ${st.n}:</strong> ${st.text}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openDrillPickerDialog(mode, targetUid) {
+      const p = state.plan;
+      const isReplace = mode === 'replace';
+      const currentDrill = isReplace ? p.drills.find((d) => d.uid === targetUid) : null;
+      drillDialogTitle.textContent = isReplace ? `Replace "${currentDrill ? currentDrill.title : 'Drill'}"` : 'Add drill to session';
+      drillDialogSub.textContent = isReplace
+        ? 'Choose a replacement drill from the Smashi library:'
+        : 'Pick an additional drill to insert into your training block:';
+
+      const existingIds = new Set(p.drills.map((d) => d.id));
+      const candidates = DRILL_LIBRARY.filter((t) => !isReplace || !currentDrill || t.id !== currentDrill.id);
+
+      drillPickerList.innerHTML = candidates.map((tpl) => `
+        <button type="button" class="wiz-picker-item" data-pick-tpl="${tpl.id}">
+          <div class="wiz-picker-item__top">
+            <span class="wiz-picker-item__title">${escapeHtml(tpl.title)}</span>
+            <span class="wiz-picker-item__meta tabular">${tpl.defaultMin} min${existingIds.has(tpl.id) && !isReplace ? ' &bull; In plan' : ''}</span>
+          </div>
+          <p class="wiz-picker-item__desc">${escapeHtml(tpl.lines[0])}</p>
+        </button>
+      `).join('');
+
+      drillPickerList.querySelectorAll('[data-pick-tpl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tpl = DRILL_LIBRARY.find((t) => t.id === btn.dataset.pickTpl);
+          if (!tpl) return;
+          if (isReplace && currentDrill) {
+            const idx = p.drills.findIndex((d) => d.uid === targetUid);
+            if (idx >= 0) {
+              const replacement = makeDrillInstance(tpl, currentDrill.min);
+              replacement.open = true;
+              p.drills[idx] = replacement;
+              setToast(`Replaced "${currentDrill.title}" with "${replacement.title}".`);
+            }
+          } else {
+            const added = makeDrillInstance(tpl, tpl.defaultMin);
+            added.open = true;
+            p.drills.push(added);
+            p.phaseOpen.drills = true;
+            setToast(`Added "${added.title}" (${added.min} min) to ${p.focusHeader}.`);
+          }
+          drillDialog.close();
+          renderAll();
+        });
+      });
+
+      openAppDialog(drillDialog);
+    }
+
+    function openDrillExpandDialog(uid, mode) {
+      const drill = state.plan.drills.find((d) => d.uid === uid);
+      if (!drill) return;
+      drill.tab = mode;
+      expandTitle.textContent = `${drill.title} \u2014 ${mode === 'demo' ? 'Demo video slot' : 'Court player slot'}`;
+      expandSub.textContent = 'Expanded visual preview slot for app/web court & video rendering.';
+      expandBody.innerHTML = renderDrillSlotHtml(drill);
+      openAppDialog(expandDialog);
+      applyIcons();
+      bindDrillInteractiveNodes(expandBody);
+    }
+
+    function bindDrillInteractiveNodes(root) {
+      const p = state.plan;
+      root.querySelectorAll('[data-wiz-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [uid, tab] = btn.dataset.wizTab.split(':');
+          const d = p.drills.find((x) => x.uid === uid);
+          if (!d) return;
+          stopMediaTimer();
+          d.tab = tab;
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-expand]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [uid, mode] = btn.dataset.wizExpand.split(':');
+          openDrillExpandDialog(uid, mode);
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-demo-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizDemoPlay);
+          if (!d) return;
+          const next = !d.demoPlaying;
+          stopMediaTimer();
+          d.demoPlaying = next;
+          if (next) {
+            activeMediaTimer = setInterval(() => {
+              d.demoProgress = d.demoProgress >= 100 ? 0 : d.demoProgress + 8;
+              renderAll();
+            }, 650);
+          }
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-play]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtPlay);
+          if (!d) return;
+          const next = !d.courtPlaying;
+          stopMediaTimer();
+          d.courtPlaying = next;
+          if (next) {
+            activeMediaTimer = setInterval(() => {
+              d.courtStep = (d.courtStep + 1) % COURT_DEMO_STEPS.length;
+              renderAll();
+            }, 850);
+          }
+          renderAll();
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtPrev);
+          if (d && d.courtStep > 0) { d.courtStep--; renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-next]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtNext);
+          if (d) { d.courtStep = (d.courtStep + 1) % COURT_DEMO_STEPS.length; renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-replay]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtReplay);
+          if (d) { setToast(`Replaying Step ${d.courtStep + 1} of ${d.title}.`); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-mute]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtMute);
+          if (d) { d.courtMuted = !d.courtMuted; renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-loop]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizCourtLoop);
+          if (d) { d.courtLoop = !d.courtLoop; renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-court-slider]').forEach((inp) => {
+        inp.addEventListener('input', () => {
+          const d = p.drills.find((x) => x.uid === inp.dataset.wizCourtSlider);
+          if (d) { d.courtStep = Number(inp.value); renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-script-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.wizScriptToggle);
+          if (d) { d.scriptExpanded = !d.scriptExpanded; renderAll(); }
+        });
+      });
+
+      root.querySelectorAll('[data-wiz-pick-step]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [uid, st] = btn.dataset.wizPickStep.split(':');
+          const d = p.drills.find((x) => x.uid === uid);
+          if (d) { d.courtStep = Number(st); renderAll(); }
+        });
+      });
+    }
+
+    function renderStep11() {
+      const p = state.plan;
+      const playersLabel = `${p.playersCount} Player${p.playersCount === 1 ? '' : 's'}`;
+      const shuttleLabel = p.shuttleLabel;
+      const drillsMin = p.drills.reduce((sum, d) => sum + d.min, 0);
+
+      function renderSimplePhaseCard(phaseKey, kicker, title, min, desc) {
+        const isOpen = p.phaseOpen[phaseKey];
+        return `
+          <section class="card vt-accordion-card ${isOpen ? 'is-open' : ''}">
+            <button type="button" class="vt-accordion-btn" data-toggle-phase="${phaseKey}" aria-expanded="${isOpen}">
+              <span class="vt-phase-kicker tabular">${kicker} &bull; ${min} MIN</span>
+              <span class="ui-icon vt-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+            </button>
+            <div class="vt-accordion-body">
+              <div class="vt-phase-simple">
+                <div class="vt-phase-simple__top">
+                  <span class="vt-phase-simple__title">${escapeHtml(title)}</span>
+                  <span class="vt-phase-simple__dur tabular">${min} min</span>
+                </div>
+                <div class="vt-drill-meta">
+                  <span class="vt-drill-meta__item"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span>${playersLabel}</span>
+                  <span class="vt-drill-meta__item"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${shuttleLabel}</span>
+                </div>
+                <p class="vt-phase-simple__desc">${escapeHtml(desc)}</p>
+                <div class="wiz-review-actions">
+                  <button type="button" class="wiz-drill-min-pill tabular" data-phase-adj="${phaseKey}:-5" ${min <= 5 ? 'disabled' : ''}>-5 min</button>
+                  <button type="button" class="wiz-drill-min-pill tabular" data-phase-adj="${phaseKey}:5">+5 min</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      const drillsSectionHtml = `
+        <section class="card vt-accordion-card ${p.phaseOpen.drills ? 'is-open' : ''}">
+          <button type="button" class="vt-accordion-btn" data-toggle-phase="drills" aria-expanded="${p.phaseOpen.drills}">
+            <span class="vt-phase-kicker tabular">${p.focusHeader} &bull; ${drillsMin} MIN</span>
+            <span class="ui-icon vt-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+          </button>
+          <div class="vt-accordion-body">
+            ${p.drills.length === 0 ? `
+              <div class="vt-phase-simple">
+                <p class="vt-phase-simple__desc">No drills in this block yet. Tap <strong>Add drill</strong> below to pick one from the library.</p>
+              </div>
+            ` : p.drills.map((d, idx) => `
+              <article class="vt-drill-card ${d.open ? 'is-open' : ''}">
+                <button type="button" class="vt-drill-head" data-toggle-drill="${d.uid}" aria-expanded="${d.open}">
+                  <span class="vt-drill-num tabular">${idx + 1}</span>
+                  <span>
+                    <span class="vt-drill-head__title-row">
+                      <span class="vt-drill-title">${escapeHtml(d.title)}</span>
+                      <span class="vt-drill-time tabular">${d.min} min</span>
+                    </span>
+                    <span class="vt-drill-meta" style="margin-top:6px;">
+                      <span class="vt-drill-meta__item"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span>${playersLabel}</span>
+                      <span class="vt-drill-meta__item"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${shuttleLabel}</span>
+                    </span>
+                  </span>
+                  <span class="ui-icon vt-chevron vt-drill-chevron" data-lucide="chevron-down" aria-hidden="true"></span>
+                </button>
+                <div class="vt-drill-body">
+                  <div class="vt-mode-tabs" role="tablist" aria-label="Drill media view">
+                    <button type="button" class="vt-mode-tab ${d.tab === 'demo' ? 'is-active' : ''}" data-wiz-tab="${d.uid}:demo" role="tab" aria-selected="${d.tab === 'demo'}">Demo</button>
+                    <button type="button" class="vt-mode-tab ${d.tab === 'step' ? 'is-active' : ''}" data-wiz-tab="${d.uid}:step" role="tab" aria-selected="${d.tab === 'step'}">Step by step</button>
+                  </div>
+                  ${renderDrillSlotHtml(d)}
+                  <p class="vt-drill-desc">${d.lines.map((ln) => escapeHtml(ln)).join('<br>')}</p>
+                  <div class="wiz-review-actions">
+                    <button type="button" class="wiz-drill-min-pill tabular" data-drill-adj="${d.uid}:-5" ${d.min <= 5 ? 'disabled' : ''}>-5 min</button>
+                    <button type="button" class="wiz-drill-min-pill tabular" data-drill-adj="${d.uid}:5">+5 min</button>
+                    <button type="button" class="wiz-drill-remove-pill" data-drill-remove="${d.uid}">Remove</button>
+                  </div>
+                  <button type="button" class="wiz-replace-btn" data-drill-replace="${d.uid}">
+                    <span class="ui-icon" data-lucide="refresh-cw" aria-hidden="true"></span>
+                    <span>Replace Drill</span>
+                  </button>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </section>
+      `;
+
+      stepStage.innerHTML = `
+        ${renderSimplePhaseCard('warmup', 'WARM-UP', p.warmupTitle, p.warmupMin, p.warmupDesc)}
+        ${drillsSectionHtml}
+        ${renderSimplePhaseCard('freematch', 'FREE MATCH', p.freematchTitle, p.freematchMin, p.freematchDesc)}
+        ${renderSimplePhaseCard('cooldown', 'COOL-DOWN', p.cooldownTitle, p.cooldownMin, p.cooldownDesc)}
+        <div class="wiz-post-cta-wrap">
+          <button type="button" class="wiz-add-drill-btn" id="btn-add-drill">
+            <span class="ui-icon" data-lucide="circle-plus" aria-hidden="true"></span>
+            <span>Add drill</span>
+          </button>
+          <a href="./view-training.html?source=generated&from=design" class="btn-pill-mint wiz-post-cta-full" id="btn-save-to-calendar" style="text-decoration:none;">
+            <span>Save to calendar</span>
+            <span class="ui-icon" data-lucide="bookmark" aria-hidden="true"></span>
+          </a>
+        </div>
+      `;
+
+      stepStage.querySelectorAll('[data-toggle-phase]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.togglePhase;
+          p.phaseOpen[key] = !p.phaseOpen[key];
+          renderAll();
+        });
+      });
+
+      stepStage.querySelectorAll('[data-phase-adj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [key, deltaStr] = btn.dataset.phaseAdj.split(':');
+          const delta = Number(deltaStr);
+          if (key === 'warmup') p.warmupMin = Math.max(5, p.warmupMin + delta);
+          else if (key === 'freematch') p.freematchMin = Math.max(5, p.freematchMin + delta);
+          else if (key === 'cooldown') p.cooldownMin = Math.max(5, p.cooldownMin + delta);
+          renderAll();
+        });
+      });
+
+      stepStage.querySelectorAll('[data-toggle-drill]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = p.drills.find((x) => x.uid === btn.dataset.toggleDrill);
+          if (d) { d.open = !d.open; renderAll(); }
+        });
+      });
+
+      stepStage.querySelectorAll('[data-drill-adj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [uid, deltaStr] = btn.dataset.drillAdj.split(':');
+          const d = p.drills.find((x) => x.uid === uid);
+          if (d) { d.min = Math.max(5, d.min + Number(deltaStr)); renderAll(); }
+        });
+      });
+
+      stepStage.querySelectorAll('[data-drill-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const uid = btn.dataset.drillRemove;
+          const target = p.drills.find((x) => x.uid === uid);
+          p.drills = p.drills.filter((x) => x.uid !== uid);
+          setToast(target ? `Removed "${target.title}".` : 'Drill removed.');
+          renderAll();
+        });
+      });
+
+      stepStage.querySelectorAll('[data-drill-replace]').forEach((btn) => {
+        btn.addEventListener('click', () => openDrillPickerDialog('replace', btn.dataset.drillReplace));
+      });
+
+      document.getElementById('btn-add-drill').addEventListener('click', () => openDrillPickerDialog('add', null));
+
+      bindDrillInteractiveNodes(stepStage);
     }
 
     function renderSidebar() {
@@ -1328,11 +2295,19 @@
 
     function renderAll() {
       const isBuilding = state.step === 9;
-      wizTopbar.hidden = isBuilding;
-      wizPromptRow.hidden = isBuilding;
-      wizBottomDock.hidden = isBuilding;
+      const isPostGen = state.step >= 10;
+      wizTopbar.hidden = isBuilding || isPostGen;
+      wizPromptRow.hidden = isBuilding || isPostGen;
+      wizBottomDock.hidden = isBuilding || isPostGen;
+      wizPostHeader.hidden = !isPostGen;
+      wizLayout.classList.toggle('wiz-layout--single', isPostGen);
 
-      if (!isBuilding) {
+      if (isPostGen) {
+        postHeaderTitle.textContent = state.step === 10 ? 'Your training is ready' : 'Review drills';
+        btnPostBack.setAttribute('aria-label', state.step === 10 ? 'Back to Review' : 'Back to Your training is ready');
+      }
+
+      if (!isBuilding && !isPostGen) {
         stepKicker.textContent = `Design a Training \u2022 Step ${state.step} of 8`;
         wizProgressBar.setAttribute('aria-valuenow', String(state.step));
         wizProgressFill.style.width = `${(state.step / 8) * 100}%`;
@@ -1360,7 +2335,9 @@
       else if (state.step === 6) renderStep6();
       else if (state.step === 7) renderStep7();
       else if (state.step === 8) renderStep8();
-      else renderStep9();
+      else if (state.step === 9) renderStep9();
+      else if (state.step === 10) renderStep10();
+      else renderStep11();
 
       renderSidebar();
       syncPreviewHarness();
@@ -1369,15 +2346,37 @@
 
     document.getElementById('btn-top-back').addEventListener('click', () => {
       if (state.step > 1) goToStep(state.step - 1);
+      else if (new URLSearchParams(location.search).get('from') === 'profile') location.href = './profile.html';
       else location.href = './home.html';
+    });
+    btnPostBack.addEventListener('click', () => {
+      if (state.step === 11) goToStep(10);
+      else goToStep(8);
     });
     btnDockBack.addEventListener('click', () => {
       if (state.step > 1) goToStep(state.step - 1);
     });
     btnDockNext.addEventListener('click', () => {
-      if (state.step < 9) goToStep(state.step + 1);
+      if (state.step === 8) goToStep(9, { fromWizard: true });
+      else if (state.step < 9) goToStep(state.step + 1);
     });
 
+    document.getElementById('wiz-drill-dialog-close').addEventListener('click', () => drillDialog.close());
+    drillDialog.addEventListener('click', (e) => { if (e.target === drillDialog) drillDialog.close(); });
+    document.getElementById('wiz-expand-close').addEventListener('click', () => {
+      stopMediaTimer();
+      expandDialog.close();
+      renderAll();
+    });
+    expandDialog.addEventListener('click', (e) => {
+      if (e.target === expandDialog) {
+        stopMediaTimer();
+        expandDialog.close();
+        renderAll();
+      }
+    });
+
+    ctlStep.value = String(state.step);
     ctlStep.addEventListener('change', () => goToStep(Number(ctlStep.value)));
     ctlViewport.addEventListener('change', () => {
       syncPreviewHarness();

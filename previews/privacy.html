@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Privacy notice &mdash; Smashi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="stylesheet" href="./app-shell.css?v=46">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./settings.html">&larr; Settings</a>
+        <a class="preview-nav-link" href="./terms.html">Terms</a>
+        <a class="preview-nav-link" href="./support.html">Support</a>
+        <a class="preview-nav-link" href="./delete-account.html">Delete account</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto" selected>Responsive (auto)</option>
+            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="web-player" selected>Web</option>
+            <option value="mobile">Mobile app</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <main class="slg-shell">
+        <p class="surface-banner" id="surface-banner" hidden></p>
+
+        <header class="slg-topbar">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+          <a href="./settings.html?section=privacy" class="btn-pill-ghost btn-pill-ghost--back" style="min-height:36px;padding:0 14px;font-size:0.8125rem;text-decoration:none;">
+            <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+            <span>Back to Settings</span>
+          </a>
+        </header>
+
+        <section class="slg-hero">
+          <span class="slg-eyebrow">
+            <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
+            <span>Privacy &amp; Data Protection</span>
+          </span>
+          <h1 class="slg-title">Privacy notice</h1>
+          <p class="slg-meta">Document revision: 13 November 2026 &middot; Route: /privacy</p>
+        </section>
+
+        <div class="slg-banner-notice" role="note">
+          <span class="ui-icon" data-lucide="circle-alert" aria-hidden="true"></span>
+          <div>
+            <strong>Pre-release notice</strong> &mdash; processor-transfer details, backup expiry schedules, and final legal approval are still being finalized. Account deletion is available as described on the <a href="./delete-account.html" class="slg-inline-link">Delete account</a> page.
+          </div>
+        </div>
+
+        <div class="slg-doc-layout">
+          <aside class="slg-toc" aria-label="Privacy notice sections">
+            <span class="slg-toc__heading">Contents</span>
+            <a href="#p-collect" class="is-active">What Smashi collects</a>
+            <a href="#p-health">Training &amp; Body Map notes</a>
+            <a href="#p-discovery">Friends &amp; visibility</a>
+            <a href="#p-safety">Reports &amp; blocking</a>
+            <a href="#p-retention">Retention &amp; deletion</a>
+            <a href="#p-contact">Contact &amp; requests</a>
+          </aside>
+
+          <div class="slg-doc-cards">
+            <section class="slg-doc-section" id="p-collect">
+              <h2>What Smashi collects</h2>
+              <p>
+                Smashi is operated from Espoo, Finland. We collect account details (email, first name, optional player ID, avatar), badminton onboarding preferences (gender, age group, playing level, goals, play style, frequency, dominant hand), and training logs created when you plan or complete sessions.
+              </p>
+            </section>
+
+            <section class="slg-doc-section" id="p-health">
+              <h2>Training &amp; Physical Conditions (Body Map)</h2>
+              <p>
+                Optional physical conditions and body-zone notes entered during onboarding or <a href="./edit-profile.html" class="slg-inline-link">Edit Profile</a> are used solely to tailor drill intensity and protect sensitive joints. Smashi does not sell health or training preferences to advertisers or third parties.
+              </p>
+            </section>
+
+            <section class="slg-doc-section" id="p-discovery">
+              <h2>Friends, discovery &amp; visibility controls</h2>
+              <p>
+                You control who sees your progress and whether others can discover you via exact email match in <a href="./settings.html?section=privacy" class="slg-inline-link">Settings &rarr; Privacy</a>. Email search is match-only: email addresses are never exposed in friend search results.
+              </p>
+            </section>
+
+            <section class="slg-doc-section" id="p-safety">
+              <h2>Safety reports &amp; blocked players</h2>
+              <p>
+                Reports submitted on a player profile are reviewed by authorized moderators; report history and private moderation notes are never shown publicly. Blocking immediately removes friendships and pending requests and updates search visibility. Manage blocked players on <a href="./reports-blocks.html" class="slg-inline-link">Reports &amp; blocks</a>.
+              </p>
+            </section>
+
+            <section class="slg-doc-section" id="p-retention">
+              <h2>Data retention &amp; leaving the service</h2>
+              <p>
+                Accepted automatic deletion requests enter a minimum <strong>25-hour safety hold</strong> before removing your login, profile, training preferences, personal sessions, and owned files via the Storage API. A de-identified player record preserves other participants&rsquo; shared training history. Closed support tickets are retained for 12 months and closed safety reports for 24 months unless legal obligations require otherwise. Start or check a request on <a href="./delete-account.html" class="slg-inline-link">Delete account</a>.
+              </p>
+            </section>
+
+            <section class="slg-doc-section" id="p-contact">
+              <h2>Contact &amp; privacy requests</h2>
+              <p>General support: <a href="mailto:support@smashi.fi" class="slg-inline-link">support@smashi.fi</a></p>
+              <p>Privacy, Apple-linked accounts &amp; exceptional ownership cases: <a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a></p>
+              <p><a href="./support.html" class="slg-inline-link">Contact options and support inbox &rarr;</a></p>
+            </section>
+          </div>
+        </div>
+
+        <footer class="slg-footer" aria-label="Legal and support links">
+          <nav class="slg-footer__links">
+            <a class="slg-footer__link is-current" href="./privacy.html" aria-current="page">Privacy notice</a>
+            <a class="slg-footer__link" href="./terms.html">Terms of service</a>
+            <a class="slg-footer__link" href="./support.html">Support</a>
+            <a class="slg-footer__link" href="./delete-account.html">Delete account</a>
+          </nav>
+          <span class="slg-meta">Smashi &middot; Espoo, Finland</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ICON_VER = '41';
+      const stage = document.getElementById('stage');
+      const appViewport = stage.querySelector('.app-viewport');
+      const bannerEl = document.getElementById('surface-banner');
+      const ctlViewport = document.getElementById('ctl-viewport');
+      const ctlRole = document.getElementById('ctl-role');
+      const tocLinks = document.querySelectorAll('.slg-toc a');
+
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+      });
+
+      tocLinks.forEach((a) => {
+        a.addEventListener('click', () => {
+          tocLinks.forEach((l) => l.classList.remove('is-active'));
+          a.classList.add('is-active');
+        });
+      });
+
+      function syncViewport() {
+        const vp = ctlViewport.value;
+        stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+        if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+        else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+        else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+        if (ctlRole.value === 'mobile') {
+          bannerEl.hidden = false;
+          bannerEl.textContent = 'Mobile in-app browser / webview view — Privacy notice';
+        } else {
+          bannerEl.hidden = true;
+        }
+
+        if (vp === 'desktop-1280') {
+          const avail = Math.max(280, stage.clientWidth - 32);
+          const scale = Math.min(1, avail / 1280);
+          appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+          appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+        } else {
+          appViewport.style.removeProperty('--desktop-scale');
+          appViewport.style.marginBottom = '';
+        }
+      }
+
+      ctlViewport.addEventListener('change', syncViewport);
+      ctlRole.addEventListener('change', syncViewport);
+      window.addEventListener('resize', syncViewport);
+      syncViewport();
+    })();
+  </script>
+</body>
+</html>

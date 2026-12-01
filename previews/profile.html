@@ -1,0 +1,1452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Profile — design preview</title>
+  <link rel="stylesheet" href="./app-shell.css?v=46">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./home.html">&larr; Home</a>
+        <a class="preview-nav-link" href="./edit-profile.html">Edit Profile</a>
+        <a class="preview-nav-link" href="./settings.html">Settings</a>
+        <a class="preview-nav-link" href="./login.html">Log out (&rarr; Login)</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto">Responsive (auto)</option>
+            <option value="mobile-390" selected>Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="mobile" selected>Mobile app</option>
+            <option value="web-player">Web player</option>
+            <option value="web-admin">Web admin</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-profile-mode">Profile view</label>
+          <select id="ctl-profile-mode">
+            <option value="own" selected>Own profile (Majid)</option>
+            <option value="friend-alex">Friend profile (Alex &middot; Safety)</option>
+            <option value="friends-modal">Friends &amp; Find friends</option>
+            <option value="find-blocked">Find friends (Blocked demo)</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-presence">Presence</label>
+          <select id="ctl-presence">
+            <option value="active" selected>Active (Green)</option>
+            <option value="idle">Idle (Orange)</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-shuttle">Shuttlecock</label>
+          <select id="ctl-shuttle">
+            <option value="show" selected>Shown</option>
+            <option value="hide">Hidden (layout unchanged)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage is-framed is-mobile-390" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <div class="app-shell prf-shell">
+        <header class="shell-header wiz-web-header">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+
+          <nav class="desktop-nav" aria-label="Primary navigation">
+            <a href="./home.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+              <span>Home</span>
+            </a>
+            <a href="./calendar.html" class="desktop-nav__link">
+              <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+              <span>Calendar</span>
+            </a>
+            <a href="./profile.html" class="desktop-nav__link is-active" aria-current="page">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Profile</span>
+            </a>
+            <a href="#admin" class="desktop-nav__admin" id="desktop-admin-link" hidden data-action="Web Admin Console">
+              <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
+              <span>Admin</span>
+            </a>
+          </nav>
+
+          <div class="header-actions">
+            <button type="button" class="icon-btn" id="web-btn-find-friends" aria-label="Find friends">
+              <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+            </button>
+            <a href="./notifications.html" class="icon-btn" aria-label="Notifications">
+              <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
+            </a>
+            <a href="./settings.html" class="icon-btn" aria-label="Settings">
+              <span class="ui-icon" data-lucide="settings" aria-hidden="true"></span>
+            </a>
+          </div>
+        </header>
+
+        <!-- Mobile Top Bar -->
+        <header class="prf-topbar" id="prf-mobile-topbar" aria-label="Profile actions"></header>
+
+        <div class="prf-layout">
+          <aside class="prf-side" id="prf-side-col" aria-label="Profile overview and streak"></aside>
+          <main class="prf-main" id="prf-main-col" aria-label="Profile progress, activities, and learning"></main>
+        </div>
+
+        <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
+          Interactive Profile preview — switch Progress, Activities, Learning, or open Friends &amp; Edit Profile.
+        </div>
+      </div>
+
+      <!-- Mobile Floating Bottom Navigation Dock (Profile active) -->
+      <div class="bottom-dock-wrap" id="prf-bottom-dock">
+        <nav class="bottom-dock" aria-label="Mobile navigation">
+          <a href="./home.html" class="dock-item">
+            <span class="ui-icon" data-lucide="home" aria-hidden="true"></span>
+            <span>Home</span>
+          </a>
+          <a href="./calendar.html" class="dock-item">
+            <span class="ui-icon" data-lucide="calendar" aria-hidden="true"></span>
+            <span>Calendar</span>
+          </a>
+          <a href="./profile.html" class="dock-item is-active" aria-current="page">
+            <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+            <span>Profile</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friends & Find Friends Dialog -->
+  <dialog class="smashi-dialog" id="friends-modal" aria-labelledby="friends-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="friends-modal-title">Friends</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-friends-modal" aria-label="Close friends modal">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <div class="prf-tabs" style="grid-template-columns:repeat(2,minmax(0,1fr));" role="tablist" aria-label="Friends tabs">
+        <button type="button" class="prf-tab is-active" id="ftab-friends" role="tab" aria-selected="true" style="min-height:38px;flex-direction:row;">
+          <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+          <span>Your friends</span>
+        </button>
+        <button type="button" class="prf-tab" id="ftab-find" role="tab" aria-selected="false" style="min-height:38px;flex-direction:row;">
+          <span class="ui-icon" data-lucide="user-plus" aria-hidden="true"></span>
+          <span>Find friends</span>
+        </button>
+      </div>
+      <div id="friends-modal-content"></div>
+    </div>
+  </dialog>
+
+  <!-- Report Player Dialog -->
+  <dialog class="smashi-dialog" id="report-modal" aria-labelledby="report-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="report-modal-title">Report player</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-report-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <form class="smashi-dialog__body" id="report-form" novalidate>
+      <p style="margin:0;color:var(--text-secondary);font-size:0.84375rem;">
+        Reports are reviewed by authorized moderators. Report history and moderation notes remain private.
+      </p>
+      <div class="slg-field-group">
+        <span class="slg-label">Quick reasons</span>
+        <div class="rb-reason-chips" id="report-reason-chips">
+          <button type="button" class="rb-reason-chip" data-reason-pick="Harassment">Harassment</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Unsportsmanlike conduct">Unsportsmanlike conduct</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Spam or fake profile">Spam or fake profile</button>
+          <button type="button" class="rb-reason-chip" data-reason-pick="Inappropriate content">Inappropriate content</button>
+        </div>
+      </div>
+      <div class="slg-field-group">
+        <label class="slg-label" for="inp-report-reason">Reason</label>
+        <input class="slg-input" id="inp-report-reason" type="text" placeholder="Enter reason for reporting" required>
+      </div>
+      <div class="slg-field-group">
+        <label class="slg-label" for="inp-report-details">Details (optional)</label>
+        <textarea class="slg-textarea" id="inp-report-details" placeholder="Add context from court sessions or invites..."></textarea>
+      </div>
+      <div class="inv-actions-row">
+        <button type="button" class="btn-pill-ghost" id="cancel-report-modal">Cancel</button>
+        <button type="submit" class="btn-pill-mint" id="btn-submit-report" disabled>Submit report</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Block Player Confirmation Dialog (replaces browser confirm) -->
+  <dialog class="smashi-dialog" id="block-modal" aria-labelledby="block-modal-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="block-modal-title">Block player?</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-block-modal" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <p id="block-modal-copy" style="margin:0;color:var(--text-secondary);font-size:0.90625rem;line-height:1.5;">
+        Blocking removes your friendship and pending requests. Unblocking will not restore them. Shared training records are not deleted.
+      </p>
+      <div class="inv-actions-row">
+        <button type="button" class="btn-pill-ghost" id="cancel-block-modal">Cancel</button>
+        <button type="button" class="btn-pill-danger" id="confirm-block-modal">
+          <span class="ui-icon" data-lucide="user-x" style="--icon-size:15px;" aria-hidden="true"></span>
+          <span>Block player</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const ICON_VER = '41';
+
+    const PLAYER_DIR = {
+      own: {
+        id: 'own',
+        handle: 'majid',
+        name: 'Majid',
+        initials: 'MJ',
+        tone: 'mint',
+        presence: 'active',
+        activitiesCount: 28,
+        level: 'Advanced',
+        streakWeeks: 5,
+        friendsCount: 3,
+        courtTime: '55h 25m',
+        activeDays: 9,
+        isOwn: true
+      },
+      alex: {
+        id: 'alex',
+        handle: 'alex',
+        name: 'Alex',
+        initials: 'AL',
+        tone: 'sand',
+        presence: 'active',
+        activitiesCount: 34,
+        level: 'Advanced',
+        streakWeeks: 7,
+        friendsCount: 6,
+        courtTime: '71h 10m',
+        activeDays: 12,
+        isOwn: false,
+        isFriend: true
+      },
+      sam: {
+        id: 'sam',
+        handle: 'sam',
+        name: 'Sam',
+        initials: 'SM',
+        tone: 'teal',
+        presence: 'idle',
+        activitiesCount: 11,
+        level: 'Beginner',
+        streakWeeks: 2,
+        friendsCount: 4,
+        courtTime: '18h 40m',
+        activeDays: 5,
+        isOwn: false,
+        isFriend: true
+      },
+      mina: {
+        id: 'mina',
+        handle: 'mina',
+        name: 'Mina',
+        initials: 'MN',
+        tone: 'teal',
+        presence: 'active',
+        activitiesCount: 22,
+        level: 'Intermediate',
+        streakWeeks: 4,
+        friendsCount: 8,
+        courtTime: '41h 15m',
+        activeDays: 8,
+        isOwn: false,
+        isFriend: true
+      },
+      arash: {
+        id: 'arash',
+        handle: 'arash',
+        name: 'Arash',
+        initials: 'AR',
+        tone: 'mint',
+        presence: 'active',
+        activitiesCount: 19,
+        level: 'Intermediate',
+        streakWeeks: 3,
+        friendsCount: 5,
+        courtTime: '32h 05m',
+        activeDays: 7,
+        isOwn: false,
+        isFriend: true
+      },
+      elena: {
+        id: 'elena',
+        handle: 'elena',
+        name: 'Elena',
+        initials: 'EL',
+        tone: 'sand',
+        presence: 'idle',
+        activitiesCount: 27,
+        level: 'Advanced',
+        streakWeeks: 6,
+        friendsCount: 9,
+        courtTime: '62h 50m',
+        activeDays: 11,
+        isOwn: false,
+        isFriend: true
+      },
+      tariq: {
+        id: 'tariq',
+        handle: 'tariq',
+        name: 'Tariq',
+        initials: 'TQ',
+        tone: 'teal',
+        presence: 'active',
+        activitiesCount: 15,
+        level: 'Intermediate',
+        streakWeeks: 3,
+        friendsCount: 4,
+        courtTime: '26h 30m',
+        activeDays: 6,
+        isOwn: false,
+        isFriend: true
+      },
+      maya: {
+        id: 'maya',
+        handle: 'maya',
+        name: 'Maya',
+        initials: 'MY',
+        tone: 'sand',
+        presence: 'idle',
+        activitiesCount: 24,
+        level: 'Intermediate',
+        streakWeeks: 4,
+        friendsCount: 7,
+        courtTime: '44h 20m',
+        activeDays: 8,
+        isOwn: false,
+        isFriend: true
+      },
+      kian: { id: 'kian', handle: 'kian', name: 'Kian', initials: 'KN', tone: 'sand', presence: 'active', activitiesCount: 31, level: 'Advanced', streakWeeks: 6, friendsCount: 5, courtTime: '64h 10m', activeDays: 10, isOwn: false, isFriend: false },
+      tara: { id: 'tara', handle: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', presence: 'idle', activitiesCount: 12, level: 'Beginner', streakWeeks: 2, friendsCount: 3, courtTime: '19h 45m', activeDays: 5, isOwn: false, isFriend: false },
+      nima: { id: 'nima', handle: 'nima', name: 'Nima', initials: 'NM', tone: 'teal', presence: 'active', activitiesCount: 18, level: 'Intermediate', streakWeeks: 3, friendsCount: 4, courtTime: '29h 15m', activeDays: 6, isOwn: false, isFriend: false },
+      liam: { id: 'liam', handle: 'liam', name: 'Liam', initials: 'LM', tone: 'sand', presence: 'active', activitiesCount: 36, level: 'Advanced', streakWeeks: 8, friendsCount: 9, courtTime: '79h 05m', activeDays: 13, isOwn: false, isFriend: false },
+      sara: { id: 'sara', handle: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', presence: 'idle', activitiesCount: 9, level: 'Beginner', streakWeeks: 1, friendsCount: 2, courtTime: '14h 30m', activeDays: 4, isOwn: false, isFriend: false },
+      majiddd: { id: 'majiddd', handle: 'majiddd', name: 'Majiddd', initials: 'MJ', tone: 'sand', presence: 'idle', activitiesCount: 11, level: 'Beginner', streakWeeks: 0, friendsCount: 3, courtTime: '16h 10m', activeDays: 2, isOwn: false, isFriend: false }
+    };
+
+    const PROGRESS_SERIES = {
+      all: {
+        time: '2h 3m',
+        sessions: '4 / 5',
+        drills: 8,
+        points: [0.5, 0.5, 0.5, 3.2, 0.5, 0.5, 0.5, 7.8, 7.5, 9.2, 26.5, 2.2]
+      },
+      solo: {
+        time: '48m',
+        sessions: '1 / 2',
+        drills: 3,
+        points: [0, 0.5, 0, 1.5, 0, 0.5, 0, 2.4, 3.1, 3.8, 8.4, 0.8]
+      },
+      group: {
+        time: '1h 15m',
+        sessions: '3 / 3',
+        drills: 5,
+        points: [0.5, 0, 0.5, 1.7, 0.5, 0, 0.5, 5.4, 4.4, 5.4, 18.1, 1.4]
+      }
+    };
+
+    const ACTIVITIES = [
+      {
+        id: 'act-1',
+        kind: 'group',
+        badge: 'GROUP',
+        title: 'Backhand Clear Drive Net Sequence',
+        when: 'Yesterday at 5:00 PM',
+        withText: 'with Alex, Sam',
+        time: '6m (30m)',
+        drills: '1 drill',
+        statLabel: 'Session',
+        statVal: '5/5 rating',
+        partnerId: 'alex'
+      },
+      {
+        id: 'act-2',
+        kind: 'group',
+        badge: 'GROUP \u00b7 Hosted by Alex',
+        title: 'Smash & Drop vs All Shots',
+        when: 'Yesterday at 3:00 PM',
+        withText: 'with Alex, Mina',
+        time: '17m (1h 30m)',
+        drills: '3 drills',
+        statLabel: 'Free Match',
+        statVal: '3m',
+        partnerId: 'alex'
+      },
+      {
+        id: 'act-3',
+        kind: 'group',
+        badge: 'GROUP \u00b7 Hosted by Majid',
+        title: 'Decision-Making Recovery Drill',
+        when: 'Nov 18 at 12:00 PM',
+        withText: 'with Alex, Mina, Sam',
+        time: '1h 39m (1h 30m)',
+        drills: '2 drills',
+        statLabel: 'Free Match',
+        statVal: '50m',
+        partnerId: 'mina'
+      },
+      {
+        id: 'act-4',
+        kind: 'solo',
+        badge: 'SOLO \u00b7 Self-paced',
+        title: 'Net-Lift-Smash Sequence',
+        when: 'Nov 17 at 9:00 PM',
+        withText: 'Court 2 \u00b7 Single shuttle',
+        time: '48m (45m)',
+        drills: '3 drills',
+        statLabel: 'Session',
+        statVal: '4/5 rating',
+        partnerId: null
+      }
+    ];
+
+    const LEARNING_INSIGHTS = [
+      { category: 'drill', kicker: 'HIGH-COMPLETION DRILL \u00b7 Confirmed insight', tone: 'mint', text: 'Smash & Drop vs All Shots \u2014 consistently completed well' },
+      { category: 'intensity', kicker: 'PREFERRED EFFECTIVE INTENSITY \u00b7 Confirmed insight', tone: 'mint', text: 'Best response at moderate pace' },
+      { category: 'challenge', kicker: 'RECENT CHALLENGE \u00b7 Confirmed insight', tone: 'sand', text: 'Working through too repetitive under pressure' },
+      { category: 'drill', kicker: 'HIGH-COMPLETION DRILL \u00b7 Confirmed insight', tone: 'mint', text: 'Net Defence Formation \u2014 consistently completed well' },
+      { category: 'drill', kicker: 'HIGH-COMPLETION DRILL \u00b7 Confirmed insight', tone: 'mint', text: 'Net-Lift-Smash Sequence \u2014 consistently completed well' },
+      { category: 'drill', kicker: 'HIGH-COMPLETION DRILL \u00b7 Confirmed insight', tone: 'mint', text: 'Decision-Making Recovery Drill \u2014 consistently completed well' }
+    ];
+
+    const DISCOVER_DIRECTORY = [
+      { id: 'kian', name: 'Kian', initials: 'KN', tone: 'sand', level: 'Advanced', emailMatch: 'kian@smashi.test', sent: false },
+      { id: 'sara', name: 'Sara', initials: 'SR', tone: 'mint', level: 'Beginner', emailMatch: 'sara@smashi.test', sent: false },
+      { id: 'liam', name: 'Liam', initials: 'LM', tone: 'teal', level: 'Advanced', emailMatch: 'liam@smashi.test', sent: false },
+      { id: 'tara', name: 'Tara', initials: 'TR', tone: 'mint', level: 'Intermediate', emailMatch: 'tara@smashi.test', sent: false },
+      { id: 'nima', name: 'Nima', initials: 'NM', tone: 'sand', level: 'Intermediate', emailMatch: 'nima@smashi.test', sent: false },
+      { id: 'majiddd', name: 'Majiddd', initials: 'MJ', tone: 'sand', level: 'Beginner', emailMatch: 'majiddd@smashi.test', sent: false },
+      { id: 'alex', name: 'Alex', initials: 'AL', tone: 'sand', level: 'Advanced', emailMatch: 'alex@smashi.test', sent: false }
+    ];
+
+    const NOV_2026_DOTS = [
+      'empty','empty','empty','empty','empty','empty','rest',
+      'active','active','active','active','rest','rest','rest',
+      'active','rest','rest','rest','rest','active','rest',
+      'rest','active','active','active','today','rest','rest',
+      'rest','rest','rest','rest','empty','empty','empty'
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const userParam = (params.get('user') || '').toLowerCase();
+    const tabParam = (params.get('tab') || '').toLowerCase();
+    const fromParam = (params.get('from') || '').toLowerCase();
+
+    const ctlViewport = document.getElementById('ctl-viewport');
+    const ctlRole = document.getElementById('ctl-role');
+    const ctlProfileMode = document.getElementById('ctl-profile-mode');
+    const ctlPresence = document.getElementById('ctl-presence');
+    const ctlShuttle = document.getElementById('ctl-shuttle');
+    const stage = document.getElementById('stage');
+    const appViewport = stage.querySelector('.app-viewport');
+    const desktopAdminLink = document.getElementById('desktop-admin-link');
+    const mobileTopbar = document.getElementById('prf-mobile-topbar');
+    const bottomDock = document.getElementById('prf-bottom-dock');
+    const sideCol = document.getElementById('prf-side-col');
+    const mainCol = document.getElementById('prf-main-col');
+    const toastEl = document.getElementById('preview-toast');
+    const friendsModal = document.getElementById('friends-modal');
+    const friendsModalTitle = document.getElementById('friends-modal-title');
+    const friendsModalContent = document.getElementById('friends-modal-content');
+    const ftabFriends = document.getElementById('ftab-friends');
+    const ftabFind = document.getElementById('ftab-find');
+    const reportModal = document.getElementById('report-modal');
+    const reportForm = document.getElementById('report-form');
+    const inpReportReason = document.getElementById('inp-report-reason');
+    const inpReportDetails = document.getElementById('inp-report-details');
+    const btnSubmitReport = document.getElementById('btn-submit-report');
+    const blockModal = document.getElementById('block-modal');
+    const blockModalTitle = document.getElementById('block-modal-title');
+    const blockModalCopy = document.getElementById('block-modal-copy');
+
+    const state = {
+      activeUserKey: PLAYER_DIR[userParam] ? userParam : 'own',
+      activeTab: ['progress', 'activities', 'learning'].includes(tabParam) ? tabParam : 'progress',
+      progressFilter: 'all',
+      activityFilter: 'all',
+      activitySearch: '',
+      learningFilter: 'all',
+      selectedWeekIdx: 10,
+      friendsList: ['alex', 'sam', 'mina'],
+      blockedUsers: ['majiddd'],
+      friendModalTab: 'friends',
+      friendListSearch: '',
+      findQuery: '',
+      useSamplePhoto: params.get('photo') === '1'
+    };
+
+    if (state.activeUserKey !== 'own') {
+      ctlProfileMode.value = state.activeUserKey === 'alex' ? 'friend-alex' : 'own';
+    } else if (tabParam === 'friends') {
+      ctlProfileMode.value = 'friends-modal';
+    }
+
+    function currentProfile() {
+      return PLAYER_DIR[state.activeUserKey] || PLAYER_DIR.own;
+    }
+
+    function applyIcons() {
+      document.querySelectorAll('[data-lucide]').forEach((el) => {
+        el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+      });
+    }
+
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function avatarMarkup(profile, sizePx) {
+      const toneCls = profile.tone === 'sand' ? 'prf-avatar prf-avatar--sand' : profile.tone === 'teal' ? 'prf-avatar prf-avatar--teal' : 'prf-avatar';
+      const styleStr = sizePx ? `style="width:${sizePx}px;height:${sizePx}px;font-size:${Math.round(sizePx * 0.34)}px;"` : '';
+      if (profile.isOwn && state.useSamplePhoto) {
+        return `<span class="${toneCls}" ${styleStr}><img src="./profile-assets/sample-avatar.png" alt="${profile.name}"></span>`;
+      }
+      return `<span class="${toneCls}" ${styleStr}>${profile.initials}</span>`;
+    }
+
+    function navigateBack() {
+      if (fromParam === 'home') location.href = './home.html';
+      else if (fromParam === 'calendar') location.href = './calendar.html';
+      else if (fromParam === 'view-training') location.href = './view-training.html';
+      else if (fromParam === 'invite') location.href = './training-invite.html';
+      else if (fromParam === 'notifications') location.href = './notifications.html';
+      else if (!currentProfile().isOwn) {
+        state.activeUserKey = 'own';
+        ctlProfileMode.value = 'own';
+        renderAll();
+      } else {
+        location.href = './home.html';
+      }
+    }
+
+    function renderTopbar() {
+      const p = currentProfile();
+      if (!p.isOwn) {
+        mobileTopbar.innerHTML = `
+          <button type="button" class="icon-btn icon-btn--back" id="btn-prf-back" aria-label="Back">
+            <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
+          </button>
+          <h1 class="prf-topbar__title">${p.name}'s profile</h1>
+          <button type="button" class="icon-btn" id="btn-open-friends-search" aria-label="Find friends">
+            <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+          </button>
+        `;
+      } else {
+        mobileTopbar.innerHTML = `
+          <a href="./design-training.html?from=profile" class="icon-btn" aria-label="Design a new training">
+            <span class="ui-icon" data-lucide="plus" aria-hidden="true"></span>
+          </a>
+          <h1 class="prf-topbar__title">Profile</h1>
+          <div class="prf-topbar__right">
+            <button type="button" class="icon-btn" id="btn-open-friends-search" aria-label="Find friends">
+              <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+            </button>
+            <a href="./settings.html" class="icon-btn" aria-label="Settings">
+              <span class="ui-icon" data-lucide="settings" aria-hidden="true"></span>
+            </a>
+          </div>
+        `;
+      }
+    }
+
+    function renderSide() {
+      const p = currentProfile();
+      const hideShuttle = ctlShuttle.value === 'hide';
+      const isFriend = state.friendsList.includes(p.id);
+      const isBlocked = state.blockedUsers.includes(p.id);
+
+      const actionButtons = p.isOwn
+        ? `
+          <div class="prf-cta-row">
+            <a href="./edit-profile.html" class="btn-pill-ghost">
+              <span class="ui-icon" data-lucide="pencil" aria-hidden="true"></span>
+              <span>Edit profile</span>
+            </a>
+            <button type="button" class="btn-pill-ghost" id="btn-share-profile">
+              <span class="ui-icon" data-lucide="share-2" aria-hidden="true"></span>
+              <span>Share profile</span>
+            </button>
+          </div>
+        `
+        : isBlocked
+          ? `
+            <div class="prf-cta-row">
+              <span class="rb-blocked-pill" style="justify-content:center;">You blocked this player</span>
+              <button type="button" class="btn-pill-ghost" id="btn-unblock-profile">
+                <span>Unblock</span>
+              </button>
+            </div>
+          `
+          : `
+            <div class="prf-cta-row">
+              <a href="./design-training.html?from=profile" class="btn-pill-mint">
+                <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+                <span>Invite to train</span>
+              </a>
+              <button type="button" class="btn-pill-ghost" id="btn-toggle-friend">
+                <span class="ui-icon" data-lucide="${isFriend ? 'user-check' : 'user-plus'}" aria-hidden="true"></span>
+                <span>${isFriend ? 'Friends \u2713' : 'Add friend'}</span>
+              </button>
+            </div>
+          `;
+
+      const streakDotsHtml = NOV_2026_DOTS.map((kind) => {
+        if (kind === 'empty') return `<span class="prf-day-dot prf-day-dot--empty" aria-hidden="true"></span>`;
+        if (kind === 'active') return `<span class="prf-day-dot prf-day-dot--active" title="Active day"></span>`;
+        if (kind === 'today') return `<span class="prf-day-dot prf-day-dot--today" title="Today"></span>`;
+        return `<span class="prf-day-dot" aria-hidden="true"></span>`;
+      }).join('');
+
+      const friendsPreviewRows = state.friendsList.map((fid) => {
+        const f = PLAYER_DIR[fid];
+        if (!f) return '';
+        const avCls = f.tone === 'sand' ? 'avatar avatar--sand' : f.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+        const fPresCls = f.presence === 'idle' ? 'prf-online-dot prf-online-dot--idle' : 'prf-online-dot prf-online-dot--active';
+        const fPresLabel = f.presence === 'idle' ? 'Idle' : 'Active';
+        return `
+          <a href="./profile.html?user=${f.id}&from=home" class="prf-friend-row" data-jump-user="${f.id}">
+            <span class="prf-friend-avatar-wrap">
+              <span class="${avCls}">${f.initials}</span>
+              <span class="${fPresCls}" title="${fPresLabel}" aria-hidden="true"></span>
+            </span>
+            <span>
+              <strong style="display:block;font-size:0.90625rem;">${f.name} <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">@${f.handle}</span></strong>
+              <span style="font-size:0.78125rem;color:var(--text-muted);">${f.level} &middot; ${fPresLabel}</span>
+            </span>
+            <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+          </a>
+        `;
+      }).join('');
+
+      const effectivePresence = p.isOwn ? ctlPresence.value : p.presence;
+      const dotClass = effectivePresence === 'idle' ? 'prf-online-dot prf-online-dot--idle' : 'prf-online-dot prf-online-dot--active';
+      const presLabel = effectivePresence === 'idle' ? 'Idle' : 'Active';
+
+      sideCol.innerHTML = `
+        <section class="card prf-hero-card ${hideShuttle ? 'no-shuttle' : ''}" aria-label="Player summary">
+          <img class="prf-hero-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
+          ${!p.isOwn ? `
+            <div>
+              <button type="button" class="btn-pill-ghost btn-pill-ghost--back" id="btn-back-own" style="min-height:34px;padding:4px 12px;font-size:0.78125rem;">
+                <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+                <span>Back</span>
+              </button>
+            </div>
+          ` : ''}
+          <div class="prf-identity">
+            <span class="prf-avatar-box">
+              ${avatarMarkup(p)}
+              <span class="${dotClass}" title="${presLabel}" aria-hidden="true"></span>
+            </span>
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+                <h2 class="prf-name">${p.name}</h2>
+                <button type="button" class="prf-presence-pill ${effectivePresence === 'idle' ? 'prf-presence-pill--idle' : ''}" id="btn-toggle-presence" title="Toggle Active / Idle status">
+                  <span class="prf-presence-pill__dot" aria-hidden="true"></span>
+                  <span>${presLabel}</span>
+                </button>
+              </div>
+              <p class="prf-subtitle tabular">@${p.handle} &middot; ${p.activitiesCount} Activities &middot; ${p.level}</p>
+            </div>
+          </div>
+
+          <div class="prf-stats-lines">
+            <div class="prf-streak-line tabular">
+              <span class="ui-icon" data-lucide="flame" aria-hidden="true"></span>
+              <span>${p.streakWeeks} week streak</span>
+            </div>
+            <div class="prf-meta-line tabular">
+              <button type="button" class="prf-inline-link" id="btn-open-friends-list">
+                <strong>${p.isOwn ? state.friendsList.length : p.friendsCount}</strong>
+                <span>friends</span>
+              </button>
+              <span>&middot;</span>
+              <span><strong>${p.courtTime}</strong> court time</span>
+            </div>
+          </div>
+
+          ${actionButtons}
+        </section>
+
+        ${!p.isOwn ? `
+          <section class="card rb-safety-card" aria-labelledby="rb-safety-heading">
+            <h3 class="prf-kicker" id="rb-safety-heading">Report or block</h3>
+            <div class="rb-safety-actions">
+              <button type="button" class="btn-pill-ghost" id="btn-open-report" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                <span class="ui-icon" data-lucide="flag" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Report player</span>
+              </button>
+              ${!isBlocked ? `
+                <button type="button" class="btn-pill-danger" id="btn-open-block" style="min-height:38px;padding:0 14px;font-size:0.8125rem;">
+                  <span class="ui-icon" data-lucide="user-x" style="--icon-size:14px;" aria-hidden="true"></span>
+                  <span>Block player</span>
+                </button>
+              ` : ''}
+              <a href="./reports-blocks.html" class="link-action" style="min-height:36px;font-size:0.8125rem;">Manage blocked players</a>
+            </div>
+          </section>
+        ` : ''}
+
+        <section class="card prf-streak-card" aria-labelledby="prf-streak-heading">
+          <div class="prf-streak-head">
+            <h3 class="prf-kicker" id="prf-streak-heading">Streak</h3>
+            <span class="tabular">This month &middot; Nov 2026</span>
+          </div>
+          <div class="prf-streak-body">
+            <div class="prf-flame-badge">
+              <span class="ui-icon" data-lucide="flame" aria-hidden="true"></span>
+              <span class="prf-flame-num tabular">${p.streakWeeks}</span>
+              <span class="prf-flame-label">Weeks</span>
+            </div>
+            <div class="prf-cal-dots">
+              <div class="prf-cal-weekdays">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div class="prf-cal-grid">${streakDotsHtml}</div>
+              <p class="prf-streak-foot tabular">${p.activeDays} active days this month</p>
+            </div>
+          </div>
+        </section>
+
+        ${p.isOwn ? `
+          <section class="card prf-friends-card" aria-labelledby="prf-friends-heading">
+            <div class="prf-streak-head">
+              <h3 class="prf-kicker" id="prf-friends-heading">Friends (${state.friendsList.length})</h3>
+              <button type="button" class="link-action" id="btn-find-friends-inline" style="min-height:28px;font-size:0.78125rem;">Find friends +</button>
+            </div>
+            <div class="prf-friend-list">${friendsPreviewRows}</div>
+          </section>
+        ` : ''}
+      `;
+    }
+
+    function buildProgressChartSvg(points) {
+      const w = 320;
+      const h = 132;
+      const padL = 10;
+      const padR = 46;
+      const padT = 14;
+      const padB = 22;
+      const innerW = w - padL - padR;
+      const innerH = h - padT - padB;
+      const maxVal = 28;
+
+      const coords = points.map((val, idx) => {
+        const x = padL + (idx / (points.length - 1)) * innerW;
+        const y = padT + innerH - (Math.min(maxVal, val) / maxVal) * innerH;
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), val };
+      });
+
+      const linePath = coords.map((c, idx) => `${idx === 0 ? 'M' : 'L'} ${c.x} ${c.y}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x} ${padT + innerH} L ${coords[0].x} ${padT + innerH} Z`;
+      const yMid = padT + innerH * 0.5;
+      const yBot = padT + innerH;
+
+      const dotsHtml = coords.map((c, idx) => {
+        const isSel = idx === state.selectedWeekIdx;
+        return `
+          <circle cx="${c.x}" cy="${c.y}" r="${isSel ? 5.2 : 3.6}"
+            fill="${isSel ? '#8FE9D1' : '#0C2747'}"
+            stroke="${isSel ? '#0C2747' : '#8FE9D1'}"
+            stroke-width="2"
+            data-week-idx="${idx}"
+            style="cursor:pointer;" />
+        `;
+      }).join('');
+
+      return `
+        <svg class="prf-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Past 12 weeks training hours chart">
+          <defs>
+            <linearGradient id="prf-area-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#14B8A6" stop-opacity="0.45" />
+              <stop offset="1" stop-color="#066B6E" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${padL + innerW}" y2="${padT}" stroke="rgba(247,250,249,0.12)" stroke-dasharray="3 3" />
+          <line x1="${padL}" y1="${yMid}" x2="${padL + innerW}" y2="${yMid}" stroke="rgba(247,250,249,0.12)" stroke-dasharray="3 3" />
+          <line x1="${padL}" y1="${yBot}" x2="${padL + innerW}" y2="${yBot}" stroke="rgba(247,250,249,0.18)" />
+          <path d="${areaPath}" fill="url(#prf-area-grad)" />
+          <path d="${linePath}" fill="none" stroke="#8FE9D1" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+          ${dotsHtml}
+          <text x="${padL + innerW + 6}" y="${padT + 4}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">28h 0m</text>
+          <text x="${padL + innerW + 6}" y="${yMid + 3}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">14h 0m</text>
+          <text x="${padL + innerW + 6}" y="${yBot + 3}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">0h 0m</text>
+          <text x="${padL + 6}" y="${h - 4}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">SEP</text>
+          <text x="${padL + innerW * 0.45}" y="${h - 4}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">OCT</text>
+          <text x="${padL + innerW * 0.85}" y="${h - 4}" fill="rgba(247,250,249,0.68)" font-size="9" font-weight="700">NOV</text>
+        </svg>
+      `;
+    }
+
+    function formatHoursVal(hrs) {
+      const h = Math.floor(hrs);
+      const m = Math.round((hrs - h) * 60);
+      return `${h}h ${m}m`;
+    }
+
+    function renderMain() {
+      const p = currentProfile();
+      const tabsHtml = `
+        <div class="prf-tabs" role="tablist" aria-label="Profile sections">
+          <button type="button" class="prf-tab ${state.activeTab === 'progress' ? 'is-active' : ''}" data-prf-tab="progress" role="tab" aria-selected="${state.activeTab === 'progress'}">
+            <span class="ui-icon" data-lucide="chart-no-axes-column" aria-hidden="true"></span>
+            <span>Progress</span>
+          </button>
+          <button type="button" class="prf-tab ${state.activeTab === 'activities' ? 'is-active' : ''}" data-prf-tab="activities" role="tab" aria-selected="${state.activeTab === 'activities'}">
+            <span class="ui-icon" data-lucide="activity" aria-hidden="true"></span>
+            <span>Activities</span>
+          </button>
+          <button type="button" class="prf-tab ${state.activeTab === 'learning' ? 'is-active' : ''}" data-prf-tab="learning" role="tab" aria-selected="${state.activeTab === 'learning'}">
+            <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+            <span>Learning</span>
+          </button>
+        </div>
+      `;
+
+      let panelHtml = '';
+      if (state.activeTab === 'progress') {
+        const series = PROGRESS_SERIES[state.progressFilter] || PROGRESS_SERIES.all;
+        const wkHours = series.points[state.selectedWeekIdx] || 0;
+        panelHtml = `
+          <section class="card prf-progress-card" aria-label="Training progress">
+            <div class="prf-filter-pills" role="group" aria-label="Filter progress by session type">
+              <button type="button" class="prf-filter-pill ${state.progressFilter === 'all' ? 'is-active' : ''}" data-prog-filter="all">
+                <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+                <span>All Trainings</span>
+              </button>
+              <button type="button" class="prf-filter-pill ${state.progressFilter === 'solo' ? 'is-active' : ''}" data-prog-filter="solo">
+                <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+                <span>Solo</span>
+              </button>
+              <button type="button" class="prf-filter-pill ${state.progressFilter === 'group' ? 'is-active' : ''}" data-prog-filter="group">
+                <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+                <span>Group</span>
+              </button>
+            </div>
+
+            <h3 class="prf-kicker">This week</h3>
+            <div class="prf-week-metrics tabular">
+              <div>
+                <span class="prf-metric__label">Time</span>
+                <span class="prf-metric__val">${series.time}</span>
+              </div>
+              <div>
+                <span class="prf-metric__label">Sessions</span>
+                <span class="prf-metric__val">${series.sessions}</span>
+              </div>
+              <div>
+                <span class="prf-metric__label">Drills</span>
+                <span class="prf-metric__val">${series.drills}</span>
+              </div>
+            </div>
+
+            <div class="prf-chart-head">
+              <span>Past 12 weeks</span>
+              <span class="prf-chart-tip tabular">Week ${state.selectedWeekIdx + 1}: ${formatHoursVal(wkHours)}</span>
+            </div>
+            <div class="prf-chart-wrap">
+              ${buildProgressChartSvg(series.points)}
+            </div>
+
+            <button type="button" class="btn-pill-ghost" id="btn-see-all-activities" style="width:100%;justify-content:center;">
+              <span>See all ${p.isOwn ? 'your' : `${p.name}'s`} activities</span>
+              <span class="ui-icon" data-lucide="arrow-right" aria-hidden="true"></span>
+            </button>
+          </section>
+        `;
+      } else if (state.activeTab === 'activities') {
+        const q = state.activitySearch.trim().toLowerCase();
+        const filtered = ACTIVITIES.filter((a) => {
+          if (state.activityFilter !== 'all' && a.kind !== state.activityFilter) return false;
+          return !q || a.title.toLowerCase().includes(q) || a.withText.toLowerCase().includes(q);
+        });
+
+        const cardsHtml = filtered.length ? filtered.map((a) => `
+          <article class="prf-activity-card">
+            <div class="prf-activity-top">
+              ${avatarMarkup(p, 36)}
+              <div class="prf-activity-who">
+                <div class="prf-activity-head-line">
+                  <strong style="font-size:0.90625rem;">${p.name}</strong>
+                  <span class="chip chip--mint" style="min-height:22px;padding:1px 8px;font-size:0.70rem;">${a.badge}</span>
+                </div>
+                <span style="font-size:0.78125rem;color:var(--text-muted);">${a.when} &middot; ${a.withText}</span>
+              </div>
+            </div>
+            <h3 class="prf-activity-title">
+              <a href="./view-training.html?from=profile" class="card-cover-link">${a.title}</a>
+            </h3>
+            <div class="prf-activity-stats tabular">
+              <div>
+                <span class="prf-metric__label">Time</span>
+                <strong style="font-size:0.875rem;">${a.time}</strong>
+              </div>
+              <div>
+                <span class="prf-metric__label">Drills</span>
+                <strong style="font-size:0.875rem;">${a.drills}</strong>
+              </div>
+              <div>
+                <span class="prf-metric__label">${a.statLabel}</span>
+                <strong style="font-size:0.875rem;color:var(--mint);">${a.statVal}</strong>
+              </div>
+            </div>
+          </article>
+        `).join('') : `
+          <div class="ntf-empty-card">
+            <span class="ntf-empty-icon" aria-hidden="true">
+              <span class="ui-icon" data-lucide="activity" aria-hidden="true"></span>
+            </span>
+            <h3 class="ntf-empty-title">No matching activities</h3>
+            <p class="ntf-empty-copy">Try clearing your search or switching between All Trainings, Solo, and Group.</p>
+          </div>
+        `;
+
+        panelHtml = `
+          <div class="prf-search-row">
+            <div class="wiz-search-field">
+              <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+              <input type="text" id="prf-activity-search" placeholder="Search and filter your activities" value="${state.activitySearch}">
+            </div>
+          </div>
+          <div class="prf-filter-pills" role="group" aria-label="Filter activities by type">
+            <button type="button" class="prf-filter-pill ${state.activityFilter === 'all' ? 'is-active' : ''}" data-act-filter="all">
+              <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
+              <span>All Trainings</span>
+            </button>
+            <button type="button" class="prf-filter-pill ${state.activityFilter === 'solo' ? 'is-active' : ''}" data-act-filter="solo">
+              <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
+              <span>Solo</span>
+            </button>
+            <button type="button" class="prf-filter-pill ${state.activityFilter === 'group' ? 'is-active' : ''}" data-act-filter="group">
+              <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
+              <span>Group</span>
+            </button>
+          </div>
+          <div class="prf-activity-list">${cardsHtml}</div>
+        `;
+      } else {
+        const insights = LEARNING_INSIGHTS.filter((item) => state.learningFilter === 'all' || item.category === state.learningFilter);
+        panelHtml = `
+          <section class="card prf-learning-card" aria-labelledby="prf-learning-title">
+            <div>
+              <h3 class="prf-kicker" id="prf-learning-title">Smashi Learning Profile</h3>
+              <p class="prf-subtitle" style="margin-top:6px;">Patterns and insights Smashi has learned from ${p.isOwn ? 'your' : `${p.name}'s`} completed sessions.</p>
+            </div>
+            <div class="prf-filter-pills" role="group" aria-label="Filter learning insights">
+              <button type="button" class="prf-filter-pill ${state.learningFilter === 'all' ? 'is-active' : ''}" data-learn-filter="all">All</button>
+              <button type="button" class="prf-filter-pill ${state.learningFilter === 'drill' ? 'is-active' : ''}" data-learn-filter="drill">High-completion</button>
+              <button type="button" class="prf-filter-pill ${state.learningFilter === 'intensity' ? 'is-active' : ''}" data-learn-filter="intensity">Intensity</button>
+              <button type="button" class="prf-filter-pill ${state.learningFilter === 'challenge' ? 'is-active' : ''}" data-learn-filter="challenge">Challenges</button>
+            </div>
+            <div class="prf-insight-list">
+              ${insights.map((ins) => `
+                <article class="prf-insight-item">
+                  <span class="prf-insight-kicker ${ins.tone === 'sand' ? 'prf-insight-kicker--sand' : ''}">${ins.kicker}</span>
+                  <p class="prf-insight-text">${ins.text}</p>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      mainCol.innerHTML = `${tabsHtml}${panelHtml}`;
+    }
+
+    function renderFriendsModal() {
+      const isFind = state.friendModalTab === 'find';
+      ftabFriends.classList.toggle('is-active', !isFind);
+      ftabFriends.setAttribute('aria-selected', String(!isFind));
+      ftabFind.classList.toggle('is-active', isFind);
+      ftabFind.setAttribute('aria-selected', String(isFind));
+      friendsModalTitle.textContent = isFind ? 'Find friends' : 'Friends';
+
+      if (!isFind) {
+        const q = state.friendListSearch.trim().toLowerCase();
+        const rows = state.friendsList
+          .map((id) => PLAYER_DIR[id])
+          .filter((f) => f && (!q || f.name.toLowerCase().includes(q)));
+
+        friendsModalContent.innerHTML = `
+          <div class="wiz-search-field">
+            <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+            <input type="text" id="modal-friends-search" placeholder="Search nickname or email" value="${state.friendListSearch}">
+          </div>
+          <p class="ep-section-label">YOUR FRIENDS &middot; ${rows.length}</p>
+          <div class="prf-friend-list">
+            ${rows.map((f) => {
+              const avCls = f.tone === 'sand' ? 'avatar avatar--sand' : f.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+              const fPresCls = f.presence === 'idle' ? 'prf-online-dot prf-online-dot--idle' : 'prf-online-dot prf-online-dot--active';
+              const fPresLabel = f.presence === 'idle' ? 'Idle' : 'Active';
+              return `
+                <a href="./profile.html?user=${f.id}&from=home" class="prf-friend-row" data-jump-user="${f.id}">
+                  <span class="prf-friend-avatar-wrap">
+                    <span class="${avCls}">${f.initials}</span>
+                    <span class="${fPresCls}" title="${fPresLabel}" aria-hidden="true"></span>
+                  </span>
+                  <span>
+                    <strong style="display:block;font-size:0.9375rem;">${f.name} <span style="font-size:0.75rem;color:var(--text-muted);font-weight:600;">@${f.handle}</span></strong>
+                    <span style="font-size:0.8125rem;color:var(--text-muted);">${f.level} &middot; ${fPresLabel}</span>
+                  </span>
+                  <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
+                </a>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const q = state.findQuery.trim().toLowerCase();
+        const matches = q.length >= 2
+          ? DISCOVER_DIRECTORY.filter((d) => d.name.toLowerCase().includes(q) || d.emailMatch.toLowerCase().includes(q))
+          : [];
+
+        friendsModalContent.innerHTML = `
+          <p class="field-hint" style="margin:0;">Search by nickname or email. Email is match-only and never shown.</p>
+          <div class="wiz-search-field">
+            <span class="ui-icon" data-lucide="search" aria-hidden="true"></span>
+            <input type="text" id="modal-find-input" placeholder="Nickname or email" value="${state.findQuery}">
+          </div>
+          ${q.length < 2
+            ? `<p class="field-hint" style="margin:0;">Type at least 2 characters to search (try &ldquo;ki&rdquo;, &ldquo;sa&rdquo;, or &ldquo;smashi&rdquo;).</p>`
+            : matches.length
+              ? `<div class="prf-friend-list">
+                  ${matches.map((d) => {
+                    const avCls = d.tone === 'sand' ? 'avatar avatar--sand' : d.tone === 'teal' ? 'avatar avatar--teal' : 'avatar';
+                    const isBlk = state.blockedUsers.includes(d.id);
+                    const isFr = state.friendsList.includes(d.id);
+                    let trailingControl = '';
+                    if (isBlk) {
+                      trailingControl = `<span class="rb-blocked-pill">You blocked this player</span>`;
+                    } else if (isFr) {
+                      trailingControl = `<a href="./profile.html?user=${d.id}" data-jump-user="${d.id}" class="link-action" style="min-height:34px;font-size:0.8125rem;">Friends</a>`;
+                    } else {
+                      trailingControl = `
+                        <button type="button" class="${d.sent ? 'btn-pill-ghost' : 'btn-pill-mint'}" data-add-discover="${d.id}" style="min-height:34px;padding:4px 12px;font-size:0.78125rem;">
+                          <span>${d.sent ? 'Sent' : 'Add friend'}</span>
+                        </button>
+                      `;
+                    }
+                    return `
+                      <div class="prf-friend-row">
+                        <span class="${avCls}">${d.initials}</span>
+                        <span>
+                          <strong style="display:block;font-size:0.9375rem;">${d.name}</strong>
+                          <span style="font-size:0.8125rem;color:var(--text-muted);">${d.level}</span>
+                        </span>
+                        ${trailingControl}
+                      </div>
+                    `;
+                  }).join('')}
+                </div>`
+              : `<p class="field-hint" style="margin:0;">No players found matching &ldquo;${state.findQuery}&rdquo;.</p>`}
+        `;
+      }
+
+      applyIcons();
+
+      const friendsSearchEl = document.getElementById('modal-friends-search');
+      if (friendsSearchEl) {
+        friendsSearchEl.addEventListener('input', (e) => {
+          state.friendListSearch = e.target.value;
+          renderFriendsModal();
+          const re = document.getElementById('modal-friends-search');
+          if (re) { re.focus(); re.setSelectionRange(re.value.length, re.value.length); }
+        });
+      }
+
+      const findInputEl = document.getElementById('modal-find-input');
+      if (findInputEl) {
+        findInputEl.addEventListener('input', (e) => {
+          state.findQuery = e.target.value;
+          renderFriendsModal();
+          const re = document.getElementById('modal-find-input');
+          if (re) { re.focus(); re.setSelectionRange(re.value.length, re.value.length); }
+        });
+      }
+
+      friendsModalContent.querySelectorAll('[data-jump-user]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          state.activeUserKey = a.dataset.jumpUser;
+          friendsModal.close();
+          renderAll();
+          setToast(`Viewing ${currentProfile().name}'s profile.`);
+        });
+      });
+
+      friendsModalContent.querySelectorAll('[data-add-discover]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const item = DISCOVER_DIRECTORY.find((d) => d.id === btn.dataset.addDiscover);
+          if (item && !item.sent) {
+            item.sent = true;
+            renderFriendsModal();
+            setToast(`Friend request sent to ${item.name}.`);
+          }
+        });
+      });
+    }
+
+    function openFriendsModal(tab) {
+      state.friendModalTab = tab || 'friends';
+      renderFriendsModal();
+      if (friendsModal && friendsModal.showModal) friendsModal.showModal();
+    }
+
+    function bindEvents() {
+      const btnBack = document.getElementById('btn-prf-back');
+      const btnBackOwn = document.getElementById('btn-back-own');
+      const btnShare = document.getElementById('btn-share-profile');
+      const btnToggleFriend = document.getElementById('btn-toggle-friend');
+      const btnOpenFriends = document.getElementById('btn-open-friends-list');
+      const btnFindInline = document.getElementById('btn-find-friends-inline');
+      const btnTopSearch = document.getElementById('btn-open-friends-search');
+      const btnSeeAll = document.getElementById('btn-see-all-activities');
+      const actSearchInput = document.getElementById('prf-activity-search');
+
+      if (btnBack) btnBack.addEventListener('click', navigateBack);
+      if (btnBackOwn) btnBackOwn.addEventListener('click', navigateBack);
+
+      const btnPresence = document.getElementById('btn-toggle-presence');
+      if (btnPresence) {
+        btnPresence.addEventListener('click', () => {
+          const p = currentProfile();
+          if (p.isOwn) {
+            ctlPresence.value = ctlPresence.value === 'active' ? 'idle' : 'active';
+          } else {
+            p.presence = p.presence === 'active' ? 'idle' : 'active';
+          }
+          renderAll();
+          const nowState = p.isOwn ? ctlPresence.value : p.presence;
+          setToast(`Status indicator set to ${nowState === 'idle' ? 'Idle (orange)' : 'Active (green)'}.`);
+        });
+      }
+
+      if (btnShare) {
+        btnShare.addEventListener('click', () => {
+          setToast('Profile share link copied for Smashi preview.');
+        });
+      }
+
+      if (btnToggleFriend) {
+        btnToggleFriend.addEventListener('click', () => {
+          const p = currentProfile();
+          const idx = state.friendsList.indexOf(p.id);
+          if (idx >= 0) {
+            state.friendsList.splice(idx, 1);
+            setToast(`Removed ${p.name} from friends.`);
+          } else {
+            state.friendsList.push(p.id);
+            setToast(`Added ${p.name} as a friend.`);
+          }
+          renderAll();
+        });
+      }
+
+      if (btnOpenFriends) btnOpenFriends.addEventListener('click', () => openFriendsModal('friends'));
+      if (btnFindInline) btnFindInline.addEventListener('click', () => openFriendsModal('find'));
+      if (btnTopSearch) btnTopSearch.addEventListener('click', () => openFriendsModal('find'));
+
+      if (btnSeeAll) {
+        btnSeeAll.addEventListener('click', () => {
+          state.activeTab = 'activities';
+          renderAll();
+        });
+      }
+
+      if (actSearchInput) {
+        actSearchInput.addEventListener('input', (e) => {
+          state.activitySearch = e.target.value;
+          renderMain();
+          applyIcons();
+          bindEvents();
+          const re = document.getElementById('prf-activity-search');
+          if (re) { re.focus(); re.setSelectionRange(re.value.length, re.value.length); }
+        });
+      }
+
+      mainCol.querySelectorAll('[data-prf-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.prfTab;
+          renderAll();
+        });
+      });
+
+      mainCol.querySelectorAll('[data-prog-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.progressFilter = btn.dataset.progFilter;
+          renderAll();
+        });
+      });
+
+      mainCol.querySelectorAll('[data-act-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activityFilter = btn.dataset.actFilter;
+          renderAll();
+        });
+      });
+
+      mainCol.querySelectorAll('[data-learn-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.learningFilter = btn.dataset.learnFilter;
+          renderAll();
+        });
+      });
+
+      mainCol.querySelectorAll('[data-week-idx]').forEach((dot) => {
+        dot.addEventListener('click', () => {
+          state.selectedWeekIdx = Number(dot.dataset.weekIdx);
+          renderMain();
+          applyIcons();
+          bindEvents();
+        });
+      });
+
+      sideCol.querySelectorAll('[data-jump-user]').forEach((a) => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          state.activeUserKey = a.dataset.jumpUser;
+          renderAll();
+          setToast(`Viewing ${currentProfile().name}'s profile.`);
+        });
+      });
+
+      document.querySelectorAll('[data-action]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+
+      const btnOpenReport = document.getElementById('btn-open-report');
+      if (btnOpenReport) {
+        btnOpenReport.addEventListener('click', () => {
+          const p = currentProfile();
+          document.getElementById('report-modal-title').textContent = `Report ${p.name}`;
+          inpReportReason.value = '';
+          inpReportDetails.value = '';
+          btnSubmitReport.disabled = true;
+          document.querySelectorAll('[data-reason-pick]').forEach((c) => c.classList.remove('is-active'));
+          if (reportModal && reportModal.showModal) reportModal.showModal();
+        });
+      }
+
+      const btnOpenBlock = document.getElementById('btn-open-block');
+      if (btnOpenBlock) {
+        btnOpenBlock.addEventListener('click', () => {
+          const p = currentProfile();
+          blockModalTitle.textContent = `Block ${p.name}?`;
+          blockModalCopy.textContent = 'Blocking removes your friendship and pending requests. Unblocking will not restore them. Shared training records are not deleted.';
+          if (blockModal && blockModal.showModal) blockModal.showModal();
+        });
+      }
+
+      const btnUnblockProfile = document.getElementById('btn-unblock-profile');
+      if (btnUnblockProfile) {
+        btnUnblockProfile.addEventListener('click', () => {
+          const p = currentProfile();
+          state.blockedUsers = state.blockedUsers.filter((id) => id !== p.id);
+          renderAll();
+          setToast(`Unblocked ${p.name}. You can send a new friend request afterwards.`);
+        });
+      }
+    }
+
+    function syncRoleViewport(force) {
+      const isMobileRole = ctlRole.value === 'mobile';
+      const autoOpt = ctlViewport.querySelector('option[value="auto"]');
+      if (autoOpt) autoOpt.disabled = isMobileRole;
+      if (force || (isMobileRole && ctlViewport.value === 'auto')) {
+        ctlViewport.value = isMobileRole ? 'mobile-390' : 'auto';
+      }
+    }
+
+    function updateDesktopScale() {
+      if (ctlViewport.value === 'desktop-1280') {
+        const avail = Math.max(280, stage.clientWidth - 32);
+        const scale = Math.min(1, avail / 1280);
+        appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+        appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+      } else {
+        appViewport.style.removeProperty('--desktop-scale');
+        appViewport.style.marginBottom = '';
+      }
+    }
+
+    function syncPreviewHarness() {
+      syncRoleViewport(false);
+      const vp = ctlViewport.value;
+      stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+      if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+      else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+      else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+      const showDock = currentProfile().isOwn;
+      bottomDock.hidden = !showDock;
+      desktopAdminLink.hidden = ctlRole.value !== 'web-admin';
+      const isMob = vp === 'mobile-390' || vp === 'mobile-320' || ctlRole.value === 'mobile';
+      friendsModal.classList.toggle('smashi-dialog--mobile', isMob);
+      reportModal.classList.toggle('smashi-dialog--mobile', isMob);
+      blockModal.classList.toggle('smashi-dialog--mobile', isMob);
+      updateDesktopScale();
+    }
+
+    function renderAll() {
+      renderTopbar();
+      renderSide();
+      renderMain();
+      applyIcons();
+      bindEvents();
+      syncPreviewHarness();
+    }
+
+    document.getElementById('web-btn-find-friends').addEventListener('click', () => openFriendsModal('find'));
+    document.getElementById('close-friends-modal').addEventListener('click', () => friendsModal.close());
+    friendsModal.addEventListener('click', (e) => {
+      if (e.target === friendsModal) friendsModal.close();
+    });
+    ftabFriends.addEventListener('click', () => {
+      state.friendModalTab = 'friends';
+      renderFriendsModal();
+    });
+    ftabFind.addEventListener('click', () => {
+      state.friendModalTab = 'find';
+      renderFriendsModal();
+    });
+
+    ctlViewport.addEventListener('change', () => {
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 synthetic fixtures only.');
+    });
+    ctlRole.addEventListener('change', () => {
+      syncRoleViewport(true);
+      syncPreviewHarness();
+      setToast('Preview updated \u2014 switched Surface / Role.');
+    });
+    document.getElementById('close-report-modal').addEventListener('click', () => reportModal.close());
+    document.getElementById('cancel-report-modal').addEventListener('click', () => reportModal.close());
+    reportModal.addEventListener('click', (e) => { if (e.target === reportModal) reportModal.close(); });
+
+    document.querySelectorAll('[data-reason-pick]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('[data-reason-pick]').forEach((c) => c.classList.remove('is-active'));
+        chip.classList.add('is-active');
+        inpReportReason.value = chip.dataset.reasonPick;
+        btnSubmitReport.disabled = false;
+      });
+    });
+
+    inpReportReason.addEventListener('input', () => {
+      btnSubmitReport.disabled = !inpReportReason.value.trim();
+    });
+
+    reportForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!inpReportReason.value.trim()) return;
+      const p = currentProfile();
+      reportModal.close();
+      setToast(`Report submitted for ${p.name} (preview — moderation notes remain private).`);
+    });
+
+    document.getElementById('close-block-modal').addEventListener('click', () => blockModal.close());
+    document.getElementById('cancel-block-modal').addEventListener('click', () => blockModal.close());
+    blockModal.addEventListener('click', (e) => { if (e.target === blockModal) blockModal.close(); });
+    document.getElementById('confirm-block-modal').addEventListener('click', () => {
+      const p = currentProfile();
+      if (!state.blockedUsers.includes(p.id)) state.blockedUsers.push(p.id);
+      state.friendsList = state.friendsList.filter((id) => id !== p.id);
+      blockModal.close();
+      renderAll();
+      setToast(`Blocked ${p.name}. Friendship and pending requests removed.`);
+    });
+
+    ctlProfileMode.addEventListener('change', () => {
+      if (ctlProfileMode.value === 'own') {
+        state.activeUserKey = 'own';
+        renderAll();
+      } else if (ctlProfileMode.value === 'friend-alex') {
+        state.activeUserKey = 'alex';
+        renderAll();
+      } else if (ctlProfileMode.value === 'find-blocked') {
+        state.activeUserKey = 'own';
+        state.findQuery = 'majid';
+        renderAll();
+        openFriendsModal('find');
+      } else {
+        state.activeUserKey = 'own';
+        renderAll();
+        openFriendsModal('friends');
+      }
+    });
+    ctlPresence.addEventListener('change', () => {
+      renderAll();
+      setToast(`Presence indicator set to ${ctlPresence.value === 'idle' ? 'Idle (orange)' : 'Active (green)'}.`);
+    });
+    ctlShuttle.addEventListener('change', () => {
+      renderAll();
+      setToast('Preview updated \u2014 shuttlecock overlay toggled.');
+    });
+
+    window.addEventListener('resize', updateDesktopScale);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(updateDesktopScale).observe(appViewport);
+    }
+
+    syncRoleViewport(true);
+    renderAll();
+    if (tabParam === 'friends') {
+      openFriendsModal('friends');
+    }
+  </script>
+</body>
+</html>

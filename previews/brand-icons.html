@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Smashi Brand, Colors, App &amp; Web Icons — design preview</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/app-icon/web/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/app-icon/web/apple-touch-icon.png">
+  <link rel="stylesheet" href="./app-shell.css?v=41">
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .bi-page {
+      min-height: 100vh;
+      padding: 20px 16px 88px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .bi-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: 28px;
+    }
+
+    .bi-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bi-hero {
+      padding: 24px;
+      border-radius: 24px;
+      border: 1px solid var(--border-mint);
+      background:
+        radial-gradient(ellipse 80% 70% at 95% 10%, rgba(20, 184, 166, 0.24), transparent 62%),
+        rgba(6, 107, 110, 0.34);
+      backdrop-filter: blur(12px);
+      display: grid;
+      gap: 16px;
+    }
+
+    .bi-hero__row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .bi-hero__mark {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid rgba(143, 233, 209, 0.42);
+      box-shadow: 0 12px 26px rgba(12, 39, 71, 0.52);
+    }
+
+    .bi-kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mint);
+    }
+
+    .bi-title {
+      margin: 4px 0 6px;
+      font-size: clamp(1.375rem, 3.6vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--off-white);
+    }
+
+    .bi-sub {
+      margin: 0;
+      max-width: 74ch;
+      font-size: 0.90625rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .bi-jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bi-jump-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 233, 209, 0.34);
+      background: rgba(12, 39, 71, 0.58);
+      color: var(--off-white);
+      font-size: 0.78125rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-jump-pill:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.24);
+      color: var(--mint);
+    }
+
+    .bi-origin-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(12, 39, 71, 0.56);
+    }
+
+    .bi-origin-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.78125rem;
+      color: var(--text-secondary);
+    }
+
+    .bi-origin-info strong {
+      color: var(--mint);
+    }
+
+    .bi-origin-info code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(6, 107, 110, 0.34);
+      color: var(--off-white);
+      word-break: break-all;
+    }
+
+    .bi-origin-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bi-origin-pill {
+      min-height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(247, 250, 249, 0.22);
+      background: rgba(12, 39, 71, 0.65);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-origin-pill.is-active {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+      color: var(--mint);
+    }
+
+    .bi-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .bi-sec {
+      display: grid;
+      gap: 14px;
+      scroll-margin-top: 16px;
+    }
+
+    .bi-sec__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .bi-sec__title {
+      margin: 0;
+      font-size: 1.1875rem;
+      font-weight: 800;
+      color: var(--off-white);
+    }
+
+    .bi-sec__hint {
+      margin: 0;
+      font-size: 0.8125rem;
+      color: var(--text-secondary);
+    }
+
+    .bi-subsec-title {
+      margin: 6px 0 0;
+      font-size: 0.875rem;
+      font-weight: 800;
+      color: var(--mint);
+      letter-spacing: 0.02em;
+    }
+
+    /* Color Palette Grid */
+    .bi-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .bi-swatch-card {
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.62);
+      overflow: hidden;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .bi-swatch-hero {
+      min-height: 112px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(247, 250, 249, 0.12);
+    }
+
+    .bi-swatch-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bi-swatch-badge {
+      font-size: 0.6875rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .bi-swatch-name {
+      font-size: 1.0625rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .bi-swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      opacity: 0.92;
+    }
+
+    .bi-swatch-body {
+      padding: 12px 14px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .bi-swatch-desc {
+      margin: 0;
+      font-size: 0.75rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .bi-token-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .bi-token-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(6, 107, 110, 0.24);
+      color: var(--off-white);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-token-btn:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+    }
+
+    .bi-token-btn.is-copied {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-token-btn .ui-icon {
+      --icon-size: 12px;
+      color: var(--mint);
+    }
+
+    .bi-token-btn.is-copied .ui-icon {
+      color: var(--navy);
+    }
+
+    /* Semantic & Exception swatches */
+    .bi-sem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+      gap: 10px;
+    }
+
+    .bi-sem-card {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.56);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .bi-sem-dot {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 11px;
+      border: 1px solid rgba(247, 250, 249, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(12, 39, 71, 0.24);
+    }
+
+    .bi-sem-info {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      gap: 3px;
+    }
+
+    .bi-sem-title {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .bi-sem-desc {
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .bi-sem-val {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      justify-self: start;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border: 1px solid rgba(143, 233, 209, 0.24);
+      background: rgba(6, 107, 110, 0.24);
+      color: var(--mint);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-sem-val:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+      color: var(--off-white);
+    }
+
+    .bi-sem-val.is-copied {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-sem-val .ui-icon {
+      --icon-size: 11px;
+      flex: none;
+    }
+
+    /* Variant comparison cards */
+    .bi-variant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+
+    .bi-variant-card {
+      position: relative;
+      text-align: left;
+      padding: 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.62);
+      color: var(--off-white);
+      display: grid;
+      gap: 10px;
+      justify-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .bi-variant-card.is-selected {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.22);
+      box-shadow: 0 0 0 1px rgba(143, 233, 209, 0.36);
+    }
+
+    .bi-variant-open,
+    .bi-variant-copy {
+      position: absolute;
+      top: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(143, 233, 209, 0.3);
+      background: rgba(12, 39, 71, 0.82);
+      color: var(--mint);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-variant-open {
+      left: 9px;
+    }
+
+    .bi-variant-copy {
+      right: 9px;
+    }
+
+    .bi-variant-open:hover,
+    .bi-variant-copy:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
+    .bi-variant-copy.is-copied {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-variant-img-wrap {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(247, 250, 249, 0.14);
+      background-image:
+        linear-gradient(45deg, rgba(247, 250, 249, 0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(247, 250, 249, 0.08) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(247, 250, 249, 0.08) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(247, 250, 249, 0.08) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .bi-variant-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .bi-variant-name {
+      font-size: 0.84375rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .bi-variant-note {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    /* Live Simulators */
+    .bi-sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+    }
+
+    .bi-sim-card {
+      padding: 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.62);
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+
+    .bi-sim-card__title {
+      margin: 0;
+      font-size: 0.96875rem;
+      font-weight: 800;
+      color: var(--mint);
+    }
+
+    .bi-browser-mock {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(247, 250, 249, 0.16);
+    }
+
+    .bi-browser-mock--dark {
+      background: #0C2747;
+      color: #F7FAF9;
+    }
+
+    .bi-browser-mock--light {
+      background: #E8EEED;
+      color: #0C2747;
+    }
+
+    .bi-browser-tabs {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 8px 10px 0;
+      background: rgba(12, 39, 71, 0.35);
+    }
+
+    .bi-browser-mock--light .bi-browser-tabs {
+      background: rgba(12, 39, 71, 0.1);
+    }
+
+    .bi-browser-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 9px 9px 0 0;
+      font-size: 0.78125rem;
+      font-weight: 700;
+      background: rgba(6, 107, 110, 0.55);
+      color: #F7FAF9;
+    }
+
+    .bi-browser-mock--light .bi-browser-tab {
+      background: #F7FAF9;
+      color: #0C2747;
+    }
+
+    .bi-browser-tab img {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .bi-browser-bar {
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      opacity: 0.78;
+      border-top: 1px solid rgba(247, 250, 249, 0.12);
+    }
+
+    .bi-launcher-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .bi-wallpaper {
+      padding: 16px 10px;
+      border-radius: 16px;
+      display: grid;
+      justify-items: center;
+      gap: 7px;
+      border: 1px solid rgba(247, 250, 249, 0.14);
+    }
+
+    .bi-wallpaper--dark {
+      background: linear-gradient(160deg, #0C2747 0%, #066B6E 100%);
+      color: #F7FAF9;
+    }
+
+    .bi-wallpaper--light {
+      background: linear-gradient(160deg, #F7FAF9 0%, #F3EAD7 100%);
+      color: #0C2747;
+    }
+
+    .bi-app-icon-tile {
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(12, 39, 71, 0.42);
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .bi-mask-squircle { border-radius: 22.5%; }
+    .bi-mask-circle { border-radius: 50%; }
+    .bi-mask-rounded { border-radius: 14px; }
+    .bi-mask-teardrop { border-radius: 50% 50% 50% 10px; }
+
+    .bi-app-icon-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bi-adaptive-stack {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      box-shadow: 0 8px 18px rgba(12, 39, 71, 0.42);
+    }
+
+    .bi-adaptive-stack img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .bi-app-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .bi-og-preview {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-mint);
+      background: rgba(12, 39, 71, 0.8);
+    }
+
+    .bi-og-preview img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bi-og-meta {
+      padding: 10px 14px;
+      display: grid;
+      gap: 2px;
+      border-top: 1px solid rgba(143, 233, 209, 0.2);
+    }
+
+    /* Asset Gallery Grid */
+    .bi-asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+      gap: 14px;
+    }
+
+    .bi-asset-card {
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.56);
+      display: grid;
+      gap: 10px;
+      align-content: space-between;
+    }
+
+    .bi-asset-stage {
+      height: 92px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+      border: 1px solid rgba(247, 250, 249, 0.1);
+      background-image:
+        linear-gradient(45deg, rgba(247, 250, 249, 0.06) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(247, 250, 249, 0.06) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(247, 250, 249, 0.06) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(247, 250, 249, 0.06) 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
+    }
+
+    .bi-asset-stage img {
+      max-width: 72px;
+      max-height: 72px;
+      width: auto;
+      height: auto;
+      display: block;
+    }
+
+    .bi-asset-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--off-white);
+    }
+
+    .bi-asset-meta {
+      margin: 2px 0 0;
+      font-size: 0.72rem;
+      color: var(--mint);
+      font-weight: 700;
+    }
+
+    .bi-asset-desc {
+      margin: 4px 0 0;
+      font-size: 0.75rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    /* Action Bar: Copy Path Button + Open in New Tab Button */
+    .bi-asset-actions {
+      margin-top: 6px;
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .bi-copy-row {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 6px 6px 10px;
+      border-radius: 10px;
+      background: rgba(6, 107, 110, 0.22);
+      border: 1px solid rgba(143, 233, 209, 0.24);
+      text-align: left;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .bi-copy-row:hover {
+      border-color: var(--mint);
+      background: rgba(6, 107, 110, 0.36);
+    }
+
+    .bi-copy-row.is-copied {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.26);
+    }
+
+    .bi-asset-path {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.6875rem;
+      line-height: 1.35;
+      color: var(--off-white);
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
+
+    .bi-copy-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(143, 233, 209, 0.36);
+      background: rgba(12, 39, 71, 0.76);
+      color: var(--mint);
+      font-size: 0.6875rem;
+      font-weight: 700;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-copy-row:hover .bi-copy-btn {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
+    .bi-copy-row.is-copied .bi-copy-btn {
+      border-color: var(--mint);
+      background: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-open-btn {
+      flex: none;
+      width: 40px;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid rgba(143, 233, 209, 0.28);
+      background: rgba(12, 39, 71, 0.72);
+      color: var(--mint);
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-open-btn:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
+    .bi-copy-btn .ui-icon,
+    .bi-open-btn .ui-icon,
+    .bi-variant-copy .ui-icon,
+    .bi-variant-open .ui-icon,
+    .bi-custom-copy .ui-icon,
+    .bi-custom-open .ui-icon {
+      --icon-size: 14px;
+    }
+
+    .bi-custom-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+      gap: 10px;
+    }
+
+    .bi-custom-chip {
+      position: relative;
+      border-radius: 14px;
+      border: 1px solid var(--border-card);
+      background: rgba(12, 39, 71, 0.56);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+      overflow: hidden;
+    }
+
+    .bi-custom-chip:hover {
+      border-color: var(--mint);
+      background: rgba(6, 107, 110, 0.28);
+    }
+
+    .bi-custom-chip.is-copied {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.24);
+    }
+
+    .bi-custom-trigger {
+      width: 100%;
+      padding: 28px 10px 12px;
+      border: 0;
+      background: transparent;
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .bi-custom-trigger > .ui-icon {
+      --icon-size: 28px;
+      color: var(--mint);
+    }
+
+    .bi-custom-trigger span:last-child {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .bi-custom-open,
+    .bi-custom-copy {
+      position: absolute;
+      top: 7px;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(143, 233, 209, 0.26);
+      background: rgba(12, 39, 71, 0.76);
+      color: var(--mint);
+      display: grid;
+      place-items: center;
+      padding: 0;
+      text-decoration: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .bi-custom-open {
+      left: 7px;
+    }
+
+    .bi-custom-open:hover {
+      border-color: var(--mint);
+      background: rgba(20, 184, 166, 0.28);
+      color: var(--off-white);
+    }
+
+    .bi-custom-copy {
+      right: 7px;
+      pointer-events: none;
+    }
+
+    .bi-custom-chip.is-copied .bi-custom-copy {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: var(--navy);
+    }
+
+    .bi-splash-mock {
+      height: 196px;
+      border-radius: 18px;
+      border: 1px solid var(--border-mint);
+      background:
+        radial-gradient(ellipse 90% 80% at 50% 45%, rgba(20, 184, 166, 0.25), transparent 64%),
+        #0C2747;
+      display: grid;
+      place-items: center;
+      gap: 10px;
+      padding: 20px;
+    }
+
+    .bi-splash-mock img {
+      width: 78px;
+      height: 78px;
+      object-fit: contain;
+    }
+
+    /* Copy confirmation toast */
+    .bi-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      max-width: min(92vw, 720px);
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--mint);
+      background: rgba(12, 39, 71, 0.96);
+      box-shadow: 0 14px 32px rgba(6, 15, 30, 0.55);
+      color: var(--off-white);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .bi-toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bi-toast code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--mint);
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;">
+    <defs>
+      <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+        <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+  </svg>
+
+  <main class="bi-page">
+    <div class="bi-wrap">
+      <div class="bi-topbar">
+        <a href="../index.html" class="btn-pill-ghost btn-pill-ghost--back" style="text-decoration:none;">
+          <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+          <span>All Screens Index</span>
+        </a>
+        <div class="bi-pills">
+          <a href="./home.html" class="btn-pill-ghost" style="text-decoration:none;min-height:38px;padding:0 14px;font-size:0.8125rem;">Home Preview</a>
+          <a href="./splash-halo.html" class="btn-pill-ghost" style="text-decoration:none;min-height:38px;padding:0 14px;font-size:0.8125rem;">Splash Preview</a>
+        </div>
+      </div>
+
+      <section class="bi-hero">
+        <div class="bi-hero__row">
+          <img class="bi-hero__mark" src="../assets/app-icon/app-icon-1024.png" alt="Smashi primary 1024px app icon">
+          <div>
+            <div class="bi-kicker">Brand Identity &middot; Color System + Web &amp; Mobile Icons</div>
+            <h1 class="bi-title">Smashi Colors, Brand &amp; App Icons</h1>
+            <p class="bi-sub">
+              Fixed <strong>Smashi Dark</strong> color tokens (<code>design-system/tokens/colors.json</code>) and clean Web/Mobile icon exports derived from
+              <code>assets/brand/owner-reference/Smashi-logo.png</code> (795&times;822 RGBA).
+              Click any color token or asset <strong>Copy</strong> button to copy its value or complete domain URL, or click <strong>Open in new tab</strong> to inspect any image at full pixel size.
+            </p>
+          </div>
+        </div>
+
+        <nav class="bi-jump-nav" aria-label="Jump to section">
+          <a class="bi-jump-pill" href="#sec-palette">1. Color Palette</a>
+          <a class="bi-jump-pill" href="#sec-variants">2. Icon Conditions</a>
+          <a class="bi-jump-pill" href="#sec-sim">3. Context Simulators</a>
+          <a class="bi-jump-pill" href="#sec-web">4. Web Icons</a>
+          <a class="bi-jump-pill" href="#sec-mobile">5. Mobile Icons</a>
+          <a class="bi-jump-pill" href="#sec-ui-icons">6. Custom SVGs</a>
+        </nav>
+
+        <div class="bi-origin-bar">
+          <div class="bi-origin-info">
+            <strong>Copy domain prefix:</strong>
+            <code id="copy-prefix-readout"></code>
+          </div>
+          <div class="bi-origin-switch" role="group" aria-label="Choose domain prefix for copied asset URLs">
+            <button type="button" class="bi-origin-pill is-active" data-origin-mode="auto">Current Site (Auto)</button>
+            <button type="button" class="bi-origin-pill" data-origin-mode="pages">GitHub Pages</button>
+            <button type="button" class="bi-origin-pill" data-origin-mode="raw">GitHub Raw (dev)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1. Brand & Semantic Color Palette -->
+      <section class="bi-sec" id="sec-palette" aria-labelledby="heading-palette">
+        <div class="bi-sec__head">
+          <div>
+            <h2 class="bi-sec__title" id="heading-palette">1. Fixed Smashi Dark Color Palette (<code>colors.json</code> v2.0.0)</h2>
+            <p class="bi-sec__hint">Single fixed appearance across Web &amp; Mobile &mdash; click any HEX, RGB, or CSS variable pill to copy</p>
+          </div>
+          <div class="bi-asset-actions" style="margin-top:0;min-width:250px;">
+            <button type="button" class="bi-copy-row" data-copy-path="design-system/tokens/colors.json" aria-label="Copy full URL for colors.json">
+              <code class="bi-asset-path">design-system/tokens/colors.json</code>
+              <span class="bi-copy-btn" aria-hidden="true">
+                <span class="ui-icon" data-copy-icon></span>
+                <span class="bi-copy-label">Copy</span>
+              </span>
+            </button>
+            <a class="bi-open-btn" href="../design-system/tokens/colors.json" target="_blank" rel="noopener noreferrer" aria-label="Open colors.json in new tab" title="Open design-system/tokens/colors.json in new tab">
+              <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <h3 class="bi-subsec-title">Core 6 Brand Primitives</h3>
+        <div class="bi-palette-grid" id="brand-palette-grid"></div>
+
+        <h3 class="bi-subsec-title">Semantic Surfaces, Borders &amp; CTA Gradient</h3>
+        <div class="bi-sem-grid" id="semantic-palette-grid"></div>
+
+        <h3 class="bi-subsec-title">Approved Status, Intensity &amp; Validation Exceptions</h3>
+        <div class="bi-sem-grid" id="exception-palette-grid"></div>
+      </section>
+
+      <!-- 2. Condition / Background Variants Comparison -->
+      <section class="bi-sec" id="sec-variants" aria-labelledby="heading-variants">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-variants">2. Background &amp; Contrast Conditions (Click card to preview &bull; Top icons open full size or copy URL)</h2>
+          <p class="bi-sec__hint">Compare Halo Navy, Solid Navy, Deep Teal, Off White, Monochrome, and Transparent</p>
+        </div>
+        <div class="bi-variant-grid" id="variant-grid"></div>
+      </section>
+
+      <!-- 3. Live Context Simulators -->
+      <section class="bi-sec" id="sec-sim" aria-labelledby="heading-sim">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-sim">3. Real Context Simulators (Browser Tabs, iOS, Android Masks &amp; Social Share)</h2>
+          <p class="bi-sec__hint" id="active-variant-hint">Active simulator preview: Halo Navy (Default)</p>
+        </div>
+
+        <div class="bi-sim-grid">
+          <!-- Browser Tabs -->
+          <article class="bi-sim-card">
+            <h3 class="bi-sim-card__title">Web Browser Tabs (Favicon 16&times;16 &amp; 32&times;32)</h3>
+            <div class="bi-browser-mock bi-browser-mock--dark">
+              <div class="bi-browser-tabs">
+                <div class="bi-browser-tab">
+                  <img src="../assets/app-icon/web/favicon-32x32.png" alt="Smashi dark tab favicon">
+                  <span>Smashi &mdash; Training Planner</span>
+                </div>
+              </div>
+              <div class="bi-browser-bar">https://smashi.app/home</div>
+            </div>
+            <div class="bi-browser-mock bi-browser-mock--light">
+              <div class="bi-browser-tabs">
+                <div class="bi-browser-tab">
+                  <img src="../assets/app-icon/web/favicon-32x32.png" alt="Smashi light tab favicon">
+                  <span>Smashi &mdash; Training Planner</span>
+                </div>
+              </div>
+              <div class="bi-browser-bar">https://smashi.app/calendar</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:4px;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="../assets/app-icon/web/favicon-16x16.png" width="16" height="16" alt="16px favicon">
+                <span class="bi-sec__hint tabular">16px actual</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="../assets/app-icon/web/favicon-32x32.png" width="32" height="32" alt="32px favicon">
+                <span class="bi-sec__hint tabular">32px actual</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="../assets/app-icon/web/favicon-48x48.png" width="48" height="48" alt="48px favicon">
+                <span class="bi-sec__hint tabular">48px Google Search</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <img src="../assets/app-icon/web/favicon.svg" width="48" height="48" alt="SVG favicon">
+                <span class="bi-sec__hint">SVG container</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- iOS & Mobile Launchers -->
+          <article class="bi-sim-card">
+            <h3 class="bi-sim-card__title">iOS Squircle &amp; Expo Splash Screen</h3>
+            <div class="bi-launcher-row">
+              <div class="bi-wallpaper bi-wallpaper--dark">
+                <div class="bi-app-icon-tile bi-mask-squircle">
+                  <img class="sim-icon-img" src="../assets/app-icon/variants/variant-halo-navy-512.png" alt="iOS dark wallpaper preview">
+                </div>
+                <span class="bi-app-label">Smashi (Dark)</span>
+              </div>
+              <div class="bi-wallpaper bi-wallpaper--light">
+                <div class="bi-app-icon-tile bi-mask-squircle">
+                  <img class="sim-icon-img" src="../assets/app-icon/variants/variant-halo-navy-512.png" alt="iOS light wallpaper preview">
+                </div>
+                <span class="bi-app-label">Smashi (Light)</span>
+              </div>
+            </div>
+            <div class="bi-splash-mock">
+              <img src="../assets/app-icon/mobile/splash-icon-1024.png" alt="Expo Splash Icon">
+              <span class="bi-sec__hint" style="color:var(--mint);font-weight:700;">splash-icon-1024.png (Transparent mark on #0C2747)</span>
+            </div>
+          </article>
+
+          <!-- Android Adaptive Masks & Monochrome & Notification -->
+          <article class="bi-sim-card">
+            <h3 class="bi-sim-card__title">Android Adaptive Masks, Material You &amp; Push Notification</h3>
+            <div class="bi-launcher-row">
+              <div class="bi-wallpaper bi-wallpaper--dark">
+                <div class="bi-adaptive-stack bi-mask-circle">
+                  <img src="../assets/app-icon/android/ic_launcher_background.png" alt="">
+                  <img src="../assets/app-icon/android/ic_launcher_foreground.png" alt="Android Circle adaptive icon">
+                </div>
+                <span class="bi-app-label">Circle</span>
+              </div>
+              <div class="bi-wallpaper bi-wallpaper--dark">
+                <div class="bi-adaptive-stack bi-mask-squircle">
+                  <img src="../assets/app-icon/android/ic_launcher_background.png" alt="">
+                  <img src="../assets/app-icon/android/ic_launcher_foreground.png" alt="Android Squircle adaptive icon">
+                </div>
+                <span class="bi-app-label">Squircle</span>
+              </div>
+              <div class="bi-wallpaper bi-wallpaper--light">
+                <div class="bi-adaptive-stack bi-mask-rounded">
+                  <img src="../assets/app-icon/android/ic_launcher_background.png" alt="">
+                  <img src="../assets/app-icon/android/ic_launcher_foreground.png" alt="Android Rounded adaptive icon">
+                </div>
+                <span class="bi-app-label">Rounded</span>
+              </div>
+              <div class="bi-wallpaper bi-wallpaper--dark">
+                <div class="bi-adaptive-stack bi-mask-teardrop">
+                  <img src="../assets/app-icon/android/ic_launcher_background.png" alt="">
+                  <img src="../assets/app-icon/android/ic_launcher_foreground.png" alt="Android Teardrop adaptive icon">
+                </div>
+                <span class="bi-app-label">Teardrop</span>
+              </div>
+            </div>
+            <div class="bi-launcher-row">
+              <div class="bi-wallpaper bi-wallpaper--dark" style="padding:12px;">
+                <div class="bi-app-icon-tile bi-mask-circle" style="background:rgba(143,233,209,0.22);">
+                  <img src="../assets/app-icon/android/ic_launcher_monochrome.png" style="width:82%;height:82%;object-fit:contain;" alt="Android 13+ Material You Monochrome">
+                </div>
+                <span class="bi-app-label">Android 13+ Monochrome</span>
+              </div>
+              <div class="bi-wallpaper bi-wallpaper--dark" style="padding:12px;">
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:rgba(12,39,71,0.86);border:1px solid rgba(247,250,249,0.2);">
+                  <img src="../assets/app-icon/android/ic_notification.png" width="22" height="22" alt="Notification status icon">
+                  <span style="font-size:0.75rem;font-weight:700;">Session starts in 30m</span>
+                </div>
+                <span class="bi-app-label">Status Bar (96px white)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Social OG Preview -->
+          <article class="bi-sim-card">
+            <h3 class="bi-sim-card__title">Web Social Share Card (Open Graph / WhatsApp / Slack)</h3>
+            <div class="bi-og-preview">
+              <img src="../assets/app-icon/web/og-image-1200x630.png" alt="Smashi 1200x630 Open Graph preview">
+              <div class="bi-og-meta">
+                <strong style="font-size:0.875rem;color:var(--off-white);">Smashi &mdash; AI Badminton Training &amp; Session Planner</strong>
+                <span style="font-size:0.75rem;color:var(--text-secondary);">smashi.app &middot; 1200&times;630 PNG</span>
+              </div>
+            </div>
+            <div class="bi-asset-actions">
+              <button type="button" class="bi-copy-row" data-copy-path="assets/app-icon/web/og-image-1200x630.png" aria-label="Copy full URL for og-image-1200x630.png">
+                <code class="bi-asset-path">assets/app-icon/web/og-image-1200x630.png</code>
+                <span class="bi-copy-btn" aria-hidden="true">
+                  <span class="ui-icon" data-copy-icon></span>
+                  <span class="bi-copy-label">Copy</span>
+                </span>
+              </button>
+              <a class="bi-open-btn" href="../assets/app-icon/web/og-image-1200x630.png" target="_blank" rel="noopener noreferrer" aria-label="Open og-image-1200x630.png in new tab" title="Open actual size (1200×630) in new tab">
+                <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. Web Asset Inventory -->
+      <section class="bi-sec" id="sec-web" aria-labelledby="heading-web">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-web">4. Web Package (<code>assets/app-icon/web/</code> &rarr; <code>public/</code>)</h2>
+          <p class="bi-sec__hint">Favicons, Apple Touch Icon, PWA &amp; Maskable, Windows Tile, Monochrome, Manifest</p>
+        </div>
+        <div class="bi-asset-grid" id="web-asset-grid"></div>
+      </section>
+
+      <!-- 5. Mobile iOS + Android Inventory -->
+      <section class="bi-sec" id="sec-mobile" aria-labelledby="heading-mobile">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-mobile">5. Mobile Package (iOS AppIcon &amp; Android Adaptive / Mipmaps)</h2>
+          <p class="bi-sec__hint">Expo app.json / Xcode Assets.xcassets / Android res/drawable-nodpi &amp; mipmap-*</p>
+        </div>
+        <div class="bi-asset-grid" id="mobile-asset-grid"></div>
+      </section>
+
+      <!-- 6. Custom UI & Badminton SVG Library -->
+      <section class="bi-sec" id="sec-ui-icons" aria-labelledby="heading-ui-icons">
+        <div class="bi-sec__head">
+          <h2 class="bi-sec__title" id="heading-ui-icons">6. In-App Custom Badminton SVGs (<code>previews/icons/custom/</code>)</h2>
+          <p class="bi-sec__hint">23 custom badminton SVGs shared alongside 99 Lucide SVGs (Click icon to copy full URL, or top-left icon to open full size)</p>
+        </div>
+        <div class="bi-custom-grid" id="custom-svg-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="bi-toast" id="copy-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const PAGES_BASE = 'https://majidramzi.github.io/badminton-smashi-ui/';
+    const RAW_BASE = 'https://raw.githubusercontent.com/majidramzi/badminton-smashi-ui/dev/';
+    const COPY_ICON_URL = 'url("./icons/lucide/copy.svg?v=41")';
+    const CHECK_ICON_URL = 'url("./icons/lucide/check.svg?v=41")';
+    const OPEN_ICON_URL = 'url("./icons/lucide/external-link.svg?v=41")';
+
+    const BRAND_COLORS = [
+      {
+        name: 'Navy',
+        role: 'Primary Canvas',
+        hex: '#0C2747',
+        rgb: 'rgb(12, 39, 71)',
+        cssVar: 'var(--navy)',
+        fg: '#F7FAF9',
+        badgeBg: 'rgba(247, 250, 249, 0.14)',
+        desc: 'Primary brand navy — deep blue foundation, fixed canvas background, and high-contrast text on Teal/Mint pills.'
+      },
+      {
+        name: 'Deep Teal',
+        role: 'Surface & Halo',
+        hex: '#066B6E',
+        rgb: 'rgb(6, 107, 110)',
+        cssVar: 'var(--deep-teal)',
+        fg: '#F7FAF9',
+        badgeBg: 'rgba(247, 250, 249, 0.16)',
+        desc: 'Deep teal accent — frosted glass card tint (`rgba(6,107,110,0.30)`) and radial backdrop halo foundation.'
+      },
+      {
+        name: 'Teal',
+        role: 'Primary Accent',
+        hex: '#14B8A6',
+        rgb: 'rgb(20, 184, 166)',
+        cssVar: 'var(--teal)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.16)',
+        desc: 'Primary interactive accent and start stop of the primary CTA gradient (`#14B8A6` → `#8FE9D1`).'
+      },
+      {
+        name: 'Mint',
+        role: 'Highlight & Focus',
+        hex: '#8FE9D1',
+        rgb: 'rgb(143, 233, 209)',
+        cssVar: 'var(--mint)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.14)',
+        desc: 'Light mint — links, active tab & card borders, 2px keyboard focus rings, and end stop of primary CTA gradient.'
+      },
+      {
+        name: 'Off White',
+        role: 'Primary Text',
+        hex: '#F7FAF9',
+        rgb: 'rgb(247, 250, 249)',
+        cssVar: 'var(--off-white)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.10)',
+        desc: 'Off white — crisp primary text, headings, and icon strokes across Navy and Deep Teal surfaces.'
+      },
+      {
+        name: 'Warm Sand',
+        role: 'Warm Callouts',
+        hex: '#F3EAD7',
+        rgb: 'rgb(243, 234, 215)',
+        cssVar: 'var(--warm-sand)',
+        fg: '#0C2747',
+        badgeBg: 'rgba(12, 39, 71, 0.10)',
+        desc: 'Warm sand — mobile training-creation highlights, ghost button accents, and warm callouts.'
+      }
+    ];
+
+    const SEMANTIC_TOKENS = [
+      { title: 'CTA Gradient', val: 'linear-gradient(90deg, #14B8A6, #8FE9D1)', cssVar: 'linear-gradient(90deg, var(--teal), var(--mint))', desc: 'Primary pill fill across auth & app shell', previewBg: 'linear-gradient(90deg, #14B8A6, #8FE9D1)' },
+      { title: 'Surface Card', val: 'rgba(6, 107, 110, 0.30)', cssVar: 'var(--surface-card)', desc: 'Standard frosted glass card fill', previewBg: 'linear-gradient(135deg, rgba(6, 107, 110, 0.30), rgba(6, 107, 110, 0.30)), #0C2747' },
+      { title: 'Surface Strong', val: 'rgba(6, 107, 110, 0.42)', cssVar: 'var(--surface-card-strong)', desc: 'Elevated or selected card surface', previewBg: 'linear-gradient(135deg, rgba(6, 107, 110, 0.42), rgba(6, 107, 110, 0.42)), #0C2747' },
+      { title: 'Surface Soft', val: 'rgba(12, 39, 71, 0.56)', cssVar: 'var(--surface-card-soft)', desc: 'Recessed surface & chip container', previewBg: 'linear-gradient(135deg, rgba(12, 39, 71, 0.56), rgba(12, 39, 71, 0.56)), #066B6E' },
+      { title: 'Surface Dock', val: 'rgba(12, 39, 71, 0.88)', cssVar: 'var(--surface-dock)', desc: 'Bottom dock & floating sheet backing', previewBg: 'rgba(12, 39, 71, 0.88)' },
+      { title: 'Border Mint', val: 'rgba(143, 233, 209, 0.38)', cssVar: 'var(--border-mint)', desc: 'Active / interactive highlight outline', previewBg: '#0C2747', border: '2px solid rgba(143, 233, 209, 0.72)' },
+      { title: 'Text Secondary', val: 'rgba(247, 250, 249, 0.78)', cssVar: 'var(--text-secondary)', desc: 'Secondary labels & metadata copy', previewBg: 'rgba(247, 250, 249, 0.78)' },
+      { title: 'Text Muted', val: 'rgba(247, 250, 249, 0.68)', cssVar: 'var(--text-muted)', desc: 'Captions, placeholders & timestamps', previewBg: 'rgba(247, 250, 249, 0.68)' }
+    ];
+
+    const EXCEPTION_TOKENS = [
+      { title: 'Presence Active', val: '#22C55E', desc: 'Profile & friend Active status dot', previewBg: '#22C55E' },
+      { title: 'Idle / Moderate Intensity', val: '#FB923C', desc: 'Idle dot & Moderate training border', previewBg: '#FB923C' },
+      { title: 'Moderate Label Text', val: '#FDBA74', desc: 'Idle & Moderate sub-label text', previewBg: '#FDBA74' },
+      { title: 'Hard Intensity', val: '#EF4444', desc: 'Hard intensity indicator tone', previewBg: '#EF4444' },
+      { title: 'Validation / Hard Border', val: '#F87171', desc: 'Hard selected border & error border', previewBg: '#F87171' },
+      { title: 'Validation / Hard Text', val: '#FCA5A5', desc: 'Inline error & Hard label text', previewBg: '#FCA5A5' },
+      { title: 'Too-Weak Meter', val: '#FF8080', desc: 'Password too-weak warning (Auth)', previewBg: '#FF8080' }
+    ];
+
+    const VARIANTS = [
+      {
+        id: 'halo-navy',
+        name: 'Halo Navy (Default)',
+        note: 'Deep Navy + subtle Deep Teal radial halo',
+        path: 'assets/app-icon/variants/variant-halo-navy-512.png',
+        src: '../assets/app-icon/variants/variant-halo-navy-512.png'
+      },
+      {
+        id: 'solid-navy',
+        name: 'Solid Navy',
+        note: 'Flat #0C2747 minimal contrast',
+        path: 'assets/app-icon/variants/variant-solid-navy-512.png',
+        src: '../assets/app-icon/variants/variant-solid-navy-512.png'
+      },
+      {
+        id: 'deep-teal',
+        name: 'Deep Teal Glow',
+        note: 'Richer #066B6E gradient backdrop',
+        path: 'assets/app-icon/variants/variant-deep-teal-512.png',
+        src: '../assets/app-icon/variants/variant-deep-teal-512.png'
+      },
+      {
+        id: 'off-white',
+        name: 'Off White (Light)',
+        note: '#F7FAF9 backdrop + soft drop shadow',
+        path: 'assets/app-icon/variants/variant-off-white-512.png',
+        src: '../assets/app-icon/variants/variant-off-white-512.png'
+      },
+      {
+        id: 'mono-dark',
+        name: 'Monochrome Mint',
+        note: 'Flat #8FE9D1 silhouette on Halo Navy',
+        path: 'assets/app-icon/variants/variant-monochrome-dark-512.png',
+        src: '../assets/app-icon/variants/variant-monochrome-dark-512.png'
+      },
+      {
+        id: 'mono-light',
+        name: 'Monochrome Navy',
+        note: 'Flat #0C2747 silhouette on Off White',
+        path: 'assets/app-icon/variants/variant-monochrome-light-512.png',
+        src: '../assets/app-icon/variants/variant-monochrome-light-512.png'
+      },
+      {
+        id: 'transparent',
+        name: 'Transparent Mark',
+        note: 'Pure RGBA S-mark, zero background',
+        path: 'assets/app-icon/variants/variant-transparent-mark-512.png',
+        src: '../assets/app-icon/variants/variant-transparent-mark-512.png'
+      }
+    ];
+
+    const WEB_ASSETS = [
+      { title: 'favicon.ico (Multi-size)', meta: '16, 32, 48px ICO', desc: 'Legacy & desktop browser default icon.', path: 'assets/app-icon/web/favicon.ico', img: '../assets/app-icon/web/favicon-48x48.png' },
+      { title: 'favicon.svg', meta: '128×128 SVG', desc: 'Modern crisp browser tab icon (embedded raster).', path: 'assets/app-icon/web/favicon.svg', img: '../assets/app-icon/web/favicon.svg' },
+      { title: 'favicon-16x16.png', meta: '16×16 PNG', desc: '8× supersampled small browser tab mark.', path: 'assets/app-icon/web/favicon-16x16.png', img: '../assets/app-icon/web/favicon-16x16.png' },
+      { title: 'favicon-32x32.png', meta: '32×32 PNG', desc: 'Retina browser tab & bookmark icon.', path: 'assets/app-icon/web/favicon-32x32.png', img: '../assets/app-icon/web/favicon-32x32.png' },
+      { title: 'favicon-48x48.png', meta: '48×48 PNG', desc: 'Google Search SERP & shortcut icon.', path: 'assets/app-icon/web/favicon-48x48.png', img: '../assets/app-icon/web/favicon-48x48.png' },
+      { title: 'apple-touch-icon.png', meta: '180×180 PNG', desc: 'iOS Safari Add-to-Home-Screen icon (opaque).', path: 'assets/app-icon/web/apple-touch-icon.png', img: '../assets/app-icon/web/apple-touch-icon.png' },
+      { title: 'icon-192.png', meta: '192×192 PNG', desc: 'PWA standard Android Chrome icon.', path: 'assets/app-icon/web/icon-192.png', img: '../assets/app-icon/web/icon-192.png' },
+      { title: 'icon-512.png', meta: '512×512 PNG', desc: 'PWA install splash & store icon.', path: 'assets/app-icon/web/icon-512.png', img: '../assets/app-icon/web/icon-512.png' },
+      { title: 'icon-maskable-192.png', meta: '192×192 PNG', desc: 'PWA maskable safe-zone (56% logo scale).', path: 'assets/app-icon/web/icon-maskable-192.png', img: '../assets/app-icon/web/icon-maskable-192.png' },
+      { title: 'icon-maskable-512.png', meta: '512×512 PNG', desc: 'PWA maskable high-res safe-zone.', path: 'assets/app-icon/web/icon-maskable-512.png', img: '../assets/app-icon/web/icon-maskable-512.png' },
+      { title: 'mstile-150x150.png', meta: '150×150 PNG', desc: 'Windows / Edge pinned tile (browserconfig.xml).', path: 'assets/app-icon/web/mstile-150x150.png', img: '../assets/app-icon/web/mstile-150x150.png' },
+      { title: 'monochrome-mark-512.png', meta: '512×512 PNG', desc: 'Navy #0C2747 silhouette for light surfaces.', path: 'assets/app-icon/web/monochrome-mark-512.png', img: '../assets/app-icon/web/monochrome-mark-512.png' },
+      { title: 'monochrome-light-512.png', meta: '512×512 PNG', desc: 'Off-White #F7FAF9 silhouette for dark surfaces.', path: 'assets/app-icon/web/monochrome-light-512.png', img: '../assets/app-icon/web/monochrome-light-512.png' },
+      { title: 'og-image-1200x630.png', meta: '1200×630 PNG', desc: 'Open Graph social preview card with Montserrat.', path: 'assets/app-icon/web/og-image-1200x630.png', img: '../assets/app-icon/web/og-image-1200x630.png' }
+    ];
+
+    const MOBILE_ASSETS = [
+      { title: 'app-icon-1024.png', meta: '1024×1024 PNG', desc: 'Expo `icon.png` & Apple App Store master.', path: 'assets/app-icon/app-icon-1024.png', img: '../assets/app-icon/app-icon-1024.png' },
+      { title: 'app-icon-512.png', meta: '512×512 PNG', desc: 'Google Play Store listing icon.', path: 'assets/app-icon/app-icon-512.png', img: '../assets/app-icon/app-icon-512.png' },
+      { title: 'ic_launcher_foreground.png', meta: '432×432 RGBA', desc: 'Android Adaptive foreground (56% safe zone).', path: 'assets/app-icon/android/ic_launcher_foreground.png', img: '../assets/app-icon/android/ic_launcher_foreground.png' },
+      { title: 'ic_launcher_background.png', meta: '432×432 PNG', desc: 'Android Adaptive Halo Navy backdrop.', path: 'assets/app-icon/android/ic_launcher_background.png', img: '../assets/app-icon/android/ic_launcher_background.png' },
+      { title: 'ic_launcher_monochrome.png', meta: '432×432 RGBA', desc: 'Android 13+ Material You themed layer.', path: 'assets/app-icon/android/ic_launcher_monochrome.png', img: '../assets/app-icon/android/ic_launcher_monochrome.png' },
+      { title: 'ic_notification.png', meta: '96×96 RGBA', desc: 'Pure white Android push notification icon.', path: 'assets/app-icon/android/ic_notification.png', img: '../assets/app-icon/android/ic_notification.png' },
+      { title: 'splash-icon-1024.png', meta: '1024×1024 RGBA', desc: 'Expo Splash screen transparent logo mark.', path: 'assets/app-icon/mobile/splash-icon-1024.png', img: '../assets/app-icon/mobile/splash-icon-1024.png' },
+      { title: 'mipmap-xxxhdpi/ic_launcher', meta: '192×192 PNG', desc: 'Legacy Android density set (mdpi 48 → xxxhdpi 192 + round).', path: 'assets/app-icon/android/mipmap-xxxhdpi/ic_launcher.png', img: '../assets/app-icon/android/mipmap-xxxhdpi/ic_launcher.png' },
+      { title: 'ios/AppIcon-180.png', meta: '180×180 (+ 10 iOS sizes)', desc: 'iOS AppIcon @3x (full 11-icon Xcode set in ios/).', path: 'assets/app-icon/ios/AppIcon-180.png', img: '../assets/app-icon/ios/AppIcon-180.png' }
+    ];
+
+    const CUSTOM_SVGS = [
+      'shuttlecock', 'multi-shuttle', 'players-2', 'players-3', 'players-4',
+      'focus-technique', 'focus-tactics', 'focus-match',
+      'court-front', 'court-mid', 'court-back', 'court-full',
+      'shot-smash', 'shot-drop', 'shot-clear', 'shot-drive', 'shot-net', 'shot-lift', 'shot-serve', 'shot-backhand', 'shot-defence',
+      'hand-left', 'hand-right'
+    ];
+
+    let activeVariant = VARIANTS[0].id;
+    let originMode = 'auto';
+    let toastTimer = null;
+
+    function getRepoBaseUrl() {
+      if (originMode === 'pages') return PAGES_BASE;
+      if (originMode === 'raw') return RAW_BASE;
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return new URL('../', window.location.href).href;
+      }
+      return PAGES_BASE;
+    }
+
+    function resolveFullUrl(repoRelativePath) {
+      const clean = String(repoRelativePath || '').replace(/^\/+/, '');
+      return new URL(clean, getRepoBaseUrl()).href;
+    }
+
+    function updateOriginReadout() {
+      const readout = document.getElementById('copy-prefix-readout');
+      if (readout) readout.textContent = getRepoBaseUrl();
+      document.querySelectorAll('[data-origin-mode]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.originMode === originMode);
+      });
+      document.querySelectorAll('[data-copy-path]').forEach((el) => {
+        const full = resolveFullUrl(el.dataset.copyPath);
+        el.title = `Click to copy: ${full}`;
+      });
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // fall back to execCommand below
+        }
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (err) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function showCopyToast(value, prefixLabel = 'Copied:') {
+      const toast = document.getElementById('copy-toast');
+      if (!toast) return;
+      toast.innerHTML = '';
+      const icon = document.createElement('span');
+      icon.className = 'ui-icon';
+      icon.style.cssText = '--icon-size:16px;color:var(--mint);';
+      icon.style.setProperty('--icon', CHECK_ICON_URL);
+      const label = document.createElement('span');
+      label.textContent = prefixLabel;
+      const code = document.createElement('code');
+      code.textContent = value;
+      toast.append(icon, label, code);
+      toast.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2400);
+    }
+
+    function flashCopiedElement(el) {
+      if (!el) return;
+      const target = el.closest('.bi-custom-chip') || el;
+      target.classList.add('is-copied');
+      const icons = target.querySelectorAll('[data-copy-icon]');
+      icons.forEach((ic) => ic.style.setProperty('--icon', CHECK_ICON_URL));
+      const label = target.querySelector('.bi-copy-label');
+      if (label) label.textContent = 'Copied';
+
+      clearTimeout(target._copyResetTimer);
+      target._copyResetTimer = setTimeout(() => {
+        target.classList.remove('is-copied');
+        icons.forEach((ic) => ic.style.setProperty('--icon', COPY_ICON_URL));
+        if (label) label.textContent = 'Copy';
+      }, 1700);
+    }
+
+    async function handleCopyTrigger(el) {
+      if (el.dataset.copyValue) {
+        const val = el.dataset.copyValue;
+        await copyToClipboard(val);
+        flashCopiedElement(el);
+        showCopyToast(val, 'Copied:');
+        return;
+      }
+      const rel = el.dataset.copyPath;
+      if (!rel) return;
+      const fullUrl = resolveFullUrl(rel);
+      await copyToClipboard(fullUrl);
+      flashCopiedElement(el);
+      showCopyToast(fullUrl, 'Copied URL:');
+    }
+
+    function renderPalette() {
+      const brandGrid = document.getElementById('brand-palette-grid');
+      brandGrid.innerHTML = BRAND_COLORS.map((c) => `
+        <article class="bi-swatch-card">
+          <div class="bi-swatch-hero" style="background:${c.hex};color:${c.fg};">
+            <div class="bi-swatch-top">
+              <span class="bi-swatch-badge" style="background:${c.badgeBg};color:${c.fg};">${c.role}</span>
+              <span class="bi-swatch-hex">${c.hex}</span>
+            </div>
+            <div class="bi-swatch-name">${c.name}</div>
+          </div>
+          <div class="bi-swatch-body">
+            <p class="bi-swatch-desc">${c.desc}</p>
+            <div class="bi-token-pills">
+              <button type="button" class="bi-token-btn" data-copy-value="${c.hex}" title="Copy HEX ${c.hex}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.hex}</span>
+              </button>
+              <button type="button" class="bi-token-btn" data-copy-value="${c.cssVar}" title="Copy CSS variable ${c.cssVar}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.cssVar}</span>
+              </button>
+              <button type="button" class="bi-token-btn" data-copy-value="${c.rgb}" title="Copy RGB ${c.rgb}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${c.rgb}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      const renderSemList = (id, list) => {
+        const el = document.getElementById(id);
+        el.innerHTML = list.map((s) => `
+          <article class="bi-sem-card">
+            <div class="bi-sem-dot" style="background:${s.previewBg};${s.border ? 'border:' + s.border + ';' : ''}" aria-hidden="true"></div>
+            <div class="bi-sem-info">
+              <span class="bi-sem-title">${s.title}</span>
+              <span class="bi-sem-desc">${s.desc}</span>
+              <button type="button" class="bi-sem-val" data-copy-value="${s.val}" title="Copy ${s.val}">
+                <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+                <span>${s.val}</span>
+              </button>
+            </div>
+          </article>
+        `).join('');
+      };
+
+      renderSemList('semantic-palette-grid', SEMANTIC_TOKENS);
+      renderSemList('exception-palette-grid', EXCEPTION_TOKENS);
+    }
+
+    function renderVariants() {
+      const grid = document.getElementById('variant-grid');
+      grid.innerHTML = VARIANTS.map((v) => `
+        <article class="bi-variant-card ${v.id === activeVariant ? 'is-selected' : ''}" data-pick-variant="${v.id}">
+          <a class="bi-variant-open" href="${v.src}" target="_blank" rel="noopener noreferrer" aria-label="Open ${v.name} (512×512) in new tab" title="Open actual size (512×512) in new tab">
+            <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+          </a>
+          <button type="button" class="bi-variant-copy" data-copy-path="${v.path}" aria-label="Copy full URL for ${v.name}">
+            <span class="ui-icon" data-copy-icon aria-hidden="true"></span>
+          </button>
+          <span class="bi-variant-img-wrap">
+            <img src="${v.src}" alt="${v.name}">
+          </span>
+          <span class="bi-variant-name">${v.name}</span>
+          <span class="bi-variant-note">${v.note}</span>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-pick-variant]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-copy-path], a')) return;
+          activeVariant = card.dataset.pickVariant;
+          const v = VARIANTS.find((x) => x.id === activeVariant);
+          if (v) {
+            document.querySelectorAll('.sim-icon-img').forEach((img) => { img.src = v.src; });
+            document.getElementById('active-variant-hint').textContent = `Active simulator preview: ${v.name}`;
+          }
+          renderVariants();
+          wireActionIcons(grid);
+          updateOriginReadout();
+        });
+      });
+    }
+
+    function renderAssetCards(containerId, list) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = list.map((item) => `
+        <article class="bi-asset-card">
+          <div>
+            <div class="bi-asset-stage">
+              <img src="${item.img}" alt="${item.title}">
+            </div>
+            <h3 class="bi-asset-title" style="margin-top:10px;">${item.title}</h3>
+            <p class="bi-asset-meta tabular">${item.meta}</p>
+            <p class="bi-asset-desc">${item.desc}</p>
+          </div>
+          <div class="bi-asset-actions">
+            <button type="button" class="bi-copy-row" data-copy-path="${item.path}" aria-label="Copy full URL for ${item.title}">
+              <code class="bi-asset-path">${item.path}</code>
+              <span class="bi-copy-btn" aria-hidden="true">
+                <span class="ui-icon" data-copy-icon></span>
+                <span class="bi-copy-label">Copy</span>
+              </span>
+            </button>
+            <a class="bi-open-btn" href="../${item.path}" target="_blank" rel="noopener noreferrer" aria-label="Open ${item.title} in new tab" title="Open actual size (${item.meta}) in new tab">
+              <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+            </a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderCustomSvgs() {
+      const el = document.getElementById('custom-svg-grid');
+      el.innerHTML = CUSTOM_SVGS.map((name) => `
+        <article class="bi-custom-chip">
+          <a class="bi-custom-open" href="./icons/custom/${name}.svg" target="_blank" rel="noopener noreferrer" aria-label="Open ${name}.svg in new tab" title="Open ${name}.svg in new tab">
+            <span class="ui-icon" data-open-icon aria-hidden="true"></span>
+          </a>
+          <button type="button" class="bi-custom-trigger" data-copy-path="previews/icons/custom/${name}.svg" aria-label="Copy full URL for ${name}.svg">
+            <span class="ui-icon" data-custom-icon="${name}" aria-hidden="true"></span>
+            <span>${name}.svg</span>
+          </button>
+          <span class="bi-custom-copy" aria-hidden="true">
+            <span class="ui-icon" data-copy-icon></span>
+          </span>
+        </article>
+      `).join('');
+    }
+
+    function wireActionIcons(root = document) {
+      root.querySelectorAll('[data-copy-icon]').forEach((el) => {
+        el.style.setProperty('--icon', COPY_ICON_URL);
+      });
+      root.querySelectorAll('[data-open-icon]').forEach((el) => {
+        el.style.setProperty('--icon', OPEN_ICON_URL);
+      });
+      root.querySelectorAll('[data-copy-path], [data-copy-value]').forEach((el) => {
+        if (el.dataset.copyBound === '1') return;
+        el.dataset.copyBound = '1';
+        el.addEventListener('click', (e) => {
+          e.stopPropagation();
+          handleCopyTrigger(el);
+        });
+      });
+      root.querySelectorAll('a[target="_blank"]').forEach((a) => {
+        if (a.dataset.openBound === '1') return;
+        a.dataset.openBound = '1';
+        a.addEventListener('click', (e) => e.stopPropagation());
+      });
+    }
+
+    document.querySelectorAll('[data-origin-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        originMode = btn.dataset.originMode;
+        updateOriginReadout();
+      });
+    });
+
+    renderPalette();
+    renderVariants();
+    renderAssetCards('web-asset-grid', WEB_ASSETS);
+    renderAssetCards('mobile-asset-grid', MOBILE_ASSETS);
+    renderCustomSvgs();
+    wireActionIcons();
+    updateOriginReadout();
+
+    document.querySelectorAll('[data-lucide]').forEach((el) => {
+      el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=41")`);
+    });
+    document.querySelectorAll('[data-custom-icon]').forEach((el) => {
+      el.style.setProperty('--icon', `url("./icons/custom/${el.dataset.customIcon}.svg?v=41")`);
+    });
+  </script>
+</body>
+</html>

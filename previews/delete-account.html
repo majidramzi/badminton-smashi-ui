@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Delete your Smashi account &mdash; Smashi</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/app-icon/web/favicon.svg">
+  <link rel="stylesheet" href="./app-shell.css?v=46">
+</head>
+<body>
+  <aside class="preview-toolbar" aria-label="Preview controls">
+    <div class="preview-toolbar__inner">
+      <div class="preview-nav-links">
+        <a class="preview-nav-link" href="../index.html">&larr; All Screens</a>
+        <a class="preview-nav-link" href="./settings.html">&larr; Settings</a>
+        <a class="preview-nav-link" href="./privacy.html">Privacy</a>
+        <a class="preview-nav-link" href="./terms.html">Terms</a>
+        <a class="preview-nav-link" href="./support.html">Support</a>
+      </div>
+      <span class="preview-toolbar__badge">Preview harness</span>
+      <div class="preview-toolbar__controls">
+        <div class="preview-group">
+          <label for="ctl-viewport">Viewport</label>
+          <select id="ctl-viewport">
+            <option value="auto" selected>Responsive (auto)</option>
+            <option value="mobile-390">Mobile 390px</option>
+            <option value="mobile-320">Narrow 320px</option>
+            <option value="desktop-1280">Desktop 1280px</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-role">Surface / Role</label>
+          <select id="ctl-role">
+            <option value="web-player" selected>Web</option>
+            <option value="mobile">Mobile app</option>
+          </select>
+        </div>
+        <div class="preview-group">
+          <label for="ctl-del-status">Request state</label>
+          <select id="ctl-del-status">
+            <option value="awaiting" selected>Awaiting confirmation</option>
+            <option value="verified">Verified &amp; prepared</option>
+            <option value="hold">Accepted (25h safety hold)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="preview-stage" id="stage">
+    <div class="app-viewport">
+      <svg class="backdrop-bands" viewBox="0 0 1280 520" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="smashi-top-veil" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0.38" />
+            <stop offset="1" stop-color="#0C2747" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="smashi-arc" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#066B6E" stop-opacity="0" />
+            <stop offset="0.55" stop-color="#14B8A6" stop-opacity="0.24" />
+            <stop offset="1" stop-color="#8FE9D1" stop-opacity="0.16" />
+          </linearGradient>
+        </defs>
+        <path d="M 1280 28 C 1030 74 875 186 670 284 C 460 385 215 415 0 422 L 0 0 H 1280 Z" fill="url(#smashi-top-veil)" />
+        <path d="M 1280 18 C 1105 92 945 190 785 292" fill="none" stroke="url(#smashi-arc)" stroke-width="2" />
+        <path d="M 1280 102 C 1125 162 985 256 855 344" fill="none" stroke="url(#smashi-arc)" stroke-width="1.5" />
+      </svg>
+
+      <main class="slg-shell slg-shell--narrow">
+        <p class="surface-banner" id="surface-banner" hidden></p>
+
+        <header class="slg-topbar">
+          <a href="./home.html" class="brand-lockup" aria-label="Smashi Home">
+            <img src="../assets/brand/owner-reference/Smashi-logo.png" alt="Smashi emblem">
+            <span class="brand-lockup__name">Smashi</span>
+          </a>
+          <a href="./settings.html?section=privacy" class="btn-pill-ghost btn-pill-ghost--back" style="min-height:36px;padding:0 14px;font-size:0.8125rem;text-decoration:none;">
+            <span class="ui-icon" data-lucide="arrow-left" aria-hidden="true"></span>
+            <span>Back to Settings</span>
+          </a>
+        </header>
+
+        <section class="slg-hero">
+          <span class="slg-eyebrow slg-eyebrow--danger">
+            <span class="ui-icon" data-lucide="trash-2" aria-hidden="true"></span>
+            <span>Account &amp; Storage Deletion</span>
+          </span>
+          <h1 class="slg-title">Delete your Smashi account</h1>
+          <p class="slg-meta">Document revision: 13 November 2026 &middot; Route: /delete-account</p>
+        </section>
+
+        <div class="slg-banner-danger" role="note">
+          <span class="ui-icon" data-lucide="circle-alert" aria-hidden="true"></span>
+          <div>
+            <strong>Permanent action:</strong> Deleting an account is permanent. The deletion flow removes owned files through the Storage API, as well as account data, before confirming completion.
+          </div>
+        </div>
+
+        <!-- Account deletion request card -->
+        <section class="slg-card slg-card--highlight" aria-labelledby="del-req-title">
+          <div style="display:grid;gap:6px;">
+            <span class="slg-step-badge">Account deletion request</span>
+            <h2 class="slg-card__title" id="del-req-title">Verify ownership &amp; keep your private receipt</h2>
+            <p class="slg-lead" style="font-size:0.875rem;">
+              Save your private receipt before confirming. It can check status after sign-out or account removal, but cannot authorize deletion. Do not put it in an email or URL &mdash; keep a copy somewhere private.
+            </p>
+          </div>
+
+          <div class="slg-status-box" id="status-box">
+            <div style="display:grid;gap:4px;">
+              <span class="slg-status-pill" id="status-label">
+                <span class="ui-icon" data-lucide="clock" style="--icon-size:15px;" aria-hidden="true"></span>
+                <span>Status: awaiting confirmation</span>
+              </span>
+              <span class="slg-ref-line" id="ref-line">Reference: c451e4d8-4f32-437c-9aa1-945d4c172d94</span>
+            </div>
+            <div class="slg-row-actions">
+              <button type="button" class="slg-copy-btn" id="btn-copy-ref">
+                <span class="ui-icon" data-lucide="copy" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Copy ref</span>
+              </button>
+              <button type="button" class="slg-copy-btn" id="btn-check-status">
+                <span class="ui-icon" data-lucide="refresh-cw" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Check request status</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Private receipt box -->
+          <div class="slg-receipt-box">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <strong style="font-size:0.8125rem;color:var(--off-white);">Your private recovery receipt &mdash; copy and keep</strong>
+              <button type="button" class="slg-copy-btn" id="btn-copy-receipt">
+                <span class="ui-icon" data-lucide="copy" style="--icon-size:14px;" aria-hidden="true"></span>
+                <span>Copy receipt</span>
+              </button>
+            </div>
+            <pre class="slg-receipt-code" id="receipt-json">{"key":"bfafb0ae-16e3-46f2-9855-a6b74eedb6cc","receipt":"66f38d39e8a1715a40acdf188308211d9cc4bf77af0040e16489341c6ec65a34","requestId":"c451e4d8-4f32-437c-9aa1-945d4c172d94"}</pre>
+          </div>
+
+          <!-- Accordion: Restore a saved receipt -->
+          <div class="slg-accordion">
+            <button type="button" class="slg-accordion__trigger" id="btn-toggle-restore" aria-expanded="false">
+              <span>Restore a saved receipt (check status without sign-in)</span>
+              <span class="ui-icon" id="restore-chevron" data-lucide="chevron-down" style="--icon-size:16px;" aria-hidden="true"></span>
+            </button>
+            <div class="slg-accordion__body" id="restore-body" hidden>
+              <p class="slg-meta">Status recovery needs no sign-in. This does not authorize deletion.</p>
+              <textarea class="slg-textarea" id="inp-restore-receipt" placeholder='Paste saved JSON receipt e.g. {"key":"...","receipt":"...","requestId":"..."}'></textarea>
+              <div class="slg-row-actions">
+                <button type="button" class="btn-pill-ghost" id="btn-restore-check" style="min-height:40px;">Restore and check</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 1: Account email -->
+          <div class="slg-field-group" style="padding-top:4px;border-top:1px solid rgba(247,250,249,0.12);">
+            <label class="slg-label" for="inp-del-email">1. Account email</label>
+            <input class="slg-input" id="inp-del-email" type="email" value="majid@smashi.fi" placeholder="you@example.com">
+            <div class="slg-row-actions">
+              <button type="button" class="btn-pill-mint" id="btn-send-email" style="min-height:42px;">
+                <span class="ui-icon" data-lucide="mail" style="--icon-size:16px;" aria-hidden="true"></span>
+                <span>Send verification email</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Verification code or sign-in link -->
+          <div class="slg-field-group" style="padding-top:4px;border-top:1px solid rgba(247,250,249,0.12);">
+            <label class="slg-label" for="inp-del-code">2. Verification code (if your email shows one)</label>
+            <input class="slg-input" id="inp-del-code" type="text" inputmode="numeric" placeholder="Enter verification code">
+            <div class="slg-row-actions">
+              <button type="button" class="btn-pill-ghost" id="btn-verify-code" style="min-height:42px;">Verify code and prepare</button>
+              <button type="button" class="btn-pill-ghost" id="btn-signin-link" style="min-height:42px;">I used the sign-in link &mdash; prepare request</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Final danger confirmation (shown once prepared) -->
+          <div class="slg-field-group" id="final-confirm-block" hidden style="padding-top:8px;border-top:1px solid rgba(252,165,165,0.28);">
+            <p class="slg-lead" style="font-size:0.84375rem;color:#FECACA;">
+              Ownership verified. Confirming will schedule permanent deletion with a minimum <strong>25-hour safety hold</strong> before cleanup starts.
+            </p>
+            <div class="slg-row-actions">
+              <button type="button" class="btn-pill-danger" id="btn-open-confirm-del">
+                <span class="ui-icon" data-lucide="trash-2" style="--icon-size:16px;" aria-hidden="true"></span>
+                <span>Confirm permanent account deletion</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <p class="slg-lead" style="font-size:0.875rem;">
+          Need help? Reach us via <a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a> or the <a href="./support.html" class="slg-inline-link">support page</a>. Contacting support does not itself delete an account &mdash; ownership must be verified before action is taken.
+        </p>
+
+        <!-- What is removed and retained -->
+        <section class="slg-card" aria-labelledby="ret-title">
+          <h2 class="slg-card__title" id="ret-title">What is removed and retained</h2>
+          <div class="slg-retention-grid">
+            <article class="slg-retention-item">
+              <strong>Removed permanently</strong>
+              <p>Login credentials, personal profile, health &amp; training preferences, personal sessions, and owned non-library files removed via the Storage API.</p>
+            </article>
+            <article class="slg-retention-item">
+              <strong>Shared history &amp; library</strong>
+              <p>A de-identified player record preserves other participants&rsquo; shared history. Shared library media stays with uploader ownership removed; shared plans and host notes are cleared.</p>
+            </article>
+            <article class="slg-retention-item">
+              <strong>25-hour safety hold &amp; recovery</strong>
+              <p>Deletion is not instantaneous: accepted requests have a minimum 25-hour safety hold before cleanup. Keep your private receipt to check progress after signing out; failed or delayed steps are not completion.</p>
+            </article>
+            <article class="slg-retention-item">
+              <strong>Moderation, support &amp; Apple accounts</strong>
+              <p>Necessary moderation/audit evidence is kept under restricted access. Support tickets: 12 months after closure; closed safety reports: 24 months. Apple-linked &amp; exceptional cases use <a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a> (provider revocation &amp; processor-retention review pending pre-release).</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section class="slg-card" aria-labelledby="del-contact-title">
+          <h2 class="slg-card__title" id="del-contact-title">Contact</h2>
+          <div class="slg-contact-grid">
+            <div class="slg-retention-item">
+              <strong>General Support</strong>
+              <p><a href="mailto:support@smashi.fi" class="slg-inline-link">support@smashi.fi</a></p>
+            </div>
+            <div class="slg-retention-item">
+              <strong>Privacy &amp; Account Requests</strong>
+              <p><a href="mailto:privacy@smashi.fi" class="slg-inline-link">privacy@smashi.fi</a></p>
+            </div>
+          </div>
+          <a href="./support.html" class="slg-inline-link" style="font-size:0.875rem;">Contact options and support inbox &rarr;</a>
+        </section>
+
+        <footer class="slg-footer" aria-label="Legal and support links">
+          <nav class="slg-footer__links">
+            <a class="slg-footer__link" href="./privacy.html">Privacy notice</a>
+            <a class="slg-footer__link" href="./terms.html">Terms of service</a>
+            <a class="slg-footer__link" href="./support.html">Support</a>
+            <a class="slg-footer__link is-current" href="./delete-account.html" aria-current="page">Delete account</a>
+          </nav>
+          <span class="slg-meta">Smashi &middot; Espoo, Finland</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog -->
+  <dialog class="smashi-dialog" id="confirm-del-modal" aria-labelledby="confirm-del-title">
+    <div class="smashi-dialog__head">
+      <h2 class="smashi-dialog__title" id="confirm-del-title">Schedule account deletion?</h2>
+      <button type="button" class="icon-btn icon-btn--close" id="close-confirm-del" aria-label="Close">
+        <span class="ui-icon" data-lucide="x" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="smashi-dialog__body">
+      <p style="margin:0;color:var(--text-secondary);font-size:0.875rem;line-height:1.5;">
+        Make sure you copied your private recovery receipt. Cleanup begins after the <strong>25-hour safety hold</strong> and permanently removes your account and owned storage files.
+      </p>
+      <div class="inv-actions-row">
+        <button type="button" class="btn-pill-ghost" id="cancel-confirm-del">Cancel</button>
+        <button type="button" class="btn-pill-danger" id="exec-confirm-del">Schedule deletion</button>
+      </div>
+    </div>
+  </dialog>
+
+  <p class="preview-toast" id="preview-toast" role="status" aria-live="polite"></p>
+
+  <script>
+    (function () {
+      const ICON_VER = '41';
+      const stage = document.getElementById('stage');
+      const appViewport = stage.querySelector('.app-viewport');
+      const bannerEl = document.getElementById('surface-banner');
+      const toastEl = document.getElementById('preview-toast');
+      const ctlViewport = document.getElementById('ctl-viewport');
+      const ctlRole = document.getElementById('ctl-role');
+      const ctlStatus = document.getElementById('ctl-del-status');
+
+      const statusBox = document.getElementById('status-box');
+      const statusLabel = document.getElementById('status-label');
+      const finalBlock = document.getElementById('final-confirm-block');
+      const restoreBtn = document.getElementById('btn-toggle-restore');
+      const restoreBody = document.getElementById('restore-body');
+      const restoreChev = document.getElementById('restore-chevron');
+      const modal = document.getElementById('confirm-del-modal');
+
+      function applyIcons() {
+        document.querySelectorAll('[data-lucide]').forEach((el) => {
+          el.style.setProperty('--icon', `url("./icons/lucide/${el.dataset.lucide}.svg?v=${ICON_VER}")`);
+        });
+      }
+
+      function setToast(msg) {
+        toastEl.textContent = msg;
+      }
+
+      function renderStatus() {
+        const val = ctlStatus.value;
+        statusBox.classList.remove('is-ready');
+        finalBlock.hidden = true;
+
+        if (val === 'awaiting') {
+          statusLabel.innerHTML = `<span class="ui-icon" data-lucide="clock" style="--icon-size:15px;" aria-hidden="true"></span><span>Status: awaiting confirmation</span>`;
+        } else if (val === 'verified') {
+          statusBox.classList.add('is-ready');
+          statusLabel.innerHTML = `<span class="ui-icon" data-lucide="circle-check" style="--icon-size:15px;" aria-hidden="true"></span><span>Status: ownership verified &mdash; ready to confirm</span>`;
+          finalBlock.hidden = false;
+        } else {
+          statusBox.classList.add('is-ready');
+          statusLabel.innerHTML = `<span class="ui-icon" data-lucide="shield-check" style="--icon-size:15px;" aria-hidden="true"></span><span>Status: accepted &middot; 25-hour safety hold active</span>`;
+        }
+        applyIcons();
+      }
+
+      function copyText(text, btn, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<span class="ui-icon" data-lucide="check" style="--icon-size:14px;" aria-hidden="true"></span><span>Copied</span>`;
+        applyIcons();
+        setToast(`${label} copied to clipboard (preview).`);
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          applyIcons();
+        }, 1600);
+      }
+
+      document.getElementById('btn-copy-ref').addEventListener('click', (e) => {
+        copyText('c451e4d8-4f32-437c-9aa1-945d4c172d94', e.currentTarget, 'Reference ID');
+      });
+
+      document.getElementById('btn-copy-receipt').addEventListener('click', (e) => {
+        copyText(document.getElementById('receipt-json').textContent, e.currentTarget, 'Private recovery receipt');
+      });
+
+      document.getElementById('btn-check-status').addEventListener('click', () => {
+        setToast('Checked deletion request status — Reference c451e4d8-4f32-437c-9aa1-945d4c172d94.');
+      });
+
+      restoreBtn.addEventListener('click', () => {
+        const open = restoreBody.hidden;
+        restoreBody.hidden = !open;
+        restoreBtn.setAttribute('aria-expanded', String(open));
+        restoreChev.dataset.lucide = open ? 'chevron-up' : 'chevron-down';
+        applyIcons();
+      });
+
+      document.getElementById('btn-restore-check').addEventListener('click', () => {
+        const raw = document.getElementById('inp-restore-receipt').value.trim();
+        if (!raw) {
+          setToast('Paste a saved JSON receipt to restore and check status.');
+          return;
+        }
+        setToast('Receipt parsed — showing current status for request c451e4d8.');
+      });
+
+      document.getElementById('btn-send-email').addEventListener('click', () => {
+        const email = document.getElementById('inp-del-email').value.trim();
+        if (!email.includes('@')) {
+          setToast('Enter a valid account email address first.');
+          return;
+        }
+        setToast(`Verification email sent to ${email} (preview).`);
+      });
+
+      document.getElementById('btn-verify-code').addEventListener('click', () => {
+        ctlStatus.value = 'verified';
+        renderStatus();
+        setToast('Verification code accepted — request prepared for final confirmation.');
+      });
+
+      document.getElementById('btn-signin-link').addEventListener('click', () => {
+        ctlStatus.value = 'verified';
+        renderStatus();
+        setToast('Sign-in link verified — request prepared for final confirmation.');
+      });
+
+      document.getElementById('btn-open-confirm-del').addEventListener('click', () => {
+        if (modal.showModal) modal.showModal();
+      });
+      document.getElementById('close-confirm-del').addEventListener('click', () => modal.close());
+      document.getElementById('cancel-confirm-del').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+      document.getElementById('exec-confirm-del').addEventListener('click', () => {
+        modal.close();
+        ctlStatus.value = 'hold';
+        renderStatus();
+        setToast('Account deletion accepted — 25-hour safety hold active (preview).');
+      });
+
+      function syncViewport() {
+        const vp = ctlViewport.value;
+        stage.classList.remove('is-framed', 'is-mobile-390', 'is-mobile-320', 'is-desktop-1280');
+        if (vp === 'mobile-390') stage.classList.add('is-framed', 'is-mobile-390');
+        else if (vp === 'mobile-320') stage.classList.add('is-framed', 'is-mobile-320');
+        else if (vp === 'desktop-1280') stage.classList.add('is-framed', 'is-desktop-1280');
+
+        if (ctlRole.value === 'mobile') {
+          bannerEl.hidden = false;
+          bannerEl.textContent = 'Mobile in-app browser / webview view — Delete account';
+        } else {
+          bannerEl.hidden = true;
+        }
+        modal.classList.toggle('smashi-dialog--mobile', vp === 'mobile-390' || vp === 'mobile-320' || ctlRole.value === 'mobile');
+
+        if (vp === 'desktop-1280') {
+          const avail = Math.max(280, stage.clientWidth - 32);
+          const scale = Math.min(1, avail / 1280);
+          appViewport.style.setProperty('--desktop-scale', scale.toFixed(4));
+          appViewport.style.marginBottom = scale < 1 ? `${Math.round((scale - 1) * appViewport.offsetHeight)}px` : '';
+        } else {
+          appViewport.style.removeProperty('--desktop-scale');
+          appViewport.style.marginBottom = '';
+        }
+      }
+
+      ctlViewport.addEventListener('change', syncViewport);
+      ctlRole.addEventListener('change', syncViewport);
+      ctlStatus.addEventListener('change', renderStatus);
+      window.addEventListener('resize', syncViewport);
+
+      applyIcons();
+      renderStatus();
+      syncViewport();
+    })();
+  </script>
+</body>
+</html>
