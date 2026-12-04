@@ -897,19 +897,6 @@ button {
   flex: none;
 }
 
-.group-outline-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: var(--radius-chip);
-  border: 1px solid rgba(20, 184, 166, 0.72);
-  background: rgba(20, 184, 166, 0.12);
-  color: var(--mint);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .accordion-chevron {
   --icon-size: 20px;
   color: var(--text-secondary);
@@ -7634,22 +7621,6 @@ button {
   gap: 8px 10px;
 }
 
-.running-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 24px;
-  padding: 2px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(143, 233, 209, 0.48);
-  background: rgba(143, 233, 209, 0.14);
-  color: var(--mint);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
 .running-dot {
   width: 7px;
   height: 7px;
@@ -9475,6 +9446,105 @@ button {
   .slg-contact-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Activity metadata is plain, non-interactive label text—not a chip or button. */
+.activity-tag {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: default;
+  text-decoration: none;
+}
+
+.activity-tag .ui-icon {
+  --icon-size: 13px;
+  color: var(--text-muted);
+}
+
+.activity-tag--players,
+.activity-tag--host,
+.activity-tag--running {
+  color: var(--text-secondary);
+}
+
+.activity-tag--running {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.activity-tag--players .ui-icon,
+.activity-tag--host .ui-icon {
+  color: var(--text-muted);
+}
+
+.activity-tag--complete .ui-icon,
+.vt-pill-status--completed.activity-tag .ui-icon,
+.vt-pill-status--running.activity-tag .ui-icon {
+  color: var(--mint);
+}
+
+.activity-tag--event-match .ui-icon,
+.vt-pill-status--planned.activity-tag .ui-icon {
+  color: var(--warm-sand);
+}
+
+.vt-pill-status--cancelled.activity-tag .ui-icon {
+  color: #F87171;
+}
+
+.activity-tag--status,
+.vt-meta-chip.activity-tag,
+.vt-pill-status.activity-tag,
+.vt-pill-status--completed.activity-tag,
+.vt-pill-status--planned.activity-tag,
+.vt-pill-status--running.activity-tag,
+.vt-pill-status--cancelled.activity-tag {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.vt-meta-chip.activity-tag {
+  color: var(--text-secondary);
+}
+
+.vt-meta-chip.activity-tag .ui-icon {
+  color: var(--text-muted);
+}
+
+.vt-pill-status--cancelled.activity-tag {
+  color: #FCA5A5;
+}
+
+.activity-tag a.user-link {
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+.chip-row {
+  align-items: center;
+  gap: 8px 14px;
 }
 
 [hidden] {
