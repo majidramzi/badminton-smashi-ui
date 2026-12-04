@@ -6,7 +6,8 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Settings — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=47">
+  <link rel="stylesheet" href="./app-shell.css?v=50">
+  <link rel="stylesheet" href="./settings.css?v=2">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -34,17 +35,6 @@
             <option value="mobile" selected>Mobile app</option>
             <option value="web-player">Web player</option>
             <option value="web-admin">Web admin</option>
-          </select>
-        </div>
-        <div class="preview-group">
-          <label for="ctl-stg-section">Selected section</label>
-          <select id="ctl-stg-section">
-            <option value="menu" selected>Settings list</option>
-            <option value="appearance">Appearance (Fixed theme)</option>
-            <option value="notifications">Notifications</option>
-            <option value="privacy">Privacy &amp; Safety</option>
-            <option value="subscription">Subscription</option>
-            <option value="support">Support, Legal &amp; Account</option>
           </select>
         </div>
       </div>
@@ -101,18 +91,16 @@
           </div>
         </header>
 
-        <!-- Mobile Topbar -->
+        <!-- Mobile topbar -->
         <header class="vt-topbar" aria-label="Settings header">
-          <button type="button" class="icon-btn icon-btn--back" id="stg-back-mobile" aria-label="Back">
+          <a href="./profile.html" class="icon-btn icon-btn--back" aria-label="Back to profile">
             <span class="ui-icon" data-lucide="chevron-left" aria-hidden="true"></span>
-          </button>
-          <h1 class="vt-page-title" id="stg-mobile-title">Settings</h1>
-          <a href="./edit-profile.html" class="icon-btn" aria-label="Edit profile">
-            <span class="ui-icon" data-lucide="pencil" aria-hidden="true"></span>
           </a>
+          <h1 class="vt-page-title">Settings</h1>
+          <span aria-hidden="true"></span>
         </header>
 
-        <!-- Desktop Header -->
+        <!-- Desktop header -->
         <div class="vt-web-header">
           <div class="vt-web-header__left">
             <a href="./profile.html" class="btn-pill-ghost btn-pill-ghost--back" style="text-decoration:none;">
@@ -121,18 +109,30 @@
             </a>
             <div>
               <h1 class="vt-web-header__title">Settings</h1>
-              <p class="vt-web-header__sub">Manage notifications, privacy preferences, subscription, and account access.</p>
+              <p class="vt-web-header__sub">Manage notifications, privacy, subscription, and account access.</p>
             </div>
           </div>
         </div>
 
-        <div class="stg-layout">
-          <div class="stg-menu-col" id="stg-menu-col"></div>
-          <main class="stg-detail-col" id="stg-detail-col" aria-label="Settings details"></main>
-        </div>
+        <main class="stg-body">
+          <div class="stg-grid">
+            <div class="stg-col stg-col--left" id="stg-col-left"></div>
+            <div class="stg-col stg-col--right">
+              <div id="stg-col-right"></div>
+              <button type="button" class="stg-signout" id="btn-sign-out">
+                <span class="stg-icon">
+                  <span class="ui-icon" data-lucide="log-out" aria-hidden="true"></span>
+                </span>
+                <span>Sign out</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="stg-footer tabular">majid@smashi.fi &middot; Version 3.0.0 &middot; @majid</p>
+        </main>
 
         <div class="preview-toast" id="preview-toast" role="status" aria-live="polite">
-          Interactive Settings preview — inspect sections or toggle notification &amp; privacy controls.
+          Interactive Settings preview — toggles and links are synthetic.
         </div>
       </div>
     </div>
@@ -158,43 +158,159 @@
   <script>
     const ICON_VER = '41';
 
+    // Single source of truth for the Settings screen. Add new settings as
+    // rows here (or as a new section) so mobile, narrow, and web stay in sync.
+    // Row types: nav | toggle | link | status
+    // column: 'left' | 'right' — web placement only. On mobile, left sections
+    // come first, then right sections, then Sign out.
+    const SETTINGS_SECTIONS = [
+      {
+        id: 'appearance',
+        column: 'left',
+        label: 'Appearance',
+        rows: [
+          { type: 'nav', icon: 'palette', title: 'Smashi Dark (Fixed)', sub: 'Six brand colours · no light mode', trailing: 'fixed', preview: 'Smashi Dark is the only theme.' }
+        ]
+      },
+      {
+        id: 'notifications',
+        column: 'left',
+        label: 'Notifications',
+        rows: [
+          { type: 'nav', icon: 'bell', title: 'Notification preferences', href: '#', preview: 'Notification preferences' },
+          { type: 'toggle', key: 'notifInApp', title: 'In-app notifications', sub: 'All Smashi alerts inside the app.' },
+          { type: 'toggle', key: 'notifFriends', title: 'Friends', sub: 'Friend requests and acceptances.' },
+          { type: 'toggle', key: 'notifTraining', title: 'Training', sub: 'Invitations, reminders, completions and group invites.' },
+          { type: 'link', icon: 'inbox', title: 'Open inbox', href: './notifications.html' }
+        ]
+      },
+      {
+        id: 'privacy',
+        column: 'left',
+        label: 'Privacy',
+        rows: [
+          { type: 'nav', icon: 'shield', title: 'Who can see what', href: '#', preview: 'Who can see what' },
+          { type: 'toggle', key: 'privProfile', title: 'Profile visible to friends', sub: 'Who can see your sessions, streak and last training.' },
+          { type: 'toggle', key: 'privEmailMatch', title: 'Find me by email (match-only)', sub: 'Email is used for matching only and is never shown.' },
+          { type: 'toggle', key: 'privFriendRequests', title: 'Allow friend requests', sub: 'People can send you new friend requests.' },
+          { type: 'nav', icon: 'user-x', title: 'Reports & blocks', sub: 'No blocked players', href: './reports-blocks.html' }
+        ]
+      },
+      {
+        id: 'subscription',
+        column: 'right',
+        label: 'Subscription',
+        rows: [
+          { type: 'status', icon: 'gem', iconTone: 'sand', title: 'Smashi Pro · Active', sub: 'Managed through your app store subscription.' }
+        ]
+      },
+      {
+        id: 'support',
+        column: 'right',
+        label: 'Support, Legal & Account',
+        rows: [
+          { type: 'nav', icon: 'message-square', title: 'Support', href: './support.html' },
+          { type: 'nav', icon: 'shield-check', title: 'Privacy notice', href: './privacy.html' },
+          { type: 'nav', icon: 'list-checks', title: 'Terms of service', href: './terms.html' },
+          { type: 'nav', icon: 'trash-2', title: 'Delete your Smashi account', href: './delete-account.html' }
+        ]
+      }
+    ];
+
+    const state = {
+      notifInApp: true,
+      notifFriends: true,
+      notifTraining: true,
+      privProfile: true,
+      privEmailMatch: true,
+      privFriendRequests: true
+    };
+
     const params = new URLSearchParams(location.search);
     const ctlViewport = document.getElementById('ctl-viewport');
     const ctlRole = document.getElementById('ctl-role');
-    const ctlSection = document.getElementById('ctl-stg-section');
     const stage = document.getElementById('stage');
     const appViewport = stage.querySelector('.app-viewport');
     const desktopAdminLink = document.getElementById('desktop-admin-link');
-    const mobileTitle = document.getElementById('stg-mobile-title');
-    const menuCol = document.getElementById('stg-menu-col');
-    const detailCol = document.getElementById('stg-detail-col');
+    const leftColEl = document.getElementById('stg-col-left');
+    const rightColEl = document.getElementById('stg-col-right');
     const toastEl = document.getElementById('preview-toast');
     const signoutModal = document.getElementById('signout-modal');
 
-    const state = {
-      activeSection: 'appearance', // appearance | notifications | privacy | subscription | support
-      mobileDrill: 'menu', // menu | appearance | notifications | privacy | subscription | support
-      notifInvites: true,
-      notifReminders: true,
-      notifCoaching: true,
-      notifFriends: false,
-      privShowFriends: true,
-      privFindByEmail: true,
-      privShareStats: true
-    };
-
-    const secParam = params.get('section');
-    if (['appearance', 'notifications', 'privacy', 'subscription', 'support'].includes(secParam)) {
-      state.activeSection = secParam;
-      state.mobileDrill = secParam;
-      ctlSection.value = secParam;
+    function icon(name, extraClass = '') {
+      return `<span class="ui-icon${extraClass ? ' ' + extraClass : ''}" data-lucide="${name}" aria-hidden="true"></span>`;
     }
 
-    function isMobileSurface() {
-      const vp = ctlViewport.value;
-      if (vp === 'mobile-390' || vp === 'mobile-320') return true;
-      if (vp === 'desktop-1280') return false;
-      return ctlRole.value === 'mobile' || window.innerWidth < 840;
+    function setToast(msg) {
+      toastEl.textContent = msg;
+    }
+
+    function renderRow(row) {
+      if (row.type === 'toggle') {
+        const on = !!state[row.key];
+        return `
+          <div class="stg-row stg-row--toggle">
+            <div class="stg-row__text">
+              <strong id="lbl-${row.key}">${row.title}</strong>
+              <span>${row.sub}</span>
+            </div>
+            <button type="button" class="stg-toggle${on ? ' is-on' : ''}" role="switch" aria-checked="${on}" aria-labelledby="lbl-${row.key}" data-toggle-key="${row.key}"></button>
+          </div>`;
+      }
+
+      if (row.type === 'link') {
+        return `
+          <a class="stg-row stg-row--link" href="${row.href}">
+            ${icon(row.icon)}
+            <span>${row.title}</span>
+            ${icon('arrow-right', 'stg-chev')}
+          </a>`;
+      }
+
+      if (row.type === 'status') {
+        return `
+          <div class="stg-row">
+            <span class="stg-icon${row.iconTone === 'sand' ? ' stg-icon--sand' : ''}">${icon(row.icon)}</span>
+            <div class="stg-row__text">
+              <strong>${row.title}</strong>
+              <span>${row.sub}</span>
+            </div>
+            <span></span>
+          </div>`;
+      }
+
+      // nav row
+      const pill = row.trailing === 'fixed'
+        ? `<span class="stg-pill">${icon('lock')}<span>Fixed</span></span>`
+        : '';
+      const previewAttr = row.preview ? ` data-preview="${row.preview}"` : '';
+      const sub = row.sub ? `<span>${row.sub}</span>` : '';
+      return `
+        <a class="stg-row stg-row--nav" href="${row.href || '#'}"${previewAttr}>
+          <span class="stg-icon">${icon(row.icon)}</span>
+          <div class="stg-row__text">
+            <strong>${row.title}</strong>
+            ${sub}
+          </div>
+          <span class="stg-row__end">${pill}${icon('chevron-right', 'stg-chev')}</span>
+        </a>`;
+    }
+
+    function renderSection(section) {
+      return `
+        <section class="stg-section" id="sec-${section.id}" aria-labelledby="h-${section.id}">
+          <h2 class="stg-section__label" id="h-${section.id}">${section.label}</h2>
+          <div class="stg-card">
+            ${section.rows.map(renderRow).join('')}
+          </div>
+        </section>`;
+    }
+
+    function renderSections() {
+      const left = SETTINGS_SECTIONS.filter((s) => s.column !== 'right');
+      const right = SETTINGS_SECTIONS.filter((s) => s.column === 'right');
+      leftColEl.innerHTML = left.map(renderSection).join('');
+      rightColEl.innerHTML = right.map(renderSection).join('');
     }
 
     function applyIcons() {
@@ -203,313 +319,33 @@
       });
     }
 
-    function setToast(msg) {
-      toastEl.textContent = msg;
-    }
-
-    function renderMenu() {
-      const activeKey = isMobileSurface() ? state.mobileDrill : state.activeSection;
-      return `
-        <section class="card ep-card" style="padding:12px;" aria-label="Settings menu">
-          <div class="ep-form-list">
-            <button type="button" class="ep-nav-row ${activeKey === 'appearance' ? 'is-active' : ''}" data-stg-item="appearance">
-              <span class="ep-icon-badge">
-                <span class="ui-icon" data-lucide="palette" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong>Appearance</strong>
-                <span class="ep-nav-sub">Smashi Dark (Fixed)</span>
-              </span>
-              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-            </button>
-
-            <button type="button" class="ep-nav-row ${activeKey === 'notifications' ? 'is-active' : ''}" data-stg-item="notifications">
-              <span class="ep-icon-badge ep-icon-badge--teal">
-                <span class="ui-icon" data-lucide="bell" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong>Notifications</strong>
-                <span class="ep-nav-sub">Invites, reminders &amp; coaching</span>
-              </span>
-              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-            </button>
-
-            <button type="button" class="ep-nav-row ${activeKey === 'privacy' ? 'is-active' : ''}" data-stg-item="privacy">
-              <span class="ep-icon-badge ep-icon-badge--teal">
-                <span class="ui-icon" data-lucide="shield" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong>Privacy</strong>
-                <span class="ep-nav-sub">Friend visibility &amp; email match</span>
-              </span>
-              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-            </button>
-
-            <button type="button" class="ep-nav-row ${activeKey === 'subscription' ? 'is-active' : ''}" data-stg-item="subscription">
-              <span class="ep-icon-badge ep-icon-badge--sand">
-                <span class="ui-icon" data-lucide="gem" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong>Subscription</strong>
-                <span class="ep-nav-sub">Smashi Pro &middot; Active</span>
-              </span>
-              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-            </button>
-
-            <button type="button" class="ep-nav-row ${activeKey === 'support' ? 'is-active' : ''}" data-stg-item="support">
-              <span class="ep-icon-badge">
-                <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong>Support, Legal &amp; Account</strong>
-                <span class="ep-nav-sub">Privacy, Terms, Support &amp; Delete</span>
-              </span>
-              <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-            </button>
-
-            <button type="button" class="ep-nav-row" id="btn-sign-out">
-              <span class="ep-icon-badge ep-icon-badge--sand">
-                <span class="ui-icon" data-lucide="log-out" aria-hidden="true"></span>
-              </span>
-              <span>
-                <strong style="color:var(--warm-sand);">Sign out</strong>
-                <span class="ep-nav-sub">Return to Login screen</span>
-              </span>
-              <span></span>
-            </button>
-          </div>
-        </section>
-        <p class="stg-version tabular">Version 2.6.1</p>
-      `;
-    }
-
-    function renderDetail(section) {
-      if (section === 'appearance') {
-        return `
-          <section class="card ep-card" aria-label="Appearance settings">
-            <div class="prf-streak-head">
-              <h2 class="prf-kicker">Appearance</h2>
-              <span class="chip chip--mint">
-                <span class="ui-icon" data-lucide="lock" aria-hidden="true" style="--icon-size:13px;"></span>
-                <span>Fixed theme</span>
-              </span>
-            </div>
-            <div class="stg-switch-row">
-              <div>
-                <strong>Smashi Dark Navy &amp; Teal</strong>
-                <span>Smashi uses one unified dark visual identity across mobile and web, independent of OS light/dark mode.</span>
-              </div>
-              <span class="chip chip--mint">Active</span>
-            </div>
-            <div class="inv-note-box">
-              Brand palette locked to Navy, Deep Teal, Teal, Mint, Off White, and Warm Sand for consistent court contrast.
-            </div>
-          </section>
-        `;
-      }
-
-      if (section === 'notifications') {
-        const rows = [
-          { key: 'notifInvites', title: 'Training invitations', sub: 'Instant alerts when friends invite you to a court session.' },
-          { key: 'notifReminders', title: 'Session reminders', sub: 'Pre-session reminders from your Smashi calendar.' },
-          { key: 'notifCoaching', title: 'AI coaching insights', sub: 'Weekly summary when Smashi detects confirmed drill patterns.' },
-          { key: 'notifFriends', title: 'Friends activity', sub: 'Notify when training partners complete sessions.' }
-        ];
-        return `
-          <section class="card ep-card" aria-label="Notification preferences">
-            <div class="prf-streak-head">
-              <h2 class="prf-kicker">Notifications</h2>
-              <a href="./notifications.html" class="link-action" style="min-height:28px;font-size:0.78125rem;">Open inbox &rarr;</a>
-            </div>
-            ${rows.map((r) => `
-              <div class="stg-switch-row">
-                <div>
-                  <strong>${r.title}</strong>
-                  <span>${r.sub}</span>
-                </div>
-                <button type="button" class="stg-toggle ${state[r.key] ? 'is-on' : ''}" data-toggle-key="${r.key}" role="switch" aria-checked="${state[r.key]}" aria-label="${r.title}"></button>
-              </div>
-            `).join('')}
-          </section>
-        `;
-      }
-
-      if (section === 'privacy') {
-        const rows = [
-          { key: 'privShowFriends', title: 'Profile visible to friends', sub: 'Friends can inspect your Progress, Activities, and Streak.' },
-          { key: 'privFindByEmail', title: 'Find me by email (match-only)', sub: 'Exact email matches allow friend discovery without displaying your email address.' },
-          { key: 'privShareStats', title: 'Include court time in shared stats', sub: 'Show total court hours on group training summaries.' }
-        ];
-        return `
-          <section class="card ep-card" aria-label="Privacy settings">
-            <h2 class="prf-kicker">Privacy</h2>
-            ${rows.map((r) => `
-              <div class="stg-switch-row">
-                <div>
-                  <strong>${r.title}</strong>
-                  <span>${r.sub}</span>
-                </div>
-                <button type="button" class="stg-toggle ${state[r.key] ? 'is-on' : ''}" data-toggle-key="${r.key}" role="switch" aria-checked="${state[r.key]}" aria-label="${r.title}"></button>
-              </div>
-            `).join('')}
-
-            <div class="ep-form-list" style="margin-top:6px;">
-              <a href="./reports-blocks.html" class="ep-nav-row" style="text-decoration:none;">
-                <span class="ep-icon-badge ep-icon-badge--sand">
-                  <span class="ui-icon" data-lucide="user-x" aria-hidden="true"></span>
-                </span>
-                <span>
-                  <strong>Reports &amp; blocks</strong>
-                  <span class="ep-nav-sub">Manage blocked players &amp; safety preferences</span>
-                </span>
-                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-              </a>
-            </div>
-          </section>
-        `;
-      }
-
-      if (section === 'support') {
-        return `
-          <section class="card ep-card" aria-label="Support, legal and account">
-            <h2 class="prf-kicker">Support, Legal &amp; Account</h2>
-            <div class="ep-form-list">
-              <a href="./support.html" class="ep-nav-row" style="text-decoration:none;">
-                <span class="ep-icon-badge ep-icon-badge--teal">
-                  <span class="ui-icon" data-lucide="message-square" aria-hidden="true"></span>
-                </span>
-                <span>
-                  <strong>Support &amp; contact options</strong>
-                  <span class="ep-nav-sub">support@smashi.fi &middot; Contact inbox</span>
-                </span>
-                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-              </a>
-
-              <a href="./privacy.html" class="ep-nav-row" style="text-decoration:none;">
-                <span class="ep-icon-badge">
-                  <span class="ui-icon" data-lucide="shield-check" aria-hidden="true"></span>
-                </span>
-                <span>
-                  <strong>Privacy notice</strong>
-                  <span class="ep-nav-sub">Data practices, retention &amp; body map notes</span>
-                </span>
-                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-              </a>
-
-              <a href="./terms.html" class="ep-nav-row" style="text-decoration:none;">
-                <span class="ep-icon-badge">
-                  <span class="ui-icon" data-lucide="list-checks" aria-hidden="true"></span>
-                </span>
-                <span>
-                  <strong>Terms of service</strong>
-                  <span class="ep-nav-sub">Using Smashi, safety &amp; community conduct</span>
-                </span>
-                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:var(--text-muted);"></span>
-              </a>
-
-              <a href="./delete-account.html" class="ep-nav-row" style="text-decoration:none;border-color:rgba(252,165,165,0.34);">
-                <span class="ep-icon-badge" style="background:rgba(153,27,27,0.32);border-color:rgba(252,165,165,0.44);color:#FCA5A5;">
-                  <span class="ui-icon" data-lucide="trash-2" aria-hidden="true"></span>
-                </span>
-                <span>
-                  <strong style="color:#FECACA;">Delete your Smashi account</strong>
-                  <span class="ep-nav-sub">Verification, recovery receipt &amp; 25h hold</span>
-                </span>
-                <span class="ui-icon" data-lucide="chevron-right" aria-hidden="true" style="--icon-size:16px;color:#FCA5A5;"></span>
-              </a>
-            </div>
-          </section>
-        `;
-      }
-
-      return `
-        <section class="card ep-card" aria-label="Subscription plan">
-          <div class="prf-streak-head">
-            <h2 class="prf-kicker">Subscription</h2>
-            <span class="chip chip--mint">Smashi Pro</span>
-          </div>
-          <div class="stg-switch-row">
-            <div>
-              <strong>Smashi Pro &middot; Active</strong>
-              <span>Includes unlimited AI training plans, Learning Profile insights, and group invites.</span>
-            </div>
-            <span class="ui-icon" data-lucide="award" aria-hidden="true" style="--icon-size:22px;color:var(--warm-sand);"></span>
-          </div>
-          <div class="inv-note-box">
-            Billing and subscription management remain handled natively by the App Store, Google Play, or web billing portal.
-          </div>
-        </section>
-      `;
-    }
-
-    function renderAll() {
-      const mobile = isMobileSurface();
-      if (mobile) {
-        const titleMap = {
-          menu: 'Settings',
-          appearance: 'Appearance',
-          notifications: 'Notifications',
-          privacy: 'Privacy',
-          subscription: 'Subscription',
-          support: 'Support & Legal'
-        };
-        mobileTitle.textContent = titleMap[state.mobileDrill] || 'Settings';
-        if (state.mobileDrill === 'menu') {
-          menuCol.hidden = false;
-          menuCol.innerHTML = renderMenu();
-          detailCol.hidden = true;
-          detailCol.innerHTML = '';
-        } else {
-          menuCol.hidden = true;
-          menuCol.innerHTML = '';
-          detailCol.hidden = false;
-          detailCol.innerHTML = renderDetail(state.mobileDrill);
-        }
-      } else {
-        mobileTitle.textContent = 'Settings';
-        menuCol.hidden = false;
-        menuCol.innerHTML = renderMenu();
-        detailCol.hidden = false;
-        detailCol.innerHTML = renderDetail(state.activeSection);
-      }
-
-      applyIcons();
-      bindEvents();
-      syncPreviewHarness();
-    }
-
     function bindEvents() {
-      document.querySelectorAll('[data-stg-item]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const item = btn.dataset.stgItem;
-          state.activeSection = item;
-          state.mobileDrill = item;
-          ctlSection.value = item;
-          renderAll();
-        });
-      });
-
       document.querySelectorAll('[data-toggle-key]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.toggleKey;
           state[key] = !state[key];
-          renderAll();
+          btn.classList.toggle('is-on', state[key]);
+          btn.setAttribute('aria-checked', String(state[key]));
           setToast('Setting updated in design preview.');
         });
       });
 
-      const btnSignOut = document.getElementById('btn-sign-out');
-      if (btnSignOut) {
-        btnSignOut.addEventListener('click', () => {
-          if (signoutModal && signoutModal.showModal) signoutModal.showModal();
-        });
-      }
-
-      document.querySelectorAll('[data-action]').forEach((el) => {
+      document.querySelectorAll('[data-preview]').forEach((el) => {
         el.addEventListener('click', (e) => {
           e.preventDefault();
-          setToast(`Design preview only: ${el.dataset.action}.`);
+          setToast(`Design preview only: ${el.dataset.preview}.`);
         });
+      });
+
+      document.querySelectorAll('a[href="#"], a[href="#admin"]').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (el.dataset.action) setToast(`Design preview only: ${el.dataset.action}.`);
+        });
+      });
+
+      document.getElementById('btn-sign-out').addEventListener('click', () => {
+        if (signoutModal && signoutModal.showModal) signoutModal.showModal();
       });
     }
 
@@ -546,33 +382,18 @@
       updateDesktopScale();
     }
 
-    document.getElementById('stg-back-mobile').addEventListener('click', () => {
-      if (isMobileSurface() && state.mobileDrill !== 'menu') {
-        state.mobileDrill = 'menu';
-        ctlSection.value = 'menu';
-        renderAll();
-      } else {
-        location.href = './profile.html';
-      }
-    });
-
     document.getElementById('close-signout-modal').addEventListener('click', () => signoutModal.close());
     document.getElementById('cancel-signout').addEventListener('click', () => signoutModal.close());
     signoutModal.addEventListener('click', (e) => { if (e.target === signoutModal) signoutModal.close(); });
 
     ctlViewport.addEventListener('change', () => {
-      renderAll();
-      setToast('Preview updated \u2014 synthetic fixtures only.');
+      syncPreviewHarness();
+      setToast('Preview updated — synthetic fixtures only.');
     });
     ctlRole.addEventListener('change', () => {
       syncRoleViewport(true);
-      renderAll();
-      setToast('Preview updated \u2014 switched Surface / Role.');
-    });
-    ctlSection.addEventListener('change', () => {
-      state.mobileDrill = ctlSection.value;
-      if (ctlSection.value !== 'menu') state.activeSection = ctlSection.value;
-      renderAll();
+      syncPreviewHarness();
+      setToast('Preview updated — switched Surface / Role.');
     });
 
     window.addEventListener('resize', updateDesktopScale);
@@ -580,8 +401,16 @@
       new ResizeObserver(updateDesktopScale).observe(appViewport);
     }
 
+    renderSections();
+    applyIcons();
+    bindEvents();
     syncRoleViewport(true);
-    renderAll();
+    syncPreviewHarness();
+
+    // Deep links from other screens: settings.html?section=privacy (or #privacy)
+    const target = params.get('section') || location.hash.slice(1);
+    const targetEl = target && document.getElementById(`sec-${target}`);
+    if (targetEl) targetEl.scrollIntoView({ block: 'start' });
   </script>
 </body>
 </html>
