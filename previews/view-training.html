@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi View Training — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=36">
+  <link rel="stylesheet" href="./app-shell.css?v=49">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -40,7 +40,7 @@
         <div class="preview-group">
           <label for="ctl-session">Session</label>
           <select id="ctl-session">
-            <option value="group-completed" selected>Completed &middot; Group (99m)</option>
+            <option value="group-completed" selected>Completed &middot; 4 Players (99m)</option>
             <option value="planned-ready">Scheduled &middot; Ready to start (90m)</option>
             <option value="live-running">In Progress &middot; Live stages (90m)</option>
             <option value="feedback-step">Post-Cool-down &middot; Training feedback</option>
@@ -207,8 +207,6 @@
     const PRESETS = {
       'group-completed': {
         status: 'completed',
-        kindLabel: 'GROUP',
-        isGroup: true,
         hostedBy: { name: 'Alex', href: './profile.html?user=alex&from=view-training' },
         title: 'Decision-Making Recovery Drill & Match Prep',
         when: 'Wed, Nov 18 \u00b7 12:00 \u00b7 99 min (90 min planned)',
@@ -218,7 +216,8 @@
         participantsLabel: 'You trained with',
         participants: [
           { name: 'You', initials: 'AR', tone: 'mint', href: './profile.html' },
-          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' }
+          { name: 'Alex', initials: 'AL', tone: 'sand', href: './profile.html?user=alex&from=view-training' },
+          { name: 'Sam', initials: 'SM', tone: 'teal', href: './profile.html?user=sam&from=view-training' }
         ],
         guests: 1,
         whyOpen: true,
@@ -342,8 +341,6 @@
       'feedback-step': null,
       'compact-technique': {
         status: 'completed',
-        kindLabel: 'GROUP',
-        isGroup: true,
         hostedBy: null,
         title: 'Straight Clear-Cross Drop Attack',
         when: 'Thu, Nov 6 \u00b7 16:15 \u00b7 90 min',
@@ -516,8 +513,6 @@
         sessionPhase: isFeedback ? 'feedback' : isRunning ? 'running' : 'scheduled',
         cancelled: false,
         status: 'planned',
-        kindLabel: 'GROUP',
-        isGroup: true,
         hostedBy: { name: 'You', href: './profile.html' },
         title: 'Clear Net & Three-Player Rotation',
         when: 'Today, Nov 23 \u00b7 13:30 \u00b7 90 min',
@@ -526,7 +521,6 @@
         shuttle: 'Single & Multi Shuttle',
         intensity: 'Hard Intensity',
         focusTags: [
-          { icon: 'users', label: '3 Players' },
           { customIcon: 'shuttlecock', label: 'Single & Multi Shuttle' },
           { icon: 'sliders-horizontal', label: 'Technique' },
           { icon: 'gauge', label: 'Hard Intensity' },
@@ -1363,6 +1357,14 @@
       `;
     }
 
+    function playerCountTagHtml() {
+      const count = (state.participants || []).length + Number(state.guests || 0);
+      if (!count) return '';
+      const icon = count === 1 ? 'user' : 'users';
+      const label = `${count} ${count === 1 ? 'Player' : 'Players'}`;
+      return `<span class="vt-meta-chip activity-tag activity-tag--players"><span class="ui-icon" data-lucide="${icon}" aria-hidden="true"></span><span>${label}</span></span>`;
+    }
+
     function renderMain() {
       if (state.usesLiveFlow && state.sessionPhase === 'feedback') {
         mainCol.innerHTML = renderFeedbackMain();
@@ -1374,8 +1376,9 @@
       const isLiveRunning = Boolean(state.usesLiveFlow && state.sessionPhase === 'running' && !state.cancelled);
       const isScheduled = Boolean(state.usesLiveFlow && state.sessionPhase === 'scheduled');
       const hostedHtml = state.hostedBy
-        ? `<span class="vt-meta-chip">Hosted by <a href="${state.hostedBy.href}" class="user-link">${state.hostedBy.name}</a></span>`
+        ? `<span class="vt-meta-chip activity-tag activity-tag--host"><span class="ui-icon" data-lucide="user-check" aria-hidden="true"></span><span>Hosted by <a href="${state.hostedBy.href}" class="user-link">${state.hostedBy.name}</a></span></span>`
         : '';
+      const playersHtml = playerCountTagHtml();
 
       const drills = allDrills();
       const doneDrills = drills.filter((d) => d.pct === 100).length;
@@ -1386,6 +1389,7 @@
       if (state.cancelled) {
         statusLabel = 'Cancelled';
         statusIcon = 'x';
+        statusBadgeCls = 'vt-pill-status--cancelled';
       }
 
       const whenDisplay = isLiveRunning ? (state.startedWhen || state.when) : state.when;
@@ -1395,23 +1399,20 @@
           <img class="vt-summary-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
           <div class="vt-summary-top">
             <div class="vt-badge-cluster">
-              <span class="vt-pill-status ${statusBadgeCls}" ${state.cancelled ? 'style="border-color:#F87171;background:rgba(239,68,68,0.14);color:#FCA5A5;"' : ''}>
+              <span class="vt-pill-status activity-tag ${statusBadgeCls}">
                 <span class="ui-icon" data-lucide="${statusIcon}" aria-hidden="true"></span>
                 <span>${statusLabel}</span>
-              </span>
-              <span class="vt-pill-group">
-                <span class="ui-icon" data-lucide="${state.isGroup ? 'users' : 'user'}" aria-hidden="true"></span>
-                <span>${state.kindLabel}</span>
               </span>
             </div>
           </div>
           <h2 class="vt-session-title">${state.title}</h2>
           <p class="vt-session-when tabular">${whenDisplay}</p>
           <div class="vt-meta-row">
+            ${playersHtml}
             ${hostedHtml}
-            <span class="vt-meta-chip"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${state.location}</span>
-            <span class="vt-meta-chip"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span>${state.shuttle}</span>
-            <span class="vt-meta-chip"><span class="ui-icon" data-lucide="gauge" aria-hidden="true"></span>${state.intensity}</span>
+            <span class="vt-meta-chip activity-tag"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span><span>${state.location}</span></span>
+            <span class="vt-meta-chip activity-tag"><span class="ui-icon" data-custom-icon="shuttlecock" aria-hidden="true"></span><span>${state.shuttle}</span></span>
+            <span class="vt-meta-chip activity-tag"><span class="ui-icon" data-lucide="gauge" aria-hidden="true"></span><span>${state.intensity}</span></span>
           </div>
           ${renderParticipantsHtml()}
           ${(state.usesLiveFlow && state.sessionPhase !== 'completed') ? '' : `
@@ -1453,13 +1454,9 @@
             <img class="vt-summary-card__shuttle" src="./home-assets/shuttlecock-hero.png" alt="" aria-hidden="true">
             <div class="vt-summary-top">
               <div class="vt-badge-cluster">
-                <span class="vt-pill-status vt-pill-status--running">
-                  <span class="running-dot" aria-hidden="true"></span>
+                <span class="vt-pill-status activity-tag vt-pill-status--running">
+                  <span class="ui-icon" data-lucide="timer" aria-hidden="true"></span>
                   <span>In progress</span>
-                </span>
-                <span class="vt-pill-group">
-                  <span class="ui-icon" data-lucide="${state.isGroup ? 'users' : 'user'}" aria-hidden="true"></span>
-                  <span>${state.kindLabel}</span>
                 </span>
               </div>
             </div>
@@ -1484,10 +1481,11 @@
               </div>
             </div>
             <div class="vt-meta-row">
+              ${playersHtml}
               ${hostedHtml}
-              <span class="vt-meta-chip"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span>${state.location}</span>
+              <span class="vt-meta-chip activity-tag"><span class="ui-icon" data-lucide="map-pin" aria-hidden="true"></span><span>${state.location}</span></span>
               ${state.focusTags.map((t) => `
-                <span class="vt-meta-chip">
+                <span class="vt-meta-chip activity-tag">
                   ${t.customIcon
                     ? `<span class="ui-icon" data-custom-icon="${t.customIcon}" aria-hidden="true"></span>`
                     : `<span class="ui-icon" data-lucide="${t.icon}" aria-hidden="true"></span>`}
@@ -1599,7 +1597,7 @@
               <span class="ui-icon" data-lucide="list-checks" aria-hidden="true"></span>
               <h2 class="vt-side-title" id="vt-completion-heading">Drill completion</h2>
             </div>
-            <span class="chip chip--mint tabular">${avgPct}% total</span>
+            <span class="activity-tag activity-tag--status"><span class="ui-icon" data-lucide="chart-no-axes-column" aria-hidden="true"></span><span class="tabular">${avgPct}% total</span></span>
           </div>
           ${drills.map((d) => {
             const stateLabel = d.pct === 100 ? 'Completed' : d.pct > 0 ? 'In progress' : 'Planned';
