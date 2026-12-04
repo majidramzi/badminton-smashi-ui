@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Calendar — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=30">
+  <link rel="stylesheet" href="./app-shell.css?v=49">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -584,6 +584,40 @@
       return { type: 'lucide', name: 'notebook-pen', sand: false };
     }
 
+    function activityTag(icon, label, modifier = '') {
+      const extraClass = modifier ? ` ${modifier}` : '';
+      return `<span class="activity-tag${extraClass}"><span class="ui-icon" data-lucide="${icon}" aria-hidden="true"></span><span>${label}</span></span>`;
+    }
+
+    function eventTypeTag(evt) {
+      const ic = iconForEvent(evt);
+      const iconMarkup = ic.type === 'custom'
+        ? `<span class="ui-icon" data-custom-icon="${ic.name}" aria-hidden="true"></span>`
+        : `<span class="ui-icon" data-lucide="${ic.name}" aria-hidden="true"></span>`;
+      const modifier = evt.kind === 'match' ? ' activity-tag--event-match' : '';
+      return `<span class="activity-tag${modifier}">${iconMarkup}<span>${kindLabel(evt.kind)}</span></span>`;
+    }
+
+    function eventPlayerCount(evt) {
+      const namedPlayers = (evt.participants || []).length;
+      const guests = Number(evt.guests || 0);
+      const knownCount = namedPlayers + guests;
+      if (knownCount > 0) return knownCount;
+      return evt.kind === 'session' && evt.group === false ? 1 : 0;
+    }
+
+    function playerCountTag(evt) {
+      const count = eventPlayerCount(evt);
+      if (!count) return '';
+      return activityTag(count === 1 ? 'user' : 'users', `${count} ${count === 1 ? 'Player' : 'Players'}`, 'activity-tag--players');
+    }
+
+    function eventStatusTag(status) {
+      const icon = status === 'Completed' ? 'circle-check' : status === 'Cancelled' ? 'x' : 'clock';
+      const modifier = status === 'Completed' ? 'activity-tag--status activity-tag--complete' : 'activity-tag--status';
+      return activityTag(icon, status, modifier);
+    }
+
     function activeEventsPool() {
       return ctlState.value === 'zero' ? [] : events;
     }
@@ -670,7 +704,7 @@
     function buildParticipantsRow(evt) {
       if (!evt.participants || !evt.participants.length) {
         if (!evt.group) return '';
-        return '<div class="feed-participants"><span>Solo / Open invite</span></div>';
+        return '<div class="feed-participants"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>Open invite</span></div>';
       }
 
       const avatars = evt.participants.map((p) => {
@@ -772,16 +806,18 @@
 
         const chips = [];
         if (evt.status) {
-          chips.push(`<span class="chip chip--mint">${evt.status}</span>`);
+          chips.push(eventStatusTag(evt.status));
         }
         if (evt.kind !== 'session' && evt.kind !== 'reminder') {
-          chips.push(`<span class="chip ${evt.kind === 'match' ? 'chip--sand' : 'chip--mint'}">${kindLabel(evt.kind)}</span>`);
+          chips.push(eventTypeTag(evt));
         }
+        if (evt.hostedBy) {
+          chips.push(activityTag('user-check', `Hosted by ${evt.hostedBy}`, 'activity-tag--host'));
+        }
+        const playerTag = playerCountTag(evt);
+        if (playerTag) chips.push(playerTag);
         if (isMobile && evt.designAction) {
-          chips.push(`<button type="button" class="chip-action-design" data-design-trigger="${evt.title}">Design training</button>`);
-        }
-        if (evt.group) {
-          chips.push(`<span class="chip ${evt.hostedBy ? 'chip--sand' : 'chip--mint'}">${evt.hostedBy ? `GROUP &bull; Hosted by ${evt.hostedBy}` : 'GROUP'}</span>`);
+          chips.push(`<button type="button" class="chip-action-design" data-design-trigger="${evt.title}"><span class="ui-icon" data-lucide="layers" aria-hidden="true"></span><span>Design training</span></button>`);
         }
 
         const dateStr = formatShortDate(evt.date);
@@ -1105,15 +1141,15 @@
         : `<span class="ui-icon" data-lucide="${ic.name}" aria-hidden="true"></span>`;
       const tileClass = ic.sand ? 'cal-event-tile cal-event-tile--sand' : 'cal-event-tile';
       const isMobile = ctlRole.value === 'mobile';
-      const chips = [
-        `<span class="chip ${evt.kind === 'match' ? 'chip--sand' : 'chip--mint'}">${kindLabel(evt.kind)}</span>`
-      ];
+      const chips = [eventTypeTag(evt)];
       if (evt.upcoming) {
-        chips.push('<span class="chip chip--mint">Upcoming</span>');
+        chips.push(activityTag('clock', 'Upcoming', 'activity-tag--upcoming'));
       }
-      if (evt.group) {
-        chips.push('<span class="chip chip--mint">GROUP</span>');
+      if (evt.hostedBy) {
+        chips.push(activityTag('user-check', `Hosted by ${evt.hostedBy}`, 'activity-tag--host'));
       }
+      const playerTag = playerCountTag(evt);
+      if (playerTag) chips.push(playerTag);
 
       const participantsBlock = evt.participants && evt.participants.length
         ? `<div class="cal-detail-participants">

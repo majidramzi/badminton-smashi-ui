@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Smashi Home Dashboard — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=31">
+  <link rel="stylesheet" href="./app-shell.css?v=49">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -169,7 +169,7 @@
                   <span>Upcoming Training</span>
                 </div>
                 <div class="running-eyebrow-row" id="running-eyebrow" hidden>
-                  <span class="running-pill">
+                  <span class="activity-tag activity-tag--running">
                     <span class="running-dot" aria-hidden="true"></span>
                     <span>In Progress</span>
                   </span>
@@ -202,7 +202,7 @@
                 <div>
                   <div class="group-head">
                     <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
-                    <span>Group (4)</span>
+                    <span>4 Players</span>
                   </div>
                   <div class="avatar-stack" aria-label="4 participants">
                     <a href="./profile.html" class="avatar avatar-link" aria-label="Open your profile">AR</a>
@@ -278,8 +278,8 @@
                             <a href="./view-training.html?session=compact&from=home" class="card-cover-link">Backhand Clear Drive Net Sequence</a>
                           </div>
                           <div class="chip-row">
-                            <span class="chip chip--mint">Completed</span>
-                            <span class="chip chip--mint">GROUP</span>
+                            <span class="activity-tag activity-tag--status activity-tag--complete"><span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span><span>Completed</span></span>
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 17:00 &bull; 6 min (30 min)</div>
                           <div class="feed-participants">
@@ -309,8 +309,9 @@
                             <a href="./view-training.html?from=home" class="card-cover-link">Smash &amp; Drop vs All Shots</a>
                           </div>
                           <div class="chip-row">
-                            <span class="chip chip--mint">Completed</span>
-                            <span class="chip chip--sand">GROUP &bull; Hosted by Alex</span>
+                            <span class="activity-tag activity-tag--status activity-tag--complete"><span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span><span>Completed</span></span>
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
+                            <span class="activity-tag activity-tag--host"><span class="ui-icon" data-lucide="user-check" aria-hidden="true"></span><span>Hosted by Alex</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 15:00 &bull; 17 min (90 min)</div>
                           <div class="feed-participants">
@@ -339,8 +340,9 @@
                             <a href="./view-training.html?from=home" class="card-cover-link">Decision-Making Recovery Drill</a>
                           </div>
                           <div class="chip-row">
-                            <span class="chip chip--mint">Completed</span>
-                            <span class="chip chip--sand">GROUP &bull; Hosted by Alex</span>
+                            <span class="activity-tag activity-tag--status activity-tag--complete"><span class="ui-icon" data-lucide="circle-check" aria-hidden="true"></span><span>Completed</span></span>
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
+                            <span class="activity-tag activity-tag--host"><span class="ui-icon" data-lucide="user-check" aria-hidden="true"></span><span>Hosted by Alex</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 12:00 &bull; 99 min (90 min)</div>
                           <div class="feed-participants">
@@ -385,7 +387,7 @@
                   <p class="accordion-trigger__summary tabular">Alex completed a training &bull; 3h ago</p>
                 </span>
                 <span class="accordion-trigger__tail">
-                  <span class="group-outline-pill">Group</span>
+                  <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
                   <span class="ui-icon accordion-chevron" data-lucide="chevron-right" aria-hidden="true"></span>
                 </span>
               </button>
@@ -413,7 +415,7 @@
                             <a href="./view-training.html?session=compact&from=home" class="card-cover-link"> finished Backhand Clear Drive Net Sequence</a>
                           </div>
                           <div class="chip-row">
-                            <span class="chip chip--mint">GROUP</span>
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 17:00 &bull; 30 min &bull; 3h ago</div>
                         </div>
@@ -434,7 +436,7 @@
                             <a href="./view-training.html?from=home" class="card-cover-link"> finished Smash &amp; Drop vs All Shots</a>
                           </div>
                           <div class="chip-row">
-                            <span class="chip chip--mint">GROUP</span>
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="users" aria-hidden="true"></span><span>3 Players</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Thu, Nov 19 &bull; 15:00 &bull; 90 min &bull; Yesterday</div>
                         </div>
@@ -449,6 +451,9 @@
                           <div class="feed-title">
                             <a href="./profile.html?user=maya&from=home" class="user-link">Maya</a>
                             <a href="./view-training.html?session=compact&from=home" class="card-cover-link"> finished Net Lift Recovery Drill</a>
+                          </div>
+                          <div class="chip-row">
+                            <span class="activity-tag activity-tag--players"><span class="ui-icon" data-lucide="user" aria-hidden="true"></span><span>1 Player</span></span>
                           </div>
                           <div class="feed-meta tabular">Training &bull; Wed, Nov 18 &bull; 18:30 &bull; 60 min &bull; 2d ago</div>
                         </div>

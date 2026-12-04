@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <title>Smashi Profile — design preview</title>
-  <link rel="stylesheet" href="./app-shell.css?v=47">
+  <link rel="stylesheet" href="./app-shell.css?v=49">
 </head>
 <body>
   <aside class="preview-toolbar" aria-label="Preview controls">
@@ -400,7 +400,7 @@
       {
         id: 'act-1',
         kind: 'group',
-        badge: 'GROUP',
+        players: 3,
         title: 'Backhand Clear Drive Net Sequence',
         when: 'Yesterday at 5:00 PM',
         withText: 'with Alex, Sam',
@@ -413,7 +413,8 @@
       {
         id: 'act-2',
         kind: 'group',
-        badge: 'GROUP \u00b7 Hosted by Alex',
+        players: 3,
+        hostedBy: 'Alex',
         title: 'Smash & Drop vs All Shots',
         when: 'Yesterday at 3:00 PM',
         withText: 'with Alex, Mina',
@@ -426,7 +427,8 @@
       {
         id: 'act-3',
         kind: 'group',
-        badge: 'GROUP \u00b7 Hosted by Majid',
+        players: 4,
+        hostedBy: 'Majid',
         title: 'Decision-Making Recovery Drill',
         when: 'Nov 18 at 12:00 PM',
         withText: 'with Alex, Mina, Sam',
@@ -439,7 +441,8 @@
       {
         id: 'act-4',
         kind: 'solo',
-        badge: 'SOLO \u00b7 Self-paced',
+        players: 1,
+        selfPaced: true,
         title: 'Net-Lift-Smash Sequence',
         when: 'Nov 17 at 9:00 PM',
         withText: 'Court 2 \u00b7 Single shuttle',
@@ -860,18 +863,18 @@
         const wkHours = series.points[state.selectedWeekIdx] || 0;
         panelHtml = `
           <section class="card prf-progress-card" aria-label="Training progress">
-            <div class="prf-filter-pills" role="group" aria-label="Filter progress by session type">
+            <div class="prf-filter-pills" role="group" aria-label="Filter progress by player count">
               <button type="button" class="prf-filter-pill ${state.progressFilter === 'all' ? 'is-active' : ''}" data-prog-filter="all">
                 <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
                 <span>All Trainings</span>
               </button>
               <button type="button" class="prf-filter-pill ${state.progressFilter === 'solo' ? 'is-active' : ''}" data-prog-filter="solo">
                 <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
-                <span>Solo</span>
+                <span>1 Player</span>
               </button>
               <button type="button" class="prf-filter-pill ${state.progressFilter === 'group' ? 'is-active' : ''}" data-prog-filter="group">
                 <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
-                <span>Group</span>
+                <span>2+ Players</span>
               </button>
             </div>
 
@@ -919,7 +922,12 @@
               <div class="prf-activity-who">
                 <div class="prf-activity-head-line">
                   <strong style="font-size:0.90625rem;">${p.name}</strong>
-                  <span class="chip chip--mint" style="min-height:22px;padding:1px 8px;font-size:0.70rem;">${a.badge}</span>
+                  <span class="activity-tag activity-tag--players">
+                    <span class="ui-icon" data-lucide="${a.players === 1 ? 'user' : 'users'}" aria-hidden="true"></span>
+                    <span>${a.players} ${a.players === 1 ? 'Player' : 'Players'}</span>
+                  </span>
+                  ${a.hostedBy ? `<span class="activity-tag activity-tag--host"><span class="ui-icon" data-lucide="user-check" aria-hidden="true"></span><span>Hosted by ${a.hostedBy}</span></span>` : ''}
+                  ${a.selfPaced ? '<span class="activity-tag"><span class="ui-icon" data-lucide="clock" aria-hidden="true"></span><span>Self-paced</span></span>' : ''}
                 </div>
                 <span style="font-size:0.78125rem;color:var(--text-muted);">${a.when} &middot; ${a.withText}</span>
               </div>
@@ -948,7 +956,7 @@
               <span class="ui-icon" data-lucide="activity" aria-hidden="true"></span>
             </span>
             <h3 class="ntf-empty-title">No matching activities</h3>
-            <p class="ntf-empty-copy">Try clearing your search or switching between All Trainings, Solo, and Group.</p>
+            <p class="ntf-empty-copy">Try clearing your search or switching between All Trainings, 1 Player, and 2+ Players.</p>
           </div>
         `;
 
@@ -959,18 +967,18 @@
               <input type="text" id="prf-activity-search" placeholder="Search and filter your activities" value="${state.activitySearch}">
             </div>
           </div>
-          <div class="prf-filter-pills" role="group" aria-label="Filter activities by type">
+          <div class="prf-filter-pills" role="group" aria-label="Filter activities by player count">
             <button type="button" class="prf-filter-pill ${state.activityFilter === 'all' ? 'is-active' : ''}" data-act-filter="all">
               <span class="ui-icon" data-lucide="sparkles" aria-hidden="true"></span>
               <span>All Trainings</span>
             </button>
             <button type="button" class="prf-filter-pill ${state.activityFilter === 'solo' ? 'is-active' : ''}" data-act-filter="solo">
               <span class="ui-icon" data-lucide="user" aria-hidden="true"></span>
-              <span>Solo</span>
+              <span>1 Player</span>
             </button>
             <button type="button" class="prf-filter-pill ${state.activityFilter === 'group' ? 'is-active' : ''}" data-act-filter="group">
               <span class="ui-icon" data-lucide="users" aria-hidden="true"></span>
-              <span>Group</span>
+              <span>2+ Players</span>
             </button>
           </div>
           <div class="prf-activity-list">${cardsHtml}</div>
